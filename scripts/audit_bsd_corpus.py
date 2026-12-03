@@ -190,8 +190,9 @@ def audit_reduced(nodes: dict[str, Any], jobs: int) -> list[dict[str, Any]]:
                 "reduction_theorem": thm,
                 "child_count": len(premises),
             }
+        module = str(n.get("reduction_module") or "").strip()
         res = bsd_verify.verify_reduction(
-            thm, premises, parent, lean_dir=LEAN_DIR
+            thm, premises, parent, lean_dir=LEAN_DIR, module_name=module or None
         )
         kernel_checked = bool(res.ok)
         return {
@@ -366,7 +367,13 @@ def render_markdown(report: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="BSD korpus salt-okunur denetimi")
     ap.add_argument("--out", default=None, help="çıktı dizini (varsayılan reports/audit/<tarih>)")
-    ap.add_argument("--jobs", type=int, default=4, help="paralel Lean işi sayısı")
+    ap.add_argument(
+        "--jobs",
+        type=int,
+        default=2,
+        help="paralel Lean işi sayısı (NOT: OneDrive üzerinde olean okuma "
+        "eşzamanlılığı 2 ile sınırlıdır; daha fazlası geçici I/O hatası verir)",
+    )
     ap.add_argument("--baseline", action="store_true", help="yalnız değişmezlik tabanını yaz")
     ap.add_argument("--limitations", action="append", default=None, help="rapora eklenecek sınır notu")
     args = ap.parse_args(argv)

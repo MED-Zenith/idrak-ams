@@ -322,7 +322,9 @@ def _run_case(case: Case, root: Path) -> tuple[Case, bsd_verify.VerifyResult]:
 def verified(tmp_path_factory):
     """Tüm fikstürleri paralel olarak doğrular (kernel turu pahalıdır)."""
     root = tmp_path_factory.mktemp("bsd_verify_adversarial")
-    workers = min(6, max(2, (os.cpu_count() or 4) // 2))
+    # NOT: Lean olean'ları OneDrive üzerinde okunuyor; eşzamanlı okuma sayısı
+    # 2 ile sınırlıdır (3+ eşzamanlı derlemede geçici I/O hatası oluşuyor).
+    workers = 2
     with ThreadPoolExecutor(max_workers=workers) as pool:
         pairs = list(pool.map(lambda c: _run_case(c, root), ALL_CASES))
     return {case.name: res for case, res in pairs}
@@ -406,7 +408,7 @@ def test_mutation_legacy_oracle_wrongly_accepts_red_fixtures(tmp_path, monkeypat
     root.mkdir(parents=True, exist_ok=True)
     by_name = {c.name: c for c in ALL_CASES}
     wrongly_accepted: list[str] = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         for name, res in pool.map(
             lambda n: (n, _run_case(by_name[n], root)[1]), FLIPPED_CASES
         ):

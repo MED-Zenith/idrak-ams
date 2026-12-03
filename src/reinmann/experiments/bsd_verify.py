@@ -467,23 +467,34 @@ def _run_lean(
     if olean_out:
         cmd.extend(["-o", str(Path(workdir) / olean_out)])
     cmd.append(str(Path(workdir) / rel_file))
-    try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(workdir),
-            env=env,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout_s,
-        )
-    except subprocess.TimeoutExpired:
-        return False, f"LEAN_TIMEOUT ({timeout_s}s): {rel_file}"
-    except Exception as exc:  # noqa: BLE001
-        return False, f"LEAN_SPAWN_ERROR: {exc}"
-    out = (proc.stdout or "") + (proc.stderr or "")
-    return proc.returncode == 0, out
+    last_log = ""
+    for attempt in range(3):
+        try:
+            proc = subprocess.run(
+                cmd,
+                cwd=str(workdir),
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout_s,
+            )
+        except subprocess.TimeoutExpired:
+            return False, f"LEAN_TIMEOUT ({timeout_s}s): {rel_file}"
+        except Exception as exc:  # noqa: BLE001
+            return False, f"LEAN_SPAWN_ERROR: {exc}"
+        last_log = (proc.stdout or "") + (proc.stderr or "")
+        if proc.returncode == 0:
+            return True, last_log
+        # OneDrive üzerinde eşzamanlı olean okumaları ara sıra GEÇİCİ I/O
+        # hatası verir ("failed to read file ..."). Bu bir doğrulama sonucu
+        # DEĞİLDİR: aynı denetim yeniden çalıştırılır (fail-closed korunur).
+        if "failed to read file" in last_log and attempt < 2:
+            time.sleep(2.0 + attempt)
+            continue
+        return False, last_log
+    return False, last_log or "LEAN_FAILED"
 
 
 # ---------------------------------------------------------------------------
