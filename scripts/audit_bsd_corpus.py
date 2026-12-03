@@ -442,11 +442,14 @@ def main(argv: list[str] | None = None) -> int:
         for path, after in sorted(manifest.items()):
             b = before.get(path)
             if b is None:
-                rows.append({"path": path, "before": "", "after": after, "status": "YENİ"})
+                status = "YENİ"
                 changed += 1
             elif b != after:
-                rows.append({"path": path, "before": b, "after": after, "status": "DEĞİŞTİ"})
+                status = "DEĞİŞTİ"
                 changed += 1
+            else:
+                status = "AYNI"
+            rows.append({"path": path, "before": b or "", "after": after, "status": status})
         for path, b in sorted(before.items()):
             if path not in manifest:
                 rows.append({"path": path, "before": b, "after": "", "status": "SİLİNDİ"})

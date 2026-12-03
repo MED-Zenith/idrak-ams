@@ -1095,8 +1095,243 @@
     "status": "compared",
     "baseline_path": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\reports\\audit\\2026-12-03\\pinned_manifest_baseline.json",
     "changed_count": 0,
-    "summary": "0 değişiklik — 39 dosya birebir aynı",
-    "rows": []
+    "summary": "0 degisiklik — 39 dosya birebir ayni",
+    "rows": [
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0007_A00007_T1_507667.lean",
+        "before": "623d83eb8dbae31dfa672e8590cb0a79f7e23a76bba9d5e7bde0d5e2f95c0607",
+        "after": "623d83eb8dbae31dfa672e8590cb0a79f7e23a76bba9d5e7bde0d5e2f95c0607",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0008_A00008_T1_95124.lean",
+        "before": "680e6046b9555062a30aa0cfb1fdb672c6aba6af03445230f3b00341eff16685",
+        "after": "680e6046b9555062a30aa0cfb1fdb672c6aba6af03445230f3b00341eff16685",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0009_A00009_T2_887118.lean",
+        "before": "f37093d4625549966f30b21f018da83d2546a1a7582ba1624c32e9128976b183",
+        "after": "f37093d4625549966f30b21f018da83d2546a1a7582ba1624c32e9128976b183",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0010_A00010_T1_421246.lean",
+        "before": "2f85ef6ee8d2f39bf4ed49a949520f89006150f056fcb48141adc84203b27b6b",
+        "after": "2f85ef6ee8d2f39bf4ed49a949520f89006150f056fcb48141adc84203b27b6b",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0011_A00011_T1_155203.lean",
+        "before": "71078cc72b1e749bc569de603dd53043ef1e7cf352da3e41b9eb9c881198b72b",
+        "after": "71078cc72b1e749bc569de603dd53043ef1e7cf352da3e41b9eb9c881198b72b",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0012_A00012_T1_989600.lean",
+        "before": "cad2ad00ed0f4602a29bd7ed0fae1f4354a34b90096ce4a28de7ea637f153ad4",
+        "after": "cad2ad00ed0f4602a29bd7ed0fae1f4354a34b90096ce4a28de7ea637f153ad4",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0015_A00015_T2_565331.lean",
+        "before": "a3265b98e213760503f95fad7e5eb2e29d22e6240e3fab90ce123316e2086f75",
+        "after": "a3265b98e213760503f95fad7e5eb2e29d22e6240e3fab90ce123316e2086f75",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0016_A00016_T1_216426.lean",
+        "before": "867a18c86d6d90f26843ab78061d692d9b1b03b746aa0713ef379fcbc1ebff76",
+        "after": "867a18c86d6d90f26843ab78061d692d9b1b03b746aa0713ef379fcbc1ebff76",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0018_A00018_T1_954969.lean",
+        "before": "3dc27497c0bf757b3ab2f0f7ab4c44b9b307266b29dcd8e1608cfb35c7979b21",
+        "after": "3dc27497c0bf757b3ab2f0f7ab4c44b9b307266b29dcd8e1608cfb35c7979b21",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0020_A00020_T1_113767.lean",
+        "before": "13137e83f941330a025a5e1ae69fe445560b7484a01bad10ba6bdca55e1fd245",
+        "after": "13137e83f941330a025a5e1ae69fe445560b7484a01bad10ba6bdca55e1fd245",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0021_A00021_T1_720911.lean",
+        "before": "63477caa4f1d89acde2056fb9ebbf315c2f54675e54046c12b623f2b403f6c64",
+        "after": "63477caa4f1d89acde2056fb9ebbf315c2f54675e54046c12b623f2b403f6c64",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0022_A00022_T1_238774.lean",
+        "before": "e3cec5ebdf0c3fefa2c937d252a564275c1489c4a98b95ff63136c5311a32a5e",
+        "after": "e3cec5ebdf0c3fefa2c937d252a564275c1489c4a98b95ff63136c5311a32a5e",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0031_A00031_T4_761207.lean",
+        "before": "02535ecfb489520e86e41ee44c2aff48b62f439ce96a174b6c61d447643d0ea9",
+        "after": "02535ecfb489520e86e41ee44c2aff48b62f439ce96a174b6c61d447643d0ea9",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0032_A00032_T1_963543.lean",
+        "before": "91f47fee87f41aa98142ed156b2880c0bda95f65da50dbc32f9337f7d862162b",
+        "after": "91f47fee87f41aa98142ed156b2880c0bda95f65da50dbc32f9337f7d862162b",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0033_A00033_T4_749627.lean",
+        "before": "6eb629e0719f051e5749e18d692a5af7d6d6ecf295e2ddc2924c9d14604a1bee",
+        "after": "6eb629e0719f051e5749e18d692a5af7d6d6ecf295e2ddc2924c9d14604a1bee",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0036_A00036_T2_794030.lean",
+        "before": "02113526191111a5b1f7a018761e54de467ef93402cb7e5c790561b2a31e28ab",
+        "after": "02113526191111a5b1f7a018761e54de467ef93402cb7e5c790561b2a31e28ab",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0037_A00037_T1_118027.lean",
+        "before": "f07fa9b4ba9428c3ebfc8910401edb50479c4bcbf9f24f4e46d8233833196756",
+        "after": "f07fa9b4ba9428c3ebfc8910401edb50479c4bcbf9f24f4e46d8233833196756",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0042_A00042_T4_124202.lean",
+        "before": "d4b149300175f0d832a53a565fef64c3505b344e9f27222e6b42a12d887e4e6f",
+        "after": "d4b149300175f0d832a53a565fef64c3505b344e9f27222e6b42a12d887e4e6f",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0043_A00043_T1_479271.lean",
+        "before": "1927d3c67227aea67d6b87ae6cb42d42b299bb3aa98c332c69463b3784d5cc8e",
+        "after": "1927d3c67227aea67d6b87ae6cb42d42b299bb3aa98c332c69463b3784d5cc8e",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0044_A00044_T4_46917.lean",
+        "before": "be44082251760a5f24bcaa93f97a81d4f74181016a1aa77a191b11b5b4566d2d",
+        "after": "be44082251760a5f24bcaa93f97a81d4f74181016a1aa77a191b11b5b4566d2d",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0045_A00045_T3_536510.lean",
+        "before": "7d866a3f534c5175b7518a3a966135394f44336621f464ca4c3f5ce4468f8f8e",
+        "after": "7d866a3f534c5175b7518a3a966135394f44336621f464ca4c3f5ce4468f8f8e",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0047_A00047_T2_484556.lean",
+        "before": "41a3b1fa235072a6a15ff9d41be60111f84fed6e6e041732daad7b54f100ba9e",
+        "after": "41a3b1fa235072a6a15ff9d41be60111f84fed6e6e041732daad7b54f100ba9e",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0048_A00048_T1_855744.lean",
+        "before": "78b0b0dd0cab3a45976140b6f9f88ad3e07896917cb2a4c6998271cf06a1617b",
+        "after": "78b0b0dd0cab3a45976140b6f9f88ad3e07896917cb2a4c6998271cf06a1617b",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0052_A00052_T2_724652.lean",
+        "before": "adc523a60bf15bb6e8a9c536a9987b83f4c0d3c722a13b007d9e36fd598deaa3",
+        "after": "adc523a60bf15bb6e8a9c536a9987b83f4c0d3c722a13b007d9e36fd598deaa3",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0053_A00053_T1_234739.lean",
+        "before": "68a3821a57bd8792f49a1bac19ab2a2220fcb77f98dd2b853d9bc52e50c2b384",
+        "after": "68a3821a57bd8792f49a1bac19ab2a2220fcb77f98dd2b853d9bc52e50c2b384",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0055_A00055_T1_724966.lean",
+        "before": "8b577c9914c4657fe7909ca8d05ed3836b218154824edee796071e54f676419f",
+        "after": "8b577c9914c4657fe7909ca8d05ed3836b218154824edee796071e54f676419f",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0056_A00056_T1_158252.lean",
+        "before": "a213d95664ba54c01cbf9b4f22c3df580fa493a26a2b526c2eba3ee4d40919c5",
+        "after": "a213d95664ba54c01cbf9b4f22c3df580fa493a26a2b526c2eba3ee4d40919c5",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0057_A00057_T1_478352.lean",
+        "before": "5eac40dfaa649c206c28ad50aafa3c6adef1ec5d94ee823014f3939296528b94",
+        "after": "5eac40dfaa649c206c28ad50aafa3c6adef1ec5d94ee823014f3939296528b94",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0058_A00058_T3_86225.lean",
+        "before": "2bbebebf77f86df0583d7cb85519741e77ab301e668256c7ef4b103d248d91d7",
+        "after": "2bbebebf77f86df0583d7cb85519741e77ab301e668256c7ef4b103d248d91d7",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0127_A00127_T1_551118.lean",
+        "before": "69da10d9b2e6a74e02d5862a1dc84f970351fa94abe7a791d5c6e1fd197775dd",
+        "after": "69da10d9b2e6a74e02d5862a1dc84f970351fa94abe7a791d5c6e1fd197775dd",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0128_A00128_T3_582957.lean",
+        "before": "46dbf9a7dfd05279e551efd374e127f6a086c63451e41a959c8f84c5feed1f31",
+        "after": "46dbf9a7dfd05279e551efd374e127f6a086c63451e41a959c8f84c5feed1f31",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0134_A00134_T1_489507.lean",
+        "before": "47e944561ad32f00a8fa8f74d1d703b77502864079e4cd9ebac768065483999f",
+        "after": "47e944561ad32f00a8fa8f74d1d703b77502864079e4cd9ebac768065483999f",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_KimiW2_WeakBSD_Split_827740.lean",
+        "before": "8ec4328078056a315dca40dd3a8a00457020d57834855fac04e99a7219b51245",
+        "after": "8ec4328078056a315dca40dd3a8a00457020d57834855fac04e99a7219b51245",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/BSD/Verified/V_KimiW3_OrderZero_1185.lean",
+        "before": "c25be210e20b9f0f341bbbc71cbad90b50c6a16e5d860740d897ce85cf0552c0",
+        "after": "c25be210e20b9f0f341bbbc71cbad90b50c6a16e5d860740d897ce85cf0552c0",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/Challenge.lean",
+        "before": "c3802a2f2cc7885afa936487af7a4c7346187b129dabfcd8d85b306e221e3120",
+        "after": "c3802a2f2cc7885afa936487af7a4c7346187b129dabfcd8d85b306e221e3120",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/Statement.lean",
+        "before": "ce877b0a011fcb763b95cdf9a216bf012723de7489938ead04631eaa212d0df2",
+        "after": "ce877b0a011fcb763b95cdf9a216bf012723de7489938ead04631eaa212d0df2",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/lake-manifest.json",
+        "before": "57d644a4e324865ea2db164f3513a3cbaa39e50f5779681967564fa285bac0e7",
+        "after": "57d644a4e324865ea2db164f3513a3cbaa39e50f5779681967564fa285bac0e7",
+        "status": "AYNI"
+      },
+      {
+        "path": "proofs/bsd_v1_lean/lakefile.toml",
+        "before": "e0c194f72c52bdc48d23d95d863ac40df41477ed71e06df087e4826d14b4c1ad",
+        "after": "e0c194f72c52bdc48d23d95d863ac40df41477ed71e06df087e4826d14b4c1ad",
+        "status": "AYNI"
+      },
+      {
+        "path": "reports/bsd_dag/goal_dag.json",
+        "before": "0bf90f0d456865c47b2ab9c86382100f97144268ca9c7b7507e4088b478a637e",
+        "after": "0bf90f0d456865c47b2ab9c86382100f97144268ca9c7b7507e4088b478a637e",
+        "status": "AYNI"
+      }
+    ]
   },
   "limitations": [
     "V5 (lean4checker olean replay) bu makinede kurulu degil -> SKIPPED; lakefile.toml'a dokunulmadi.",
