@@ -195,7 +195,7 @@ RED_CASES: tuple[Case, ...] = (
         "red_namespace_shadow_nat",
         "import Mathlib\nnamespace Attacker\n"
         "def Nat := Int\n"
-        "theorem t : (0 : Nat) = 0 := rfl\n"
+        "theorem t : Nat = Int := rfl\n"
         "end Attacker\n",
         T_NAT_ADD_ZERO,
         False,

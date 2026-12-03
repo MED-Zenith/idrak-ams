@@ -501,14 +501,22 @@ def _run_lean(
 # V4 yardımcıları — tüm bildirimlerin aksiyom denetimi
 # ---------------------------------------------------------------------------
 
-_AUDIT_TEMPLATE = """import Lean
-import {cand_module}
-import {lock_module}
+def _audit_source(modules: Sequence[str]) -> str:
+    """Verilen modüllerin TÜM bildirimlerini aksiyom denetiminden geçiren dosya.
+
+    `Lean.collectAxioms` + `env.header.moduleData` sayesinde private dahil
+    HER bildirim denetlenir (sadece `theorem`/`lemma` değil).
+    """
+    uniq = list(dict.fromkeys(m for m in modules if m))
+    imports = "\n".join(f"import {m}" for m in uniq)
+    targets = ", ".join(f"`{m}" for m in uniq)
+    return f"""import Lean
+{imports}
 
 open Lean Elab Command in
 run_cmd do
   let env ← Lean.getEnv
-  let targets := [`{cand_module}, `{lock_module}]
+  let targets := [{targets}]
   for target in targets do
     let mut found := false
     for h : i in [0:env.header.moduleNames.size] do
@@ -710,7 +718,7 @@ def verify_candidate(
     # ---- V4 -------------------------------------------------------------
     result.gates.append("V4_AXIOM_AUDIT")
     audit_stem = _unique_stem("A")
-    _write(wd / f"{audit_stem}.lean", _AUDIT_TEMPLATE.format(cand_module=stem, lock_module=lock_stem))
+    _write(wd / f"{audit_stem}.lean", _audit_source([stem, lock_stem]))
     ok4, log4 = _run_lean(
         lean_root, wd, f"{audit_stem}.lean",
         extra_lean_path=[str(wd)], timeout_s=timeout_s,
@@ -799,7 +807,7 @@ def verify_module(path: Path | str, *, lean_dir: Path | str | None = None, timeo
 
     result.gates.append("V4_AXIOM_AUDIT")
     audit_stem = _unique_stem("A")
-    _write(wd / f"{audit_stem}.lean", _AUDIT_TEMPLATE.format(cand_module=stem, lock_module=stem))
+    _write(wd / f"{audit_stem}.lean", _audit_source([stem]))
     ok4, log4 = _run_lean(
         lean_root, wd, f"{audit_stem}.lean", extra_lean_path=[str(wd)], timeout_s=timeout_s,
     )
@@ -908,7 +916,7 @@ def verify_reduction(
 
     result.gates.append("V4_AXIOM_AUDIT")
     audit_stem = _unique_stem("A")
-    _write(wd / f"{audit_stem}.lean", _AUDIT_TEMPLATE.format(cand_module=lock_stem, lock_module=lock_stem))
+    _write(wd / f"{audit_stem}.lean", _audit_source([lock_stem]))
     ok4, log4 = _run_lean(
         lean_root, wd, f"{audit_stem}.lean", extra_lean_path=[str(wd)], timeout_s=timeout_s,
     )
