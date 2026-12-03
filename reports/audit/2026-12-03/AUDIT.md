@@ -1,9 +1,9 @@
 # BSD Korpus Denetimi — Salt-Okunur
 
-- Tarih: 2026-12-03T18:46:37.747954
+- Tarih: 2026-12-03T19:28:38.768765
 - Lean toolchain: `leanprover/lean4:v4.33.1`
 - Mathlib rev: `v4.33.1`
-- Denetim süresi: 3179.7 sn
+- Denetim süresi: 946.7 sn
 - Kaynak: `reports/bsd_dag/goal_dag.json` (43 düğüm)
 
 > Bu denetim **salt-okunur**dur: hiçbir düğüm statüsü değiştirilmemiş,
@@ -28,28 +28,28 @@
 
 ## C) REDUCED düğümler (kernel indirgeme denetimi)
 
-**0 kernel-checked / 18 mismatch** (toplam 18)
+**18 kernel-checked / 0 mismatch** (toplam 18)
 
 | Düğüm | İndirgeme teoremi | Çocuk | Durum |
 | --- | --- | --- | --- |
-| `ROOT_WEAK_BSD` | `BSD.Core.weak_bsd_of_continuation_and_order` | 2 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT` | `BSD.Verified.Attempt_BSD_W0002_A00002.weak_bsd_given_continuation_of_rank_comparisons` | 4 | MISMATCH |
-| `ROOT_WEAK_BSD_DIRECT` | `BSD.Verified.Attempt_BSD_W0020_A00020.weakBSDAll_of_analyticContinuation_and_rank_comparisons` | 3 | MISMATCH |
-| `SEED_MORDELL_WEIL_RAT` | `BSD.Verified.Attempt_BSD_W0012_A00012.mordell_weil_of_weak_mordell_weil_and_height_descent` | 3 | MISMATCH |
-| `SEED_MORDELL_WEIL_FINITE` | `BSD.Verified.Attempt_BSD_W0021_A00021.mordell_weil_finite_of_two_descent_and_height` | 2 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO` | `BSD.Verified.Attempt_BSD_W0003_A00003.weak_bsd_order_zero_of_kolyvagin_torsion` | 2 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE` | `BSD.Verified.Attempt_BSD_W0022_A00022.weak_bsd_order_one_of_heegner_kolyvagin` | 3 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR` | `BSD.Verified.Attempt_BSD_W0033_A00033.higher_rank_le_order_of_mw_and_kummer_lattice` | 3 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI` | `BSD.Verified.Attempt_BSD_W0008_A00008.kolyvagin_torsion_of_finiteness` | 2 | MISMATCH |
-| `ROOT_WEAK_BSD_DIRECT_STEP2` | `BSD.Verified.Attempt_BSD_W0042_A00042.analyticOrder_le_rank_of_central_jet_gram` | 4 | MISMATCH |
-| `ROOT_WEAK_BSD_DIRECT_STEP3` | `BSD.Verified.Attempt_BSD_W0043_A00043.rank_le_order_of_order_zero_one_higher` | 3 | MISMATCH |
-| `SEED_MORDELL_WEIL_FINITE_STEP1` | `BSD.Verified.Attempt_BSD_W0044_A00044.weak_mordell_weil_finite_step1_of_kummer_selmer_descent` | 2 | MISMATCH |
-| `SEED_MORDELL_WEIL_FINITE_STEP2` | `BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit` | 2 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1` | `BSD.Verified.Attempt_BSD_W0047_A00047.heegner_nontorsion_of_order_one` | 2 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2` | `BSD.Verified.Attempt_BSD_W0053_A00053.order_one_finite_generation_and_rank_bound` | 2 | MISMATCH |
-| `SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2` | `BSD.Verified.Attempt_BSD_W0134_A00134.kato_kolyvagin_kummer_lattice_bound_of_central_jet` | 2 | MISMATCH |
-| `ROOT_WEAK_BSD_DIRECT_STEP2_STEP2` | `BSD.Verified.Attempt_BSD_W0057_A00057.normalized_punctured_central_jet_normal_form_of_inputs` | 2 | MISMATCH |
-| `ROOT_WEAK_BSD_DIRECT_STEP2_STEP3` | `BSD.Verified.Attempt_BSD_W0058_A00058.independent_points_of_jet_rank_bound` | 3 | MISMATCH |
+| `ROOT_WEAK_BSD` | `BSD.Core.weak_bsd_of_continuation_and_order` | 2 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT` | `BSD.Verified.Attempt_BSD_W0002_A00002.weak_bsd_given_continuation_of_rank_comparisons` | 4 | KERNEL_CHECKED |
+| `ROOT_WEAK_BSD_DIRECT` | `BSD.Verified.Attempt_BSD_W0020_A00020.weakBSDAll_of_analyticContinuation_and_rank_comparisons` | 3 | KERNEL_CHECKED |
+| `SEED_MORDELL_WEIL_RAT` | `BSD.Verified.Attempt_BSD_W0012_A00012.mordell_weil_of_weak_mordell_weil_and_height_descent` | 3 | KERNEL_CHECKED |
+| `SEED_MORDELL_WEIL_FINITE` | `BSD.Verified.Attempt_BSD_W0021_A00021.mordell_weil_finite_of_two_descent_and_height` | 2 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO` | `BSD.Verified.Attempt_BSD_W0003_A00003.weak_bsd_order_zero_of_kolyvagin_torsion` | 2 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE` | `BSD.Verified.Attempt_BSD_W0022_A00022.weak_bsd_order_one_of_heegner_kolyvagin` | 3 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR` | `BSD.Verified.Attempt_BSD_W0033_A00033.higher_rank_le_order_of_mw_and_kummer_lattice` | 3 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI` | `BSD.Verified.Attempt_BSD_W0008_A00008.kolyvagin_torsion_of_finiteness` | 2 | KERNEL_CHECKED |
+| `ROOT_WEAK_BSD_DIRECT_STEP2` | `BSD.Verified.Attempt_BSD_W0042_A00042.analyticOrder_le_rank_of_central_jet_gram` | 4 | KERNEL_CHECKED |
+| `ROOT_WEAK_BSD_DIRECT_STEP3` | `BSD.Verified.Attempt_BSD_W0043_A00043.rank_le_order_of_order_zero_one_higher` | 3 | KERNEL_CHECKED |
+| `SEED_MORDELL_WEIL_FINITE_STEP1` | `BSD.Verified.Attempt_BSD_W0044_A00044.weak_mordell_weil_finite_step1_of_kummer_selmer_descent` | 2 | KERNEL_CHECKED |
+| `SEED_MORDELL_WEIL_FINITE_STEP2` | `BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit` | 2 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1` | `BSD.Verified.Attempt_BSD_W0047_A00047.heegner_nontorsion_of_order_one` | 2 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2` | `BSD.Verified.Attempt_BSD_W0053_A00053.order_one_finite_generation_and_rank_bound` | 2 | KERNEL_CHECKED |
+| `SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2` | `BSD.Verified.Attempt_BSD_W0134_A00134.kato_kolyvagin_kummer_lattice_bound_of_central_jet` | 2 | KERNEL_CHECKED |
+| `ROOT_WEAK_BSD_DIRECT_STEP2_STEP2` | `BSD.Verified.Attempt_BSD_W0057_A00057.normalized_punctured_central_jet_normal_form_of_inputs` | 2 | KERNEL_CHECKED |
+| `ROOT_WEAK_BSD_DIRECT_STEP2_STEP3` | `BSD.Verified.Attempt_BSD_W0058_A00058.independent_points_of_jet_rank_bound` | 3 | KERNEL_CHECKED |
 
 ## D) Kökten erişilebilirlik
 
@@ -89,6 +89,7 @@ Yetim CLOSED düğümler:
 - Korpus modulleri gecici dizinde yeniden derlendi; .lake icindeki derleme onbellegi (olean) bir kanit sayilmadi.
 - CLOSED/REDUCED hedef tipleri DAG'daki lean_type / reduction_premises metinleridir; eslesmezse 'reduction_premises eslesmiyor' olarak raporlandi (string karsilastirmasi yapilmadi).
 - Kokten erisilebilirlik DAG grafiginden (child_ids) statik olarak hesaplandi; kernel uzerinden bagimlilik dogrulamasi yapilmadi.
+- Lean anonim example bildirimini modul verisine yazmadigi icin tip-kilit dosyasindaki example, ayni terimi tasiyan adlandirilmis __audit_example_replica uzerinden denetlenir; aksiyom kumesi birebir aynidir.
 
 ## Değişmezlik kanıtı (SHA-256)
 

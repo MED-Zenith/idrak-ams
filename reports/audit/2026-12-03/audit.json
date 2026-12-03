@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T18:46:37.747954",
-  "duration_s": 3179.7,
+  "generated_at": "2026-12-03T19:28:38.768765",
+  "duration_s": 946.7,
   "toolchain": "leanprover/lean4:v4.33.1",
   "mathlib_rev": "v4.33.1",
   "dag_path": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\reports\\bsd_dag\\goal_dag.json",
@@ -786,237 +786,183 @@
   "reduced_nodes": [
     {
       "node_id": "ROOT_WEAK_BSD",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Core.weak_bsd_of_continuation_and_order",
       "reduction_module": "BSD.Core",
       "child_count": 2,
-      "duration_s": 104.095
+      "duration_s": 124.548
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0002_A00002.weak_bsd_given_continuation_of_rank_comparisons",
       "reduction_module": "BSD.Verified.V_KimiW2_WeakBSD_Split_827740",
       "child_count": 4,
-      "duration_s": 103.632
+      "duration_s": 124.058
     },
     {
       "node_id": "ROOT_WEAK_BSD_DIRECT",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0020_A00020.weakBSDAll_of_analyticContinuation_and_rank_comparisons",
       "reduction_module": "BSD.Verified.V_BSD_W0020_A00020_T1_113767",
       "child_count": 3,
-      "duration_s": 103.828
+      "duration_s": 102.381
     },
     {
       "node_id": "SEED_MORDELL_WEIL_RAT",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0012_A00012.mordell_weil_of_weak_mordell_weil_and_height_descent",
       "reduction_module": "BSD.Verified.V_BSD_W0012_A00012_T1_989600",
       "child_count": 3,
-      "duration_s": 102.766
+      "duration_s": 102.446
     },
     {
       "node_id": "SEED_MORDELL_WEIL_FINITE",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0021_A00021.mordell_weil_finite_of_two_descent_and_height",
       "reduction_module": "BSD.Verified.V_BSD_W0021_A00021_T1_720911",
       "child_count": 2,
-      "duration_s": 101.005
+      "duration_s": 102.444
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0003_A00003.weak_bsd_order_zero_of_kolyvagin_torsion",
       "reduction_module": "BSD.Verified.V_KimiW3_OrderZero_1185",
       "child_count": 2,
-      "duration_s": 99.685
+      "duration_s": 101.283
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0022_A00022.weak_bsd_order_one_of_heegner_kolyvagin",
       "reduction_module": "BSD.Verified.V_BSD_W0022_A00022_T1_238774",
       "child_count": 3,
-      "duration_s": 106.251
+      "duration_s": 103.195
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0033_A00033.higher_rank_le_order_of_mw_and_kummer_lattice",
       "reduction_module": "BSD.Verified.V_BSD_W0033_A00033_T4_749627",
       "child_count": 3,
-      "duration_s": 104.166
+      "duration_s": 101.568
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0008_A00008.kolyvagin_torsion_of_finiteness",
       "reduction_module": "BSD.Verified.V_BSD_W0008_A00008_T1_95124",
       "child_count": 2,
-      "duration_s": 108.629
+      "duration_s": 99.396
     },
     {
       "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0042_A00042.analyticOrder_le_rank_of_central_jet_gram",
       "reduction_module": "BSD.Verified.V_BSD_W0042_A00042_T4_124202",
       "child_count": 4,
-      "duration_s": 111.562
+      "duration_s": 100.248
     },
     {
       "node_id": "ROOT_WEAK_BSD_DIRECT_STEP3",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0043_A00043.rank_le_order_of_order_zero_one_higher",
       "reduction_module": "BSD.Verified.V_BSD_W0043_A00043_T1_479271",
       "child_count": 3,
-      "duration_s": 101.762
+      "duration_s": 100.976
     },
     {
       "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0044_A00044.weak_mordell_weil_finite_step1_of_kummer_selmer_descent",
       "reduction_module": "BSD.Verified.V_BSD_W0044_A00044_T4_46917",
       "child_count": 2,
-      "duration_s": 102.594
+      "duration_s": 102.072
     },
     {
       "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit",
       "reduction_module": "BSD.Verified.V_BSD_W0045_A00045_T3_536510",
       "child_count": 2,
-      "duration_s": 108.13
+      "duration_s": 105.493
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0047_A00047.heegner_nontorsion_of_order_one",
       "reduction_module": "BSD.Verified.V_BSD_W0047_A00047_T2_484556",
       "child_count": 2,
-      "duration_s": 107.202
+      "duration_s": 106.307
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0053_A00053.order_one_finite_generation_and_rank_bound",
       "reduction_module": "BSD.Verified.V_BSD_W0053_A00053_T1_234739",
       "child_count": 2,
-      "duration_s": 100.522
+      "duration_s": 104.878
     },
     {
       "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0134_A00134.kato_kolyvagin_kummer_lattice_bound_of_central_jet",
       "reduction_module": "BSD.Verified.V_BSD_W0134_A00134_T1_489507",
       "child_count": 2,
-      "duration_s": 103.383
+      "duration_s": 105.155
     },
     {
       "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0057_A00057.normalized_punctured_central_jet_normal_form_of_inputs",
       "reduction_module": "BSD.Verified.V_BSD_W0057_A00057_T1_478352",
       "child_count": 2,
-      "duration_s": 108.014
+      "duration_s": 101.473
     },
     {
       "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3",
-      "status": "MISMATCH",
-      "failed_gate": "V4_AXIOM_AUDIT",
-      "reasons": [
-        "reduction_premises eşleşmiyor.",
-        "Aksiyom denetimi hiçbir bildirim okumadı."
-      ],
+      "status": "KERNEL_CHECKED",
+      "failed_gate": null,
+      "reasons": [],
       "reduction_theorem": "BSD.Verified.Attempt_BSD_W0058_A00058.independent_points_of_jet_rank_bound",
       "reduction_module": "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
       "child_count": 3,
-      "duration_s": 106.167
+      "duration_s": 101.429
     }
   ],
   "reachability": {
@@ -1157,6 +1103,7 @@
     "Lean eszamanliligi OneDrive I/O kisiti nedeniyle 2 is parcacigi ile sinirlandi; her denetim ayri bir Lean surumuyle tek tek calistirildi.",
     "Korpus modulleri gecici dizinde yeniden derlendi; .lake icindeki derleme onbellegi (olean) bir kanit sayilmadi.",
     "CLOSED/REDUCED hedef tipleri DAG'daki lean_type / reduction_premises metinleridir; eslesmezse 'reduction_premises eslesmiyor' olarak raporlandi (string karsilastirmasi yapilmadi).",
-    "Kokten erisilebilirlik DAG grafiginden (child_ids) statik olarak hesaplandi; kernel uzerinden bagimlilik dogrulamasi yapilmadi."
+    "Kokten erisilebilirlik DAG grafiginden (child_ids) statik olarak hesaplandi; kernel uzerinden bagimlilik dogrulamasi yapilmadi.",
+    "Lean anonim example bildirimini modul verisine yazmadigi icin tip-kilit dosyasindaki example, ayni terimi tasiyan adlandirilmis __audit_example_replica uzerinden denetlenir; aksiyom kumesi birebir aynidir."
   ]
 }
