@@ -1,0 +1,4 @@
+[2026-12-03T11:13:30] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP T1: model reddi (moonshotai/kimi-k3.1-pro) — NVIDIA API hatasi: NVIDIA NIM stream wall timeout (300s)
+[2026-12-03T11:20:19] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP T4: model reddi (moonshotai/kimi-k3.1-pro) — NVIDIA API hatasi: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+[2026-12-03T11:20:25] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP: TUR KIRILMA (2 ardisik bos Lean turu) — deneme erken bitirildi, token tasarrufu.
+[2026-12-03T11:20:25] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP: red [LEAN_COMPILE_ERROR] (tur=5, model=gemini/gemini-2.5-flash)

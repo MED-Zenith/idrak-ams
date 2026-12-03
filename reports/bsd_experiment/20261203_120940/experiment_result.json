@@ -1,0 +1,175 @@
+{
+  "experiment": "bsd_focused_single_node",
+  "started_at": "20261203_120940",
+  "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+  "node_title": "Finite meromorphic order has a punctured analytic Taylor normal form",
+  "node_lean_type": "∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 ≠ ⊤ → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)",
+  "node_zero_point_reset": true,
+  "max_attempts": 1,
+  "max_turns": 5,
+  "model_chain": {
+    "primary": "mistralai/mistral-large-4-1t-a52b",
+    "repair": "gemini-2.5-flash",
+    "referee": "stepfun-ai/step-5-preview"
+  },
+  "mathlib_hint_pool": {
+    "limit": 16,
+    "error": "",
+    "count": 16,
+    "hits": [
+      {
+        "rank": 1,
+        "module": "Mathlib.Topology.NhdsWithin",
+        "name": "Filter.EventuallyEq.eq_of_nhdsWithin",
+        "source": "mathlib"
+      },
+      {
+        "rank": 2,
+        "module": "Mathlib.Analysis.Meromorphic.NormalForm",
+        "name": "meromorphicNFAt_iff_analyticAt_or",
+        "source": "mathlib"
+      },
+      {
+        "rank": 3,
+        "module": "Mathlib.Analysis.Meromorphic.NormalForm",
+        "name": "MeromorphicNFAt.meromorphicOrderAt_nonneg_iff_analyticAt",
+        "source": "mathlib"
+      },
+      {
+        "rank": 4,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_eq_int_iff",
+        "source": "mathlib"
+      },
+      {
+        "rank": 5,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_ne_top_iff",
+        "source": "mathlib"
+      },
+      {
+        "rank": 6,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "MeromorphicAt.meromorphicOrderAt_nonneg_iff",
+        "source": "mathlib"
+      },
+      {
+        "rank": 7,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "MeromorphicAt.meromorphicOrderAt_comp",
+        "source": "mathlib"
+      },
+      {
+        "rank": 8,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_comp_of_deriv_ne_zero",
+        "source": "mathlib"
+      },
+      {
+        "rank": 9,
+        "module": "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "name": "Filter.EventuallyEq.iteratedDeriv_eq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 10,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "MeromorphicOn.logDeriv_mul_eventuallyEq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 11,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "MeromorphicOn.logDeriv_prod_eventuallyEq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 12,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "Meromorphic.logDeriv_prod_eventuallyEq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 13,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "MeromorphicOn.logDeriv_finprod_eventuallyEq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 14,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "Meromorphic.logDeriv_finprod_eventuallyEq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 15,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "MeromorphicOn.logDeriv_finprod_zpow_eventuallyEq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 16,
+        "module": "Mathlib.Analysis.Meromorphic.LogDeriv",
+        "name": "Meromorphic.logDeriv_finprod_zpow_eventuallyEq",
+        "source": "mathlib"
+      }
+    ],
+    "contains_meromorphic_order_lemma": true
+  },
+  "attempts": [
+    {
+      "attempt_id": "EXPT_W0001_A00001",
+      "turns_used": 4,
+      "accepted": false,
+      "stage_reached": "NO_LEAN_SUBMISSION",
+      "rejection_code": "NO_LEAN_BLOCK",
+      "rejection_detail": "No ```lean ... ``` block found (`NO_LEAN_BLOCK`). Output ZERO excess prose and emit the FULL compilable Lean 4 module inside `namespace BSD.Verified.Attempt_EXPT_W0001_A00001` now.",
+      "served_model": "gemini/gemini-2.5-flash",
+      "total_tokens": 37287,
+      "prompt_tokens": 35937,
+      "completion_tokens": 1350,
+      "duration_s": 504.27,
+      "promoted_module": "",
+      "chosen_theorem": "",
+      "turn_codes": [
+        {
+          "turn": 1,
+          "stage": "MODEL_REFUSED",
+          "rejection_code": "MODEL_REFUSED",
+          "tokens": null,
+          "duration_s": 153.37
+        },
+        {
+          "turn": 2,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 11976,
+          "duration_s": 189.1
+        },
+        {
+          "turn": 3,
+          "stage": "MODEL_REFUSED",
+          "rejection_code": "MODEL_REFUSED",
+          "tokens": null,
+          "duration_s": 150.05
+        },
+        {
+          "turn": 4,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 12935,
+          "duration_s": 6.99
+        }
+      ],
+      "lean_code_excerpt": ""
+    }
+  ],
+  "accepted": false,
+  "attempts_used": 1,
+  "total_tokens": 37287,
+  "elapsed_s": 504.3,
+  "promoted_module": "",
+  "chosen_theorem": "",
+  "verified_modules_after": 34,
+  "sandbox_dir": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\reports\\bsd_experiment\\20261203_120940"
+}

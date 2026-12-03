@@ -1,0 +1,39 @@
+{
+  "status": "OK",
+  "health": "INTERVENTION_NEEDED",
+  "summary": "No REDUCED branch currently has a concrete mathematical counterexample, so no pruning is warranted; the L'-punctured-germ normalizations are the correct repair for the Function.update analyticity issue. The main losses are technical: an unresolved AddSubgroup/Submodule coercion in the rank-bound leaf, repeated WithTop.map rewriting in the meromorphic normal form, an abs_nonneg misuse in the Tate-limit leaf, and several best_draft_errs=1 leaves failing only on cross-attempt references or statement mismatches.",
+  "last_audit_at": "2026-12-03 09:12:50",
+  "served_model": "experiential/ergo-1.0",
+  "duration_s": 129.96,
+  "trigger": "scheduled",
+  "dry_run": false,
+  "applied_actions": [
+    {
+      "action": "SET_HINT",
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+      "hint": "After building psi : M →ₗ[ℤ] (Fin n → ℤ), never mention phi.ker again; set K := LinearMap.ker psi. Then M ⧸ K ≃ₗ[ℤ] LinearMap.range psi via LinearMap.quotKerEquivRange psi, and range psi is a submodule of (Fin n → ℤ), so Module.finrank ℤ (range psi) ≤ n (use finrank monotonicity for the subtype incl"
+    },
+    {
+      "action": "SET_HINT",
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+      "hint": "Do not simp/rewrite with WithTop.map. From htop obtain n : ℤ and hn : (n : WithTop ℤ) = meromorphicOrderAt L 1 using WithTop.ne_top_iff_exists.mp htop, then rw [← hn] at h0 h1 ⊢. Split with lt_or_ge n 0: if n < 0 take the left branch; otherwise convert h0 h1 to n ≠ 0 and n ≠ 1 by exact_mod_cast, get"
+    },
+    {
+      "action": "SET_HINT",
+      "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2_STEP2",
+      "hint": "abs_nonneg only proves 0 ≤ |x|; it cannot close |h P - h₀ P| ≤ C. Extract the explicit geometric tail bound from the Cauchy argument for a n P = 4^(-n) * h₀ ((2^n : ℕ) • P), e.g. |a n P - h P| ≤ (C/3) * 4^(-n), specialize at n = 0, and finish with abs_le.mpr ⟨by linarith, by linarith⟩. Prove 0 ≤ h P"
+    },
+    {
+      "action": "PIN_NODE",
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
+      "reason": "best_draft_errs = 1 and neither recorded failure is mathematical: one candidate proved a different theorem (CHALLENGE_TYPE_MISMATCH) and the other called Attempt_BSD_W0053_A00053.order_one_finite_gene"
+    }
+  ],
+  "rejected_actions": [
+    {
+      "action": "PIN_NODE",
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1",
+      "guard_reason": "MAX_PINS_EXCEEDED"
+    }
+  ]
+}

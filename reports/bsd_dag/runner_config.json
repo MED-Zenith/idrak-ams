@@ -1,0 +1,8 @@
+{
+  "model_slot": "auto",
+  "repair_slot": "explabs-deepseek-v4.1-flash-free",
+  "max_turns": 5,
+  "wave_pause_s": 20,
+  "thinking_mode": "auto",
+  "updated_at": "2026-12-02 14:23:48"
+}

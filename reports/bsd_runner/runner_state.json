@@ -1,0 +1,19 @@
+{
+  "run_id": "BSD_20261203_065132",
+  "status": "STOPPED",
+  "wave_idx": 152,
+  "attempt_idx": 152,
+  "dag_counts": {
+    "total": 43,
+    "open": 19,
+    "reduced": 18,
+    "closed": 6,
+    "open_dynamic_leaves": 17
+  },
+  "verified_modules": 34,
+  "last_node": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
+  "last_served_model": "moonshotai/kimi-k3.1-pro",
+  "breakthrough_halt": false,
+  "updated_at": "2026-12-03 09:35:50",
+  "current_attempt_id": "BSD_W0152_A00152"
+}

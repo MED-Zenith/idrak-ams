@@ -1,0 +1,930 @@
+{
+  "updated_at": "2026-12-03 09:31:15",
+  "dag_counts": {
+    "total": 43,
+    "open": 19,
+    "reduced": 18,
+    "closed": 6,
+    "open_dynamic_leaves": 17
+  },
+  "classical_paused_count": 10,
+  "open_higher_rank_count": 8,
+  "micro_ladder": [
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+      "title": "Finite meromorphic order has a punctured analytic Taylor normal form",
+      "status": "OPEN",
+      "depth": 4,
+      "attempts": 8,
+      "failed_attempts": 8
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+      "title": "Finite-kernel lattice rank estimate",
+      "status": "OPEN",
+      "depth": 3,
+      "attempts": 8,
+      "failed_attempts": 8
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+      "title": "Lattice extraction from a finrank lower bound",
+      "status": "OPEN",
+      "depth": 4,
+      "attempts": 11,
+      "failed_attempts": 11
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2_STEP2",
+      "title": "Tate dyadic canonicalization",
+      "status": "OPEN",
+      "depth": 3,
+      "attempts": 11,
+      "failed_attempts": 11
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1_STEP2",
+      "title": "Finite two-quotient gives doubling representatives",
+      "status": "CLOSED",
+      "depth": 3,
+      "attempts": 1,
+      "failed_attempts": 0
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP2",
+      "title": "Positive quadratic height forces infinite order",
+      "status": "CLOSED",
+      "depth": 4,
+      "attempts": 1,
+      "failed_attempts": 0
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP3",
+      "title": "Rank-one algebra for finitely generated abelian groups",
+      "status": "CLOSED",
+      "depth": 3,
+      "attempts": 1,
+      "failed_attempts": 0
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP3",
+      "title": "Abstract height descent from modulo-two finiteness",
+      "status": "CLOSED",
+      "depth": 2,
+      "attempts": 1,
+      "failed_attempts": 0
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP2",
+      "title": "Finite additive groups are pointwise torsion",
+      "status": "CLOSED",
+      "depth": 4,
+      "attempts": 1,
+      "failed_attempts": 0
+    }
+  ],
+  "open_higher_rank": [
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+      "title": "Finite-kernel lattice rank estimate",
+      "depth": 3,
+      "attempts": 8,
+      "micro_closable": true
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+      "title": "Finite meromorphic order has a punctured analytic Taylor normal form",
+      "depth": 4,
+      "attempts": 8,
+      "micro_closable": true
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+      "title": "Lattice extraction from a finrank lower bound",
+      "depth": 4,
+      "attempts": 11,
+      "micro_closable": true
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP1",
+      "title": "Normalized higher central analytic jet",
+      "depth": 4,
+      "attempts": 3,
+      "micro_closable": false
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP2",
+      "title": "Kato–Kolyvagin central-derivative Kummer realization",
+      "depth": 4,
+      "attempts": 4,
+      "micro_closable": false
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
+      "title": "Exclude infinite central vanishing order",
+      "depth": 4,
+      "attempts": 7,
+      "micro_closable": false
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP2",
+      "title": "Central jet order bounds the Mordell–Weil rank",
+      "depth": 4,
+      "attempts": 7,
+      "micro_closable": false
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+      "title": "Higher order (≠ 0, 1): analytic order ≤ algebraic rank",
+      "depth": 2,
+      "attempts": 8,
+      "micro_closable": false
+    }
+  ],
+  "tracks": {
+    "TRACK_A_KUDLA_RALLIS_HGZ": {
+      "track_id": "TRACK_A_KUDLA_RALLIS_HGZ",
+      "title": "Track A — Kudla–Rallis Iterated Theta/Seesaw × Higher Gross–Zagier",
+      "goal": "Bridge central Taylor jet order q >= 2 to Néron–Tate Gram regulator and independent points.",
+      "active_ideas": [
+        {
+          "idea_id": "IDEA_3D3C497D",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Torsion-Quotient Lattice Extraction via Finitely Generated PID Modules",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 85,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_45231775",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER_STEP1",
+          "title": "Order-Cases Normal Form and Higher-Order Central Jet Vanishing for Meromorphic L-Series",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 85,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_E303E08D",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2_STEP2",
+          "title": "TateDyadicHeightGeometricSeriesCanonicalization",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 75,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_03C03407",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER_STEP1_STEPB",
+          "title": "WithTop ℤ Order Trichotomy via Untop and Integer Dichotomy",
+          "status": "TESTED",
+          "skeptic_verdict": "UNREVIEWED",
+          "python_passed": true,
+          "score": 75,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_ARCH_01",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "Iterated Kudla-Rallis Theta Chains x Higher Gross-Zagier x Nekovar Selmer x ValueFamilies x HeightLe Cancellation",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 75,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_E2CCECEC",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2",
+          "title": "The exchange identity leaves a nonnegative companion height",
+          "status": "PROPOSED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": null,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_313587E9",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2",
+          "title": "Duplication is a base-point-free degree-four height map",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_DA547DE9",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "Rallis leading-jet regulator forces independent points",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_DAD74931",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "A nonzero Rallis jet becomes a nonzero height regulator",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_81DB998E",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Saturated free submodule extraction via Smith normal form",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 60,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_03F275AE",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2_STEP2",
+          "title": "GrandSynthesis DyadicCanonicalHeight⊗NekovarSelmer⊗ChebotarevRank≥2",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_0CECB934",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
+          "title": "KudlaSeesawMeromorphicNonTopExclusion",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_E84BC432",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "Theta-Jet to Mordell–Weil Rank",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_52317DC4",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Néron–Tate Gram determinants turn Selmer lower bounds into lattices",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_E1178160",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Néron-Tate Gram Determinant and Saturated Lattice Extraction for Rank >= 2",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_4D62A817",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1_STEP1",
+          "title": "Height-bounded coset search certified by a finite Selmer sieve",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_66B3D016",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Twist–seesaw–Selmer determinant ladder for rank at least two",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_FE1B7D11",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
+          "title": "Punctured representative and central jet",
+          "status": "PROPOSED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": 45,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_BE75F20A",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP3",
+          "title": "A WithTop order dispatcher isolates the higher-rank bound",
+          "status": "PROPOSED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": 45,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_37D986E8",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2",
+          "title": "Meromorphic rigidity reduces the order bound to one normalized central jet",
+          "status": "PROPOSED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": 45,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_AD18C29E",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP1",
+          "title": "Prime-by-prime Euler-factor seesaw",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 35,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_3F5A7741",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "Punctured Laurent normal form isolates the finite higher jet",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 35,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_E085DF70",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1",
+          "title": "Seesaw–Rallis Heegner Height Positivity Bridge",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 30,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_9A30D8FC",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+          "title": "Punctured Analytic Taylor Normal Form via Laurent-Weierstrass Principal Part Isolation",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 30,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_9DB5DD85",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+          "title": "Finite-Kernel Lattice Rank Bound via Minkowski Second Metric",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 30,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_5289084E",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP2",
+          "title": "Unified Kudla-Seesaw Regulator Non-Degeneracy for Higher Ranks",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 30,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_ADEDD664",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP2",
+          "title": "Meromorphic Representative Normalization and Local Taylor Bound",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 30,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_83B37E84",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+          "title": "Kudla–Rallis Seesaw Height Formula for Higher Rank",
+          "status": "TRIED",
+          "skeptic_verdict": "UNREVIEWED",
+          "python_passed": true,
+          "score": 20,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_4CA4E3CD",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2_STEP2",
+          "title": "TateDyadicGeometricSeriesCanonicalization",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 15,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_35BFA70D",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP1",
+          "title": "Laurent-Taylor extractor for the normalized central q-jet",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 15,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_02A5DB71",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+          "title": "Kudla-Rallis Seesaw Height Formula for Rank ≥ 2 Selmer Control",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 0,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_2123F99F",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
+          "title": "Laurent valuation to Taylor multiplicity",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": -500,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_959FC605",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "Theta-height Selmer comparison",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": -500,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_57FF1842",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2",
+          "title": "Northcott by clearing denominators into finitely many lattices",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": -500,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_987A528C",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1",
+          "title": "Base change to the two-division field has a finite kernel",
+          "status": "PROVED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": -500,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_F51DA51A",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP3",
+          "title": "A Rallis–Néron height isometry into the analytic order jet",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": -500,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_1F7F33A1",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2",
+          "title": "A Rallis–Gross–Zagier central-jet Gram matrix forces analytic order below Mordell–Weil rank",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": -500,
+          "domains": 2
+        }
+      ],
+      "proved_count": 6,
+      "promising_count": 6,
+      "refuted_count": 53
+    },
+    "TRACK_B_PARITY_TWIST_INDUCTION": {
+      "track_id": "TRACK_B_PARITY_TWIST_INDUCTION",
+      "title": "Track B — Dokchitser Parity × Quadratic Twist (ZeroFreeTwist) Rank-Drop Induction",
+      "goal": "Induct analytic/algebraic rank comparisons via effective Chebotarev twist families and explicit formulas.",
+      "active_ideas": [
+        {
+          "idea_id": "IDEA_C55BB598",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
+          "title": "Kolyvagin–Chebotarev–Selmer Parity Bridge for Analytic Rank One",
+          "status": "TESTED",
+          "skeptic_verdict": "UNREVIEWED",
+          "python_passed": true,
+          "score": 75,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_ARCH_04",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
+          "title": "GRH Mestre-Weil Explicit Formula x Punctured Meromorphic Jet x Spectral Trace x MinkowskiSecond",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 75,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_7BBFC3B1",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1_STEP1",
+          "title": "Chebotarev-selected local Kummer conditions with Rallis–Seesaw rank propagation",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 45,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_E0082889",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Meromorphic Regularization and Analytic Continuation Match for Weak BSD at s = 1",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_7B7A7368",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "Chebotarev–Selmer Jet Obstruction",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_F39139B3",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
+          "title": "DokchitserParityChebotarevZeroFreeOrderExclusion",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_759B6BF5",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Meromorphic Regularization and Analytic Continuation Match for Weak BSD",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_C4B8A8F3",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
+          "title": "SeesawTheoremChebotarevZeroFreeOrderExclusion",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_305E8E5C",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
+          "title": "ChebotarevTwistSeesawOrderExclusion",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_AC68F828",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1",
+          "title": "Kolyvagin–Chebotarev Non-Torsion Heegner Point from Order One",
+          "status": "TRIED",
+          "skeptic_verdict": "UNREVIEWED",
+          "python_passed": true,
+          "score": 20,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_7AB04E9A",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+          "title": "Chebotarev Frobenius Filter for Quadratic Twist Parity Induction",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 15,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_1F05229B",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP2",
+          "title": "Dokchitser Parity and Selmer Rank Compatibility with Meromorphic Jet Orders",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 15,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_8E142346",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER_STEP1",
+          "title": "Multi-Domain Selmer-Rank Parity and Higher-Rank Height Pairing Synthesis",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": -500,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_ARCH_02",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "GRH Effective Chebotarev x Dokchitser Parity x Twist Rank-Drop Induction x Rank<=1 Base",
+          "status": "PROVED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": -500,
+          "domains": 4
+        }
+      ],
+      "proved_count": 2,
+      "promising_count": 3,
+      "refuted_count": 17
+    },
+    "TRACK_C_GARRETT_NEKOVAR_SELMER": {
+      "track_id": "TRACK_C_GARRETT_NEKOVAR_SELMER",
+      "title": "Track C — Garrett Triple-Product p-adic L × Nekovář Selmer Complexes",
+      "goal": "Bound p-Selmer corank and extract Mordell–Weil lattice embeddings via derived Euler classes.",
+      "active_ideas": [
+        {
+          "idea_id": "IDEA_226BA3DF",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP2",
+          "title": "Kato-Kolyvagin Kummer Devissage and Derived Bockstein Regulator Isomorphism for q >= 2",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 85,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_32CFF1AE",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "Kato-Kolyvagin Kummer Lattice Bound with Nekovar Selmer Complexes",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 85,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_ARCH_03",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "Garrett Triple-Product p-adic L-Functions x Elliptic Stark x Nekovar p-adic Heights x ReciprocityLaw",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 75,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_ARCH_05",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "Chabauty-Kim Non-Abelian Selmer x p-adic Hodge Kisin Charts x Finite-Kernel Integral Kummer Detector",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 75,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_ARCH_06",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "Bhargava-Shankar-Alpoge Average Selmer x Kudla-Millson SO(2,n) x Borcherds Lift x Stickelberger x Mordell-Weil",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 75,
+          "domains": 5
+        },
+        {
+          "idea_id": "IDEA_E718A4DF",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1",
+          "title": "Kummer S-unit characters bound the split Selmer group",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_B67DAD71",
+          "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1",
+          "title": "The locked Finset is exactly a finite two-quotient",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_91CE7DE3",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "A nonexceptional p-adic jet becomes a uniform Selmer length obstruction",
+          "status": "TESTED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 75,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_5C873F25",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Torsion-Free Quotient Lattice Extraction and Finrank Isomorphism",
+          "status": "TRIED",
+          "skeptic_verdict": "PROMISING",
+          "python_passed": true,
+          "score": 60,
+          "domains": 3
+        },
+        {
+          "idea_id": "IDEA_3C8841CC",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+          "title": "Higher-Rank Selmer Flag Filtration and Analytic Order Bounds",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_5E26B9EA",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP2",
+          "title": "Grand Synthesis: Garrett-Nekovar-Chebotarev Five-Domain Theta Seesaw Kummer Devissage",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 6
+        },
+        {
+          "idea_id": "IDEA_4B800D10",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2",
+          "title": "Finite-level Selmer bound to rank one",
+          "status": "PROPOSED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": 45,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_45E13AD0",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP3",
+          "title": "Patched Euler systems bound Selmer corank by the normalized analytic jet",
+          "status": "PROPOSED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": 45,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_5592CB3F",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "GRH-Chebotarev finite-level Kummer detector",
+          "status": "PROPOSED",
+          "skeptic_verdict": "UNREVIEWED",
+          "python_passed": null,
+          "score": 35,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_8F925EA3",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+          "title": "Chebotarev-controlled Selmer jets isolate phantom Sha directions",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 20,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_DDA27C67",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+          "title": "Chabauty-Kim Non-Abelian Selmer and Kisin Charts for Integral Mordell-Weil Lattices",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": -500,
+          "domains": 4
+        },
+        {
+          "idea_id": "IDEA_1012306E",
+          "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3",
+          "title": "GRH-Chebotarev Selmer rank bridge",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": -500,
+          "domains": 2
+        },
+        {
+          "idea_id": "IDEA_7BD16BBA",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2",
+          "title": "Euler-system descent over a finite Mordell–Weil module",
+          "status": "PROVED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": null,
+          "score": -500,
+          "domains": 2
+        }
+      ],
+      "proved_count": 3,
+      "promising_count": 4,
+      "refuted_count": 19
+    }
+  },
+  "infrastructure_audit": [
+    {
+      "asset": "Mathlib.NumberTheory.Height (local Lean 4.33.1)",
+      "status": "READY_IMPORT",
+      "declarations": 150,
+      "notes": "Directly importable in bsd_v1_lean (Basic: 85, NumberField: 30, MvPolynomial: 25, Projectivization: 9, EllipticCurve: 1)."
+    },
+    {
+      "asset": "MichaelStollBayreuth/EllipticCurves (Lean 4.37.0-rc1)",
+      "status": "PORT_CANDIDATE",
+      "declarations": null,
+      "notes": "Complete sorry-free Mordell–Weil theorem, explicit 2-descent, 2-Selmer group, and local formal group; requires porting from v4.37.0-rc1 to v4.33.1."
+    },
+    {
+      "asset": "Local lean-grh corpus (RH.GRH + RH.Compact, Lean 4.35.0)",
+      "status": "PORT_CANDIDATE",
+      "declarations": 31244,
+      "notes": "Indexed locally (RH.GRH: 22131, RH.Compact: 9113) with Kisin, SelmerData, SiegelWeil.RallisInner, Weil.Seesaw, QuadraticTwist, Minkowski."
+    }
+  ],
+  "benchmark_curves": [
+    {
+      "label": "11a1",
+      "conductor": 11,
+      "rank": 0,
+      "analytic_order": 0
+    },
+    {
+      "label": "37a1",
+      "conductor": 37,
+      "rank": 1,
+      "analytic_order": 1
+    },
+    {
+      "label": "43a1",
+      "conductor": 43,
+      "rank": 1,
+      "analytic_order": 1
+    },
+    {
+      "label": "389a1",
+      "conductor": 389,
+      "rank": 2,
+      "analytic_order": 2
+    },
+    {
+      "label": "433a1",
+      "conductor": 433,
+      "rank": 2,
+      "analytic_order": 2
+    },
+    {
+      "label": "5077a1",
+      "conductor": 5077,
+      "rank": 3,
+      "analytic_order": 3
+    },
+    {
+      "label": "234446a1",
+      "conductor": 234446,
+      "rank": 4,
+      "analytic_order": 4
+    }
+  ]
+}

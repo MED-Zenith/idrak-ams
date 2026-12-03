@@ -1,0 +1,209 @@
+# Rol -> model atamalari.
+#
+# KOD TABANINDA MODEL ADI SABIT YAZILMAZ. Model degistirmek buradaki
+# slot degistirmektir; kod degismez (INV-23).
+#
+# === UCRETSIZ API MODU (2026-10-19 karari) ================================
+# Ozel model egitimi IPTAL edildi (Kaggle hesabi "resource abuse" gerekcesiyle
+# banlandi; kernel modeli public tunel ile SUNUYORDU — yasak). Reinmann artik
+# UCRETSIZ API kotalariyla calisir:
+#   - Birincil: OpenRouter ucretsiz modelleri (nvidia/nemotron-550b:free vb.)
+#   - Yedek   : OpenRouter 120B :free -> NVIDIA NIM (glm-5.3, nemotron-550b)
+#   - Fallback zinciri baglanti hatasinda OTTOMATIK devreye girer
+#     (providers/fallback.py); 429/503'te saglayici geri-cekilme yapar.
+#
+# BUTCE NOTU: ucretsiz uclarin cikti tavani ~8192 token'dir (saglayici
+# MAX_NUM_PREDICT ile kirpar). Bu yuzden num_predict=8192 kullanilir;
+# NVIDIA NIM yedeginde tavan 16384'e kadar cikabilir.
+#
+# === KALITE KATMANI (2026-12-03 olcumu) ====================================
+# 5 izole deneyde sunucu basina tur/ret istatistikleri olculdu. Zincirlerden
+# CIKARILAN yuvalar (olculmus gerekce):
+#   gemini-3.5-flash-lite, gemini-3.1-flash-lite  -> Lean modulu yazacak
+#       kapasite yok (kucuk model + dusuk cikti tavani)
+#   gemma-4-26b-a4b-it, gemma-4-31b-it            -> max_predict=8192; tam
+#       Lean modulü icin yetersiz
+#   or-ernie-5.5-flash-free                        -> olculmus: 429 + bos cevap
+#   gemini-3.5-flash                               -> olculmus: 90 sn timeout
+#   zai-glm-4.7-flash-free, zai-glm-4.5-flash-free -> olculmus: 429 overloaded
+#   or-flint-v1-free, or-nemotron-nano-30b-free    -> zayif/kucuk
+#
+# BILerek TUTULANLAR:
+#   gemini-2.5-flash  -> "eski" olmasina ragmen motorun urettigi EN IYI Lean
+#       kodunu bu model uretti (Deney 1 deneme 2: dogru lemma
+#       `meromorphicOrderAt_eq_int_iff`; Deney 3 deneme 2: tam kanit iskeleti).
+#       Sorunu model yasi degil, %59 BOS TUR uretmesi -> bu bir PROMPT/PROTOKOL
+#       sorunudur; motor tarafinda "TUR KIRILMA" ve code-only kurtarma ile
+#       kapatildi. Birincil hedef: bu modeli atmak degil, bos tur maliyetini
+#       azaltmak.
+#   kimi-k3.1-pro    -> "MODEL_REFUSED" kayitlari aslinda NVIDIA 503
+#       (queue max_wait_ms) hatasidir; model reddetmiyor, saglayici kuyrugu
+#       dolu. Bu yuzden birincil model olarak TUTULDU.
+# ============================================================================
+
+defaults:
+  temperature: 0.6
+  top_p: 0.95
+  num_predict: 16384
+
+schema_files: src/reinmann/agents/schemas/
+
+roles:
+
+  # --- Matematiksel cekirdek -------------------------------------------
+  R:MATHEMATICIAN:
+    slot: kimi-k3.1-pro
+    fallback_slot: [explabs-ergo-1.0-free, explabs-gpt-6-luna-free, gemini-4-hydrogen, explabs-deepseek-v4.1-flash-free, gemini-3.8-flash, gonka-glm-5.3-flash, kilo-auto-free, gemini-2.5-flash, gemini-3.7-flash, gemini-3.6-flash, mistral-large-4-1t-a52b, nemotron-550b, nemotron-3.5-super-vl, step-5-preview, or-nemotron-120b-free, or-openrouter-free]
+    temperature: 0.6
+    top_p: 0.95
+    num_predict: 16384
+    schema: proof_attempt
+    output_schema: math_probe_v1
+    prompt: src/reinmann/prompts/roles/mathematician.en.md
+    surfaces: [A:UNJUSTIFIED_STEP, A:CONTEXT_LEAK, A:INDEPENDENT_REDUCTION]
+
+  R:FORMALIZER:
+    slot: explabs-deepseek-v4.1-flash-free
+    fallback_slot: [explabs-ergo-1.0-free, gemini-3.8-flash, explabs-gpt-6-luna-free, gonka-glm-5.3-flash, kilo-auto-free, gemini-2.5-flash, gemini-3.7-flash, nemotron-550b, mistral-large-4-1t-a52b, nemotron-3.5-super-vl, step-5-preview, or-nemotron-120b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 16384
+    schema: lean_package
+    output_schema: lean_package
+    prompt: src/reinmann/prompts/roles/proof_engineer.en.md
+    surfaces: [A:SCOPE_MISMATCH, A:TYPE_MISMATCH, A:HYPOTHESIS_UNMET]
+
+  R:PROOF_ENGINEER:
+    slot: explabs-deepseek-v4.1-flash-free
+    fallback_slot: [explabs-ergo-1.0-free, gemini-3.8-flash, explabs-gpt-6-luna-free, gonka-glm-5.3-flash, kilo-auto-free, gemini-2.5-flash, gemini-3.7-flash, nemotron-550b, mistral-large-4-1t-a52b, nemotron-3.5-super-vl, step-5-preview, or-nemotron-120b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 16384
+    schema: lean_package
+    output_schema: lean_package
+    prompt: src/reinmann/prompts/roles/proof_engineer.en.md
+    surfaces: [A:SCOPE_MISMATCH, A:TYPE_MISMATCH, A:HYPOTHESIS_UNMET]
+
+  R:ADVERSARY:
+    slot: step-5-preview
+    fallback_slot: [gemini-4-hydrogen, gemini-3.8-flash, gemini-2.5-flash, explabs-gpt-6-luna-free, kilo-auto-free, gonka-glm-5.3-flash, nemotron-3.5-super-vl, mistral-large-4-1t-a52b, nemotron-550b, or-nemotron-550b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 4096
+    schema: attack_report
+    output_schema: audit_report_v1
+    prompt: src/reinmann/prompts/roles/adversary.en.md
+    surfaces: [A:COUNTEREXAMPLE_CERTIFIED, A:BOUNDARY_CASE, A:EQUIVALENCE_TEST]
+
+  R:ADVERSARIAL_AUDITOR:
+    slot: step-5-preview
+    fallback_slot: [gemini-4-hydrogen, gemini-3.8-flash, gemini-2.5-flash, explabs-gpt-6-luna-free, kilo-auto-free, gonka-glm-5.3-flash, nemotron-3.5-super-vl, mistral-large-4-1t-a52b, nemotron-550b, or-nemotron-550b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 4096
+    schema: attack_report
+    output_schema: audit_report_v1
+    prompt: src/reinmann/prompts/roles/adversary.en.md
+    surfaces: [A:COUNTEREXAMPLE_CERTIFIED, A:BOUNDARY_CASE, A:EQUIVALENCE_TEST]
+
+  # --- Epistemik denetim ------------------------------------------------
+  R:SKEPTIC:
+    slot: step-5-preview
+    fallback_slot: [gemini-4-hydrogen, gemini-3.8-flash, gemini-2.5-flash, explabs-gpt-6-luna-free, kilo-auto-free, gonka-glm-5.3-flash, nemotron-3.5-super-vl, mistral-large-4-1t-a52b, nemotron-550b, or-nemotron-550b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 8192
+    schema: skeptic_review
+    prompt: src/reinmann/prompts/roles/skeptic.en.md
+    surfaces: [A:ASSUMPTION_DEPENDENCY, A:INDEPENDENT_REBUILD]
+
+  R:VERIFIER:
+    slot: mistral-large-4-1t-a52b
+    fallback_slot: [nemotron-550b, nemotron-3.5-super-vl, or-nemotron-550b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 8192
+    schema: verifier_package
+    prompt: src/reinmann/prompts/roles/verifier.en.md
+    surfaces: [A:STRATEGY_ATTACK, A:LIBRARY_CONFLICT, A:INDEPENDENT_REBUILD]
+
+  R:FORMATTER:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [nemotron-3.5-super-vl, nemotron-550b, minimax-m3.1-flash, mistral-large-4-1t-a52b, or-nemotron-120b-free, or-openrouter-free]
+    temperature: 0.1
+    top_p: 0.95
+    num_predict: 4096
+    schema: proof_attempt
+    output_schema: claim_extraction_v1
+    prompt: src/reinmann/prompts/roles/mathematician.en.md
+    surfaces: [A:CONTEXT_LEAK]
+
+  R:CLAIM_EXTRACTOR:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [nemotron-3.5-super-vl, nemotron-550b, minimax-m3.1-flash, mistral-large-4-1t-a52b, or-nemotron-120b-free, or-openrouter-free]
+    temperature: 0.1
+    top_p: 0.95
+    num_predict: 2048
+    schema: proof_attempt
+    output_schema: claim_extraction_v1
+    prompt: src/reinmann/prompts/roles/mathematician.en.md
+    surfaces: [A:CONTEXT_LEAK]
+
+  # --- Kesif ve formulasyon ---------------------------------------------
+  R:HYPOTHESIS_GENERATOR:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [kimi-k3.1-pro, mistral-large-4-1t-a52b, nemotron-550b, minimax-m3.1-flash, nemotron-3.5-super-vl, or-nemotron-550b-free, or-nemotron-120b-free, or-nemotron-lightning-free, or-openrouter-free]
+    temperature: 0.6
+    top_p: 0.95
+    num_predict: 16384
+    schema: hypothesis
+    prompt: src/reinmann/prompts/roles/hypothesis_generator.en.md
+    surfaces: [A:INDEPENDENT_REDUCTION]
+
+  R:RESEARCHER:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [kimi-k3.1-pro, mistral-large-4-1t-a52b, nemotron-550b, minimax-m3.1-flash, nemotron-3.5-super-vl, or-nemotron-550b-free, or-nemotron-120b-free, or-nemotron-lightning-free, or-openrouter-free]
+    temperature: 0.6
+    top_p: 0.95
+    num_predict: 16384
+    schema: research_report
+    prompt: src/reinmann/prompts/roles/researcher.en.md
+    surfaces: [A:INDEPENDENT_REBUILD]
+
+  R:LIBRARY_CURATOR:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [kimi-k3.1-pro, mistral-large-4-1t-a52b, nemotron-550b, minimax-m3.1-flash, nemotron-3.5-super-vl]
+    temperature: 0.6
+    top_p: 0.95
+    num_predict: 8192
+    schema: failure_pattern
+    output_schema: math_probe_v1
+    prompt: src/reinmann/prompts/roles/library_curator.en.md
+    surfaces: [A:ASSUMPTION_DEPENDENCY]
+
+  R:REPORTER:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [nemotron-3.5-super-vl, nemotron-550b, mistral-large-4-1t-a52b, minimax-m3.1-flash, or-nemotron-120b-free, or-openrouter-free]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 4096
+    schema: research_report
+    prompt: src/reinmann/prompts/roles/reporter.en.md
+    surfaces: []
+
+  R:SUPERVISOR:
+    slot: explabs-ergo-1.0-free
+    fallback_slot: [explabs-gpt-6-luna-free, kimi-k3.1-pro, gemini-4-hydrogen, step-5-preview, gemini-3.8-flash, explabs-deepseek-v4.1-flash-free, gonka-glm-5.3-flash, kilo-auto-free, gemini-2.5-flash]
+    temperature: 0.2
+    top_p: 0.95
+    num_predict: 4096
+    schema: attack_report
+    prompt: src/reinmann/prompts/roles/adversary.en.md
+    surfaces: [A:COUNTEREXAMPLE_CERTIFIED, A:STRATEGY_ATTACK]
+
+# DIKKAT: R:EXPERIMENTALIST burada YOK. Deneyselci model kullanmaz
+# (sympy/mpmath/Arb — CPU).
+#
+# NOT: REINMANN_DEFAULT_SLOT env degiskeni tum slot atamalarini Ezer
+# (registry.py role()); manuel slot secimi icin kullanilir.
+#   Ornek: $env:REINMANN_DEFAULT_SLOT = "glm-5.3"

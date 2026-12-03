@@ -1,0 +1,2 @@
+[console_scripts]
+reinmann = reinmann.cli:main

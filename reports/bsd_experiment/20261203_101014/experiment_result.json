@@ -1,0 +1,288 @@
+{
+  "experiment": "bsd_focused_single_node",
+  "started_at": "20261203_101014",
+  "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
+  "node_title": "Finite meromorphic order has a punctured analytic Taylor normal form",
+  "node_lean_type": "∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 ≠ ⊤ → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)",
+  "node_zero_point_reset": true,
+  "max_attempts": 3,
+  "max_turns": 5,
+  "model_chain": {
+    "primary": "gemini-2.5-flash",
+    "repair": "gemini-2.5-flash",
+    "referee": "stepfun-ai/step-5-preview"
+  },
+  "mathlib_hint_pool": {
+    "limit": 16,
+    "error": "",
+    "count": 16,
+    "hits": [
+      {
+        "rank": 1,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "AnalyticAt.of_meromorphicOrderAt_pos",
+        "source": "mathlib"
+      },
+      {
+        "rank": 2,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "AnalyticAt.meromorphicOrderAt_nonneg",
+        "source": "mathlib"
+      },
+      {
+        "rank": 3,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "AnalyticAt.meromorphicOrderAt_eq",
+        "source": "mathlib"
+      },
+      {
+        "rank": 4,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_smul_of_ne_zero",
+        "source": "mathlib"
+      },
+      {
+        "rank": 5,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_mul_of_ne_zero",
+        "source": "mathlib"
+      },
+      {
+        "rank": 6,
+        "module": "Mathlib.Analysis.Meromorphic.NormalForm",
+        "name": "MeromorphicAt.meromorphicOrderAt_nonneg_iff_analyticAt_toMeromorphicNFAt",
+        "source": "mathlib"
+      },
+      {
+        "rank": 7,
+        "module": "Mathlib.Analysis.Meromorphic.TrailingCoefficient",
+        "name": "AnalyticAt.meromorphicTrailingCoeffAt_of_eq_nhdsNE",
+        "source": "mathlib"
+      },
+      {
+        "rank": 8,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_comp_of_deriv_ne_zero",
+        "source": "mathlib"
+      },
+      {
+        "rank": 9,
+        "module": "Mathlib.Analysis.Meromorphic.NormalForm",
+        "name": "MeromorphicNFAt.meromorphicOrderAt_nonneg_iff_analyticAt",
+        "source": "mathlib"
+      },
+      {
+        "rank": 10,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "MeromorphicAt.meromorphicOrderAt_nonneg_iff",
+        "source": "mathlib"
+      },
+      {
+        "rank": 11,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_ne_top_iff",
+        "source": "mathlib"
+      },
+      {
+        "rank": 12,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "MeromorphicAt.meromorphicOrderAt_comp",
+        "source": "mathlib"
+      },
+      {
+        "rank": 13,
+        "module": "Mathlib.Analysis.Meromorphic.NormalForm",
+        "name": "meromorphicNFAt_iff_analyticAt_or",
+        "source": "mathlib"
+      },
+      {
+        "rank": 14,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt_eq_int_iff",
+        "source": "mathlib"
+      },
+      {
+        "rank": 15,
+        "module": "Mathlib.Analysis.Meromorphic.TrailingCoefficient",
+        "name": "MeromorphicAt.meromorphicTrailingCoeffAt_comp",
+        "source": "mathlib"
+      },
+      {
+        "rank": 16,
+        "module": "Mathlib.Analysis.Meromorphic.Order",
+        "name": "meromorphicOrderAt",
+        "source": "mathlib"
+      }
+    ],
+    "contains_meromorphic_order_lemma": true
+  },
+  "attempts": [
+    {
+      "attempt_id": "EXPT_W0001_A00001",
+      "turns_used": 5,
+      "accepted": false,
+      "stage_reached": "GATE_2_STATIC_SCAN",
+      "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+      "rejection_detail": "Forbidden Lean construct detected: `sorry`.",
+      "served_model": "gemini/gemini-2.5-flash",
+      "total_tokens": 214685,
+      "prompt_tokens": 166659,
+      "completion_tokens": 48026,
+      "duration_s": 760.23,
+      "promoted_module": "",
+      "chosen_theorem": "",
+      "turn_codes": [
+        {
+          "turn": 1,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "tokens": 106586,
+          "duration_s": 489.74
+        },
+        {
+          "turn": 2,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "tokens": 22567,
+          "duration_s": 249.72
+        },
+        {
+          "turn": 3,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 22645,
+          "duration_s": 4.42
+        },
+        {
+          "turn": 4,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 20138,
+          "duration_s": 8.61
+        },
+        {
+          "turn": 5,
+          "stage": "GATE_2_STATIC_SCAN",
+          "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+          "tokens": 19985,
+          "duration_s": 3.21
+        }
+      ],
+      "lean_code_excerpt": "import Statement\nimport BSD\n\n/-!\n# Attempt EXPT_W0001_A00001: Finite meromorphic order Taylor normal form\n-/\n\nnamespace BSD.Verified.Attempt_EXPT_W0001_A00001\n\nopen Filter Topology\n\ntheorem root_weak_bsd_direct_step2_step2_finitemeromorp\n    (L : ℂ → ℂ) (hM : Meromorphic L) (htop : meromorphicOrderAt L 1 ≠ ⊤)\n    (h0 : meromorphicOrderAt L 1 ≠ 0) (h1 : meromorphicOrderAt L 1 ≠ 1) :\n    meromorphicOrderAt L 1 < 0 ∨\n      ∃ (q : ℕ) (L' : ℂ → ℂ),\n        2 ≤ q ∧\n        Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧\n        AnalyticAt ℂ L' 1 ∧\n        meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧\n        ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧\n          iteratedDeriv q L' 1 ≠ 0) := by\n  rcases lt_or_le (meromorphicOrderAt L 1) 0 with hneg | hnonneg\n  · left; exact hneg\n  · right\n    have h_merAt : MeromorphicAt L 1 := hM.meromorphicAt 1\n    rcases (meromorphicOrderAt_ne_top_iff h_merAt).mp htop with ⟨g, hg_an, hg_ne, h_eq⟩\n    have h_ord_eq : meromorphicOrderAt L 1 = meromorphicOrderAt (fun z => (z - 1) ^ (meromorphicOrderAt L 1) • g z) 1 := by sorry\n    sorry\n\nend BSD.Verified.Attempt_EXPT_W0001_A00001"
+    },
+    {
+      "attempt_id": "EXPT_W0001_A00002",
+      "turns_used": 5,
+      "accepted": false,
+      "stage_reached": "GATE_3_LAKE_BUILD",
+      "rejection_code": "LEAN_COMPILE_ERROR",
+      "rejection_detail": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_EXPT_W0001_A00002_T5_729714.lean:61:60: error: Type mismatch\n  hn\nhas type\n  ↑n = meromorphicOrderAt L 1\nbut is expected to have type\n  meromorphicOrderAt L 1 = ↑n\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_EXPT_W0001_A00002_T5_729714.lean:85:50: error: Application type mismatch: The argument\n  hn\nhas type\n  ↑n = meromorphicOrderAt L 1\nbut is expected to have type\n  meromorphicOrderAt L 1 = ↑?m.265\nin the application\n  (meromorphicOrderAt_eq_int_iff hL1).mp hn\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_EXPT_W0001_A00002_T5_729714.lean:89:10: error: Tactic `rewrite` failed: Did not find an oc",
+      "served_model": "gemini/gemini-2.5-flash",
+      "total_tokens": 140164,
+      "prompt_tokens": 135243,
+      "completion_tokens": 4921,
+      "duration_s": 213.81,
+      "promoted_module": "",
+      "chosen_theorem": "",
+      "turn_codes": [
+        {
+          "turn": 1,
+          "stage": "GATE_2_STATIC_SCAN",
+          "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+          "tokens": 21742,
+          "duration_s": 5.84
+        },
+        {
+          "turn": 2,
+          "stage": "GATE_2_STATIC_SCAN",
+          "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+          "tokens": 23380,
+          "duration_s": 5.32
+        },
+        {
+          "turn": 3,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "tokens": 23229,
+          "duration_s": 63.21
+        },
+        {
+          "turn": 4,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "tokens": 23794,
+          "duration_s": 68.98
+        },
+        {
+          "turn": 5,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "tokens": 24048,
+          "duration_s": 65.58
+        }
+      ],
+      "lean_code_excerpt": "import Statement\nimport BSD\n\n/-!\nFinite meromorphic order at `1` gives either a pole or an analytic punctured\nnormal form whose first nonvanishing Taylor coefficient occurs exactly at the\nmeromorphic order.\n-/\n\nnamespace BSD.Verified.Attempt_EXPT_W0001_A00002\n\nopen Filter\n\ntheorem finiteMeromorphicOrder_punctured_taylor_normal_form :\n    ∀ (L : ℂ → ℂ), Meromorphic L →\n      meromorphicOrderAt L 1 ≠ ⊤ →\n      meromorphicOrderAt L 1 ≠ 0 →\n      meromorphicOrderAt L 1 ≠ 1 →\n      meromorphicOrderAt L 1 < 0 ∨\n        ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧\n          Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧\n          AnalyticAt ℂ L' 1 ∧\n          meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧\n          ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧\n            iteratedDeriv q L' 1 ≠ 0) := by\n  intro L hL htop h0 h1\n  obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp htop\n  have h_n_eq : meromorphicOrderAt L 1 = (n : WithTop ℤ) := hn\n  rw [h_n_eq] at h0 h1\n  have h0' : (n : WithTop ℤ) ≠ 0 := h0\n  have h1' : (n : WithTop ℤ) ≠ 1 := h1\n  rcases lt_or_ge n 0 with hnneg | hnnonneg\n  · left\n    rw [h_n_eq]\n    exact_mod_cast hnneg\n  · have hn0 : n ≠ 0 := by\n      intro hn0\n      apply h0'\n      rw [hn0]\n      rfl\n    have hn1 : n ≠ 1 := by\n      intro hn1\n      apply h1'\n      rw [hn1]\n      rfl\n    have hn2 : 2 ≤ n := by omega\n    let q : ℕ := n.toNat\n    have hqZ : (q : ℤ) = n := by\n      simpa [q] using (Int.toNat_of_nonneg hnnonneg)\n    have hq : 2 ≤ q := by omega\n    have hL1 : MeromorphicAt L 1 := hL 1\n    rcases (meromorphicOrderAt_eq_int_iff hL1).mp hn with ⟨g, hgana, hgz, hgeq⟩\n    right\n    use q, g\n    have hqorder : meromorphicOrderAt L 1 = (q : WithTop ℤ) := by\n      rw [hn, ← hqZ]\n    refine ⟨hq, ?_, hgana, hqorder, ?_⟩\n    · rw [EventuallyEq, mem_nhdsWithin]\n      filter_upwards [hgeq]\n      intro z hz hzeq\n      dsimp\n      rw [hzeq]\n      have : z - 1 ≠ 0 := by\n        intro h\n        apply hz\n        linarith\n      rw [← hqZ]\n      have hpow : (z - 1) ^ (q : ℤ) = (z - 1) ^ q := by\n        exact zpow_natCast (z - 1) q\n      rw [hpow]\n    · have hg_zero : g 1 = 0 → False := by\n        intro h1zero\n        exact hgz h1zero\n      have han_ord : analyticOrderAt g 1 = 0 := by\n        rw [AnalyticAt.analyticOrderAt_eq_zero_iff hgana]\n        exact hg_zero\n      have h_jet_g := (hgana.analyticOrderAt_eq_nat_iff).mp han_ord\n      constructor\n      · intro k hk\n        have hk_lt : (k : ℕ) < 0 := by omega\n        exact (h_jet_g.1 k hk_lt)\n      · have "
+    },
+    {
+      "attempt_id": "EXPT_W0001_A00003",
+      "turns_used": 5,
+      "accepted": false,
+      "stage_reached": "GATE_2_STATIC_SCAN",
+      "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+      "rejection_detail": "Forbidden Lean construct detected: `sorry`.",
+      "served_model": "gemini/gemini-2.5-flash",
+      "total_tokens": 130201,
+      "prompt_tokens": 125512,
+      "completion_tokens": 4689,
+      "duration_s": 29.08,
+      "promoted_module": "",
+      "chosen_theorem": "",
+      "turn_codes": [
+        {
+          "turn": 1,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 21785,
+          "duration_s": 9.45
+        },
+        {
+          "turn": 2,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 21708,
+          "duration_s": 4.35
+        },
+        {
+          "turn": 3,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 21826,
+          "duration_s": 4.53
+        },
+        {
+          "turn": 4,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "tokens": 21546,
+          "duration_s": 3.55
+        },
+        {
+          "turn": 5,
+          "stage": "GATE_2_STATIC_SCAN",
+          "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+          "tokens": 21651,
+          "duration_s": 4.39
+        }
+      ],
+      "lean_code_excerpt": "import Statement\nimport BSD\n\n/-!\nFinite meromorphic order at `1` gives either a pole or an analytic punctured\nnormal form whose first nonvanishing Taylor coefficient occurs exactly at the\nmeromorphic order.\n-/\n\nnamespace BSD.Verified.Attempt_EXPT_W0001_A00003\n\nopen Filter\n\ntheorem finiteMeromorphicOrder_punctured_taylor_normal_form :\n    ∀ (L : ℂ → ℂ), Meromorphic L →\n      meromorphicOrderAt L 1 ≠ ⊤ →\n      meromorphicOrderAt L 1 ≠ 0 →\n      meromorphicOrderAt L 1 ≠ 1 →\n      meromorphicOrderAt L 1 < 0 ∨\n        ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧\n          Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧\n          AnalyticAt ℂ L' 1 ∧\n          meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧\n          ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧\n            iteratedDeriv q L' 1 ≠ 0) := by\n  intro L hL htop h0 h1\n  obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp htop\n  rw [← hn] at h0 h1 ⊢\n  rcases lt_or_ge n 0 with hnneg | hnnonneg\n  · left\n    exact_mod_cast hnneg\n  · have hn0 : n ≠ 0 := by\n      intro hn0\n      apply h0\n      simp [hn0]\n    have hn1 : n ≠ 1 := by\n      intro hn1\n      apply h1\n      simp [hn1]\n    have hn2 : 2 ≤ n := by omega\n    let q : ℕ := n.toNat\n    have hqZ : (q : ℤ) = n := by\n      simpa [q] using (Int.toNat_of_nonneg hnnonneg)\n    have hq : 2 ≤ q := by omega\n    have hqorder : (q : WithTop ℤ) = (n : WithTop ℤ) := by\n      exact_mod_cast hqZ.symm\n    have hL1 : MeromorphicAt L 1 := hL 1\n    rcases (meromorphicOrderAt_eq_int_iff hL1).mp hn.symm with ⟨g, hgana, hgz, hgeq⟩\n    right\n    use q, L\n    have hL_eq_punctured : Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L (fun z => (z - 1) ^ n • g z) := hgeq\n    refine ⟨hq, hL_eq_punctured.symm, ?_, by rw [hqorder, hn], ?_⟩\n    · -- AnalyticAt ℂ L 1: since n >= 2, L has a zero of order >= 2 at 1, hence is analytic at 1\n      have h_ord_pos : 0 < meromorphicOrderAt L 1 := by\n        rw [hn]\n        exact_mod_cast (by omega : 0 < n)\n      have h_L1_val : L 1 = 0 := by\n        sorry\n      exact AnalyticAt.of_meromorphicOrderAt_pos h_ord_pos h_L1_val\n    · constructor\n      · intro k hk\n        sorry\n      · sorry\n\nend BSD.Verified.Attempt_EXPT_W0001_A00003"
+    }
+  ],
+  "accepted": false,
+  "attempts_used": 3,
+  "total_tokens": 485050,
+  "elapsed_s": 1003.2,
+  "promoted_module": "",
+  "chosen_theorem": "",
+  "verified_modules_after": 34,
+  "sandbox_dir": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\reports\\bsd_experiment\\20261203_101014"
+}

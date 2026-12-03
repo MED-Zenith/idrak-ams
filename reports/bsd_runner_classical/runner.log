@@ -1,0 +1,624 @@
+[2026-12-02 23:38:24,273] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-02 23:38:24,273] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_CLS_20261202_233824] (Focus=CLASSICAL)
+[2026-12-02 23:38:24,273] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-02 23:38:24,273] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-02 23:38:24,345] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.02s]
+[2026-12-02 23:38:24,577] INFO [reinmann.bsd_runner]: Dalga 1 Basliyor | BSD_CLS_W0001_A00001 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (depth=3, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-02 23:39:51,014] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:39:59,652] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:41:54,016] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:43:00,325] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-02 23:43:00,325] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_CLS_20261202_234300] (Focus=CLASSICAL)
+[2026-12-02 23:43:00,326] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-02 23:43:00,326] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-02 23:43:00,456] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.02s]
+[2026-12-02 23:43:00,749] INFO [reinmann.bsd_runner]: Dalga 2 Basliyor | BSD_CLS_W0002_A00002 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (depth=3, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-02 23:43:42,157] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:45:12,740] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:47:06,879] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:49:06,812] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:51:50,121] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:54:38,243] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:57:03,178] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0002_A00002] SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.5-flash | 842.4s | tok=109424
+[2026-12-02 23:57:23,349] INFO [reinmann.bsd_runner]: Dalga 3 Basliyor | BSD_CLS_W0003_A00003 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (depth=3, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-02 23:57:33,603] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-02 23:59:58,416] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:01:43,273] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:03:26,892] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:03:26,893] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:03:29,720] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:03:32,322] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:03:32,323] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:03:35,188] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:03:35,205] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0003_A00003] SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 371.9s | tok=0
+[2026-12-03 00:03:55,370] INFO [reinmann.bsd_runner]: Dalga 4 Basliyor | BSD_CLS_W0004_A00004 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=0) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:03:57,872] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:03:57,873] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:04:21,451] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:07:39,650] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:07:42,207] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:07:42,208] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:07:44,872] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:07:47,299] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:07:47,299] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:07:49,894] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:07:52,917] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:07:52,918] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:07:55,917] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:07:55,934] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0004_A00004] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 240.6s | tok=0
+[2026-12-03 00:08:16,099] INFO [reinmann.bsd_runner]: Dalga 5 Basliyor | BSD_CLS_W0005_A00005 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1 (depth=2, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:08:37,005] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:10:28,004] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:28,005] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:10:30,774] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:33,677] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:33,678] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:10:36,114] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:39,302] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:39,303] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:10:42,069] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:45,263] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:45,264] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:10:48,112] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:10:48,128] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0005_A00005] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 152.0s | tok=0
+[2026-12-03 00:11:08,317] INFO [reinmann.bsd_runner]: Dalga 6 Basliyor | BSD_CLS_W0006_A00006 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2 (depth=2, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:11:17,730] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:17,732] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:11:20,444] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:23,661] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:23,662] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:11:26,758] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:29,713] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:29,717] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:11:32,630] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:34,759] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:34,761] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:11:37,126] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:37,872] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:37,873] WARNING [reinmann.llm.zai]: Z.ai glm-4.5-flash transient error, retrying in 2.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 00:11:40,657] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 00:11:40,676] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0006_A00006] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 32.4s | tok=0
+[2026-12-03 00:12:00,937] INFO [reinmann.bsd_runner]: Dalga 7 Basliyor | BSD_CLS_W0007_A00007 | Hedef=ROOT_WEAK_BSD_DIRECT_STEP1 (depth=2, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:12:17,213] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:14:14,103] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 00:14:14,104] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_CLS_20261203_001414] (Focus=CLASSICAL)
+[2026-12-03 00:14:14,104] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-03 00:14:14,104] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 00:14:14,304] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.01s]
+[2026-12-03 00:14:14,521] INFO [reinmann.bsd_runner]: Dalga 8 Basliyor | BSD_CLS_W0008_A00008 | Hedef=ROOT_WEAK_BSD_DIRECT_STEP1 (depth=2, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:14:49,016] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:18:11,764] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:20:29,944] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:23:27,673] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:25:45,735] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:34:15,652] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:35:59,377] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0008_A00008] ROOT_WEAK_BSD_DIRECT_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 1304.9s | tok=222343
+[2026-12-03 00:36:19,519] INFO [reinmann.bsd_runner]: Dalga 9 Basliyor | BSD_CLS_W0009_A00009 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 (depth=4, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:38:28,727] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:40:09,689] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:41:49,653] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:44:01,793] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:46:25,010] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:49:50,453] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:49:55,079] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:51:50,635] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0009_A00009] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 931.1s | tok=169664
+[2026-12-03 00:52:10,787] INFO [reinmann.bsd_runner]: Dalga 10 Basliyor | BSD_CLS_W0010_A00010 | Hedef=SEED_HASSE_WEIL_RAT (depth=1, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 00:53:43,028] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 00:57:46,262] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:00:26,731] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:00:26,733] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 01:02:34,889] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:03:36,406] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:04:45,152] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:04:45,153] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 01:06:05,329] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:09:55,020] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:09:57,953] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:11:55,055] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0010_A00010] SEED_HASSE_WEIL_RAT | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=glm-4.5-flash | 1184.3s | tok=120520
+[2026-12-03 01:12:15,201] INFO [reinmann.bsd_runner]: Dalga 11 Basliyor | BSD_CLS_W0011_A00011 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP1_STEP1 (depth=3, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 01:12:50,213] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:16:08,384] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:18:48,277] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:21:52,255] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:26:52,186] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:28:13,898] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:29:40,627] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0011_A00011] SEED_MORDELL_WEIL_FINITE_STEP1_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.5-flash | 1045.4s | tok=207513
+[2026-12-03 01:30:00,890] INFO [reinmann.bsd_runner]: Dalga 12 Basliyor | BSD_CLS_W0012_A00012 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP1 (depth=3, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 01:30:40,102] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:32:47,874] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:32:47,874] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 01:32:51,530] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:32:51,531] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 01:35:13,349] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:36:36,501] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:39:03,205] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:41:31,484] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:43:33,400] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:43:33,401] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 01:43:37,307] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:43:37,307] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 01:44:42,217] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:46:58,820] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0012_A00012] SEED_MORDELL_WEIL_FINITE_STEP2_STEP1 | accepted=False | stage=GATE_1_REDUCTION_SPEC | code=MISSING_SUBGOALS_JSON | model=zai/glm-4.7-flash | 1017.9s | tok=172486
+[2026-12-03 01:47:18,988] INFO [reinmann.bsd_runner]: Dalga 13 Basliyor | BSD_CLS_W0013_A00013 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1 (depth=4, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 01:49:12,214] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:49:20,540] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:51:16,347] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:51:16,347] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 01:51:21,249] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 01:51:21,250] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 01:52:27,272] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:56:03,986] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:59:44,047] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 01:59:47,791] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:01:46,715] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:01:46,716] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 02:01:50,094] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:01:50,095] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 02:03:48,905] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:03:52,660] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:05:51,341] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:05:51,343] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 02:05:54,747] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:05:54,750] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 02:06:48,653] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:08:56,073] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0013_A00013] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.7-flash | 1297.2s | tok=108333
+[2026-12-03 02:09:16,239] INFO [reinmann.bsd_runner]: Dalga 14 Basliyor | BSD_CLS_W0014_A00014 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=1) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 02:09:41,247] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:12:57,975] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:16:25,748] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:19:51,991] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:25:20,081] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:25:28,044] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:26:43,516] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:28:10,644] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0014_A00014] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.5-flash | 1134.5s | tok=190641
+[2026-12-03 02:28:30,809] INFO [reinmann.bsd_runner]: Dalga 15 Basliyor | BSD_CLS_W0015_A00015 | Hedef=SEED_HASSE_WEIL_RAT (depth=1, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 02:28:38,716] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:31:04,345] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:33:24,639] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:35:10,914] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:35:10,914] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 02:35:48,458] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:38:54,968] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:41:31,288] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:42:58,483] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0015_A00015] SEED_HASSE_WEIL_RAT | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 867.7s | tok=194830
+[2026-12-03 02:43:18,649] INFO [reinmann.bsd_runner]: Dalga 16 Basliyor | BSD_CLS_W0016_A00016 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1 (depth=2, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 02:43:47,579] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:48:51,944] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:50:30,982] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:51:18,916] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:51:18,917] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 02:51:22,784] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:51:22,789] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 02:51:33,600] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:51:33,600] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 02:51:50,848] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 02:51:54,718] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:56:12,757] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 02:56:26,689] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0016_A00016] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.5-flash | 788.1s | tok=120167
+[2026-12-03 02:56:46,835] INFO [reinmann.bsd_runner]: Dalga 17 Basliyor | BSD_CLS_W0017_A00017 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2 (depth=2, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 02:56:58,442] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:00:54,017] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:02:54,057] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:02:54,058] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:02:57,508] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:02:57,511] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:03:08,344] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:03:08,345] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:03:26,047] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:03:33,712] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:05:28,428] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:05:28,429] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:07:58,845] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:09:34,286] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:09:34,286] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 03:09:37,723] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:09:37,724] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 03:09:48,759] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:09:48,760] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 03:12:09,946] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:14:06,773] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0017_A00017] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 1040.0s | tok=0
+[2026-12-03 03:14:26,903] INFO [reinmann.bsd_runner]: Dalga 18 Basliyor | BSD_CLS_W0018_A00018 | Hedef=ROOT_WEAK_BSD_DIRECT_STEP1 (depth=2, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 03:14:29,987] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:14:29,988] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 03:14:33,607] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:14:33,609] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:14:44,743] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:14:44,746] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:15:02,689] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:15:11,881] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:16:31,055] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:20:22,719] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:24:23,698] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:27:20,117] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:30:26,490] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0018_A00018] ROOT_WEAK_BSD_DIRECT_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 959.6s | tok=140878
+[2026-12-03 03:30:46,641] INFO [reinmann.bsd_runner]: Dalga 19 Basliyor | BSD_CLS_W0019_A00019 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 (depth=4, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 03:30:57,322] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:30:57,323] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:31:00,692] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:31:00,692] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:31:21,776] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:33:39,948] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:33:39,952] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:33:43,543] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:33:43,544] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:33:54,494] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:33:54,495] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:34:12,041] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:34:25,307] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:36:14,338] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:36:14,339] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:36:33,454] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:38:22,027] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:38:22,028] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:39:12,254] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:41:53,497] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:44:40,359] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0019_A00019] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 833.7s | tok=141723
+[2026-12-03 03:45:00,508] INFO [reinmann.bsd_runner]: Dalga 20 Basliyor | BSD_CLS_W0020_A00020 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 03:45:10,889] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:45:10,890] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:46:28,571] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:48:55,672] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 03:48:55,672] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 03:49:25,225] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:51:20,582] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:55:16,413] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:55:25,048] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:57:16,221] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 03:58:40,426] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0020_A00020] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.5-flash | 819.9s | tok=160784
+[2026-12-03 03:59:00,623] INFO [reinmann.bsd_runner]: Dalga 21 Basliyor | BSD_CLS_W0021_A00021 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP1_STEP1 (depth=3, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 03:59:44,160] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:02:30,795] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:05:03,687] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:05:03,688] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:05:07,560] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:05:07,560] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:05:53,962] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:10:01,408] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:14:21,595] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:15:39,519] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0021_A00021] SEED_MORDELL_WEIL_FINITE_STEP1_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=glm-4.5-flash | 998.9s | tok=108698
+[2026-12-03 04:15:59,680] INFO [reinmann.bsd_runner]: Dalga 22 Basliyor | BSD_CLS_W0022_A00022 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP1 (depth=3, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 04:18:32,707] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:20:04,728] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:20:04,729] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:20:08,431] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:20:08,432] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 04:20:19,476] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:20:19,477] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:20:36,651] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:20:50,904] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:24:45,850] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:26:42,884] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:26:42,884] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 04:26:47,825] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:26:47,826] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 04:29:01,042] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:31:00,788] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:31:00,789] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:33:22,784] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:35:04,160] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0022_A00022] SEED_MORDELL_WEIL_FINITE_STEP2_STEP1 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 1144.5s | tok=0
+[2026-12-03 04:35:24,308] INFO [reinmann.bsd_runner]: Dalga 23 Basliyor | BSD_CLS_W0023_A00023 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1 (depth=4, attempts=2) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 04:37:50,877] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:39:24,870] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:41:25,171] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:41:25,172] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:41:28,636] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:41:28,640] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:42:32,274] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:44:42,015] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:44:42,015] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:44:46,125] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:44:46,126] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:44:57,400] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:44:57,404] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:45:15,553] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:45:48,374] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:47:18,138] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:47:18,139] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:48:01,512] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:50:19,510] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0023_A00023] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 895.2s | tok=105831
+[2026-12-03 04:50:39,673] INFO [reinmann.bsd_runner]: Dalga 24 Basliyor | BSD_CLS_W0024_A00024 | Hedef=SEED_HASSE_WEIL_RAT (depth=1, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 04:50:43,407] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 04:50:43,408] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 04:51:25,814] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:55:03,777] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 04:59:33,821] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:00:36,385] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:01:42,472] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:01:42,473] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:01:46,117] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:01:46,118] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 05:01:57,066] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:01:57,066] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:04:41,846] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:05:46,280] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:10:12,386] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0024_A00024] SEED_HASSE_WEIL_RAT | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.5-flash | 1172.7s | tok=170647
+[2026-12-03 05:10:32,533] INFO [reinmann.bsd_runner]: Dalga 25 Basliyor | BSD_CLS_W0025_A00025 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1 (depth=2, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 05:12:24,868] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:13:09,631] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:15:05,515] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:15:05,516] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:15:08,862] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:15:08,863] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:15:51,864] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:18:04,987] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:19:57,409] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:19:57,410] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:20:10,646] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:22:21,829] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:24:08,900] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:24:08,901] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:25:08,323] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:26:49,964] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0025_A00025] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 977.5s | tok=208691
+[2026-12-03 05:27:10,113] INFO [reinmann.bsd_runner]: Dalga 26 Basliyor | BSD_CLS_W0026_A00026 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2 (depth=2, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 05:27:25,528] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:30:37,211] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:32:40,618] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:32:40,619] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:32:44,272] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:32:44,275] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:32:54,664] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:32:54,665] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 15.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:33:12,784] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:33:23,247] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:35:48,632] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:37:50,036] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:37:50,037] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:37:53,391] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:37:53,392] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:38:35,528] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:40:31,748] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:40:31,749] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:41:30,019] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:43:25,377] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0026_A00026] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2 | accepted=False | stage=NO_LEAN_SUBMISSION | code=NO_LEAN_BLOCK | model=zai/glm-4.7-flash | 975.3s | tok=192525
+[2026-12-03 05:43:45,537] INFO [reinmann.bsd_runner]: Dalga 27 Basliyor | BSD_CLS_W0027_A00027 | Hedef=ROOT_WEAK_BSD_DIRECT_STEP1 (depth=2, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 05:43:49,050] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:43:49,051] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:44:37,666] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 05:46:35,512] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:46:35,513] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 3.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:46:38,969] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 05:46:38,974] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 8.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 05:47:44,270] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:15:55,254] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 06:15:55,254] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_CLS_20261203_061555] (Focus=CLASSICAL)
+[2026-12-03 06:15:55,254] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-03 06:15:55,254] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 06:15:55,353] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.02s]
+[2026-12-03 06:15:55,876] INFO [reinmann.bsd_runner]: Dalga 28 Basliyor | BSD_CLS_W0028_A00028 | Hedef=ROOT_WEAK_BSD_DIRECT_STEP1 (depth=2, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 06:16:09,340] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:16:09,342] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:16:13,789] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:16:13,790] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:16:24,435] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:16:24,436] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:16:44,812] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:16:50,596] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:21:36,600] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:23:03,802] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:23:03,802] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:23:08,181] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:23:08,182] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:23:32,825] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 500 Internal Server Error"
+[2026-12-03 06:23:39,189] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:24:52,264] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:27:20,042] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:27:20,046] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:27:59,836] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:29:23,598] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:29:23,598] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:29:31,070] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:30:52,970] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0028_A00028] ROOT_WEAK_BSD_DIRECT_STEP1 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 897.1s | tok=179589
+[2026-12-03 06:31:13,327] INFO [reinmann.bsd_runner]: Dalga 29 Basliyor | BSD_CLS_W0029_A00029 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (depth=3, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 06:32:13,570] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:33:44,698] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:33:44,699] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:33:53,944] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:35:23,863] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:35:23,863] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:36:14,746] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:37:59,299] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:39:31,753] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:41:10,578] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:42:42,157] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0029_A00029] SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.7-flash | 688.8s | tok=231142
+[2026-12-03 06:43:02,343] INFO [reinmann.bsd_runner]: Dalga 30 Basliyor | BSD_CLS_W0030_A00030 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 (depth=4, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 06:43:18,060] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:46:50,861] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 06:46:50,861] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_CLS_20261203_064650] (Focus=CLASSICAL)
+[2026-12-03 06:46:50,861] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-03 06:46:50,861] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 06:46:50,947] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.02s]
+[2026-12-03 06:46:51,274] INFO [reinmann.bsd_runner]: Dalga 31 Basliyor | BSD_CLS_W0031_A00031 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 (depth=4, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 06:46:58,087] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:46:58,088] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:47:05,752] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:48:54,791] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:51:32,914] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 06:51:32,914] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_CLS_20261203_065132] (Focus=CLASSICAL)
+[2026-12-03 06:51:32,914] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-03 06:51:32,915] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 06:51:33,017] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.02s]
+[2026-12-03 06:51:33,360] INFO [reinmann.bsd_runner]: Dalga 32 Basliyor | BSD_CLS_W0032_A00032 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 (depth=4, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 06:51:39,788] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:51:39,789] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1302', 'message': 'Rate limit reached for requests'}}
+[2026-12-03 06:51:44,555] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:51:44,556] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:51:55,017] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:51:55,017] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:52:15,524] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:52:21,634] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:56:16,307] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:56:16,308] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:56:20,775] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 06:56:20,776] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 06:58:04,681] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 06:58:05,447] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:06:57,752] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:06:57,752] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:07:02,251] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:07:02,252] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:07:12,726] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:07:12,731] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:07:33,250] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:07:38,344] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:08:58,716] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:10:12,735] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:12:41,709] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:15:07,325] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0032_A00032] SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.7-flash | 1414.0s | tok=169456
+[2026-12-03 07:15:27,493] INFO [reinmann.bsd_runner]: Dalga 33 Basliyor | BSD_CLS_W0033_A00033 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1 (depth=4, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 07:15:28,195] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:15:28,196] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:17:25,233] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:17:32,553] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:21:25,635] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:21:25,638] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:21:30,061] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:21:30,062] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:23:44,432] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:24:56,493] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:26:32,379] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:26:32,380] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:26:36,768] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:26:36,772] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:26:51,618] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:29:41,583] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:29:41,588] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:31:11,702] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:33:22,538] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0033_A00033] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.7-flash | 1075.1s | tok=160879
+[2026-12-03 07:33:42,689] INFO [reinmann.bsd_runner]: Dalga 34 Basliyor | BSD_CLS_W0034_A00034 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 07:34:04,021] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:38:47,657] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:40:46,166] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:40:46,167] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:40:50,551] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:40:50,551] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:42:23,315] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:45:51,213] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:47:35,117] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:47:35,118] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:47:39,658] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:47:39,659] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:49:57,277] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:52:10,044] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0034_A00034] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 | accepted=False | stage=GATE_4_KERNEL_LOCK | code=CHALLENGE_TYPE_MISMATCH | model=zai/glm-4.5-flash | 1107.4s | tok=167385
+[2026-12-03 07:52:30,336] INFO [reinmann.bsd_runner]: Dalga 35 Basliyor | BSD_CLS_W0035_A00035 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP1_STEP1 (depth=3, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 07:52:44,892] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:52:44,894] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:52:49,375] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:52:49,376] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:52:59,845] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:52:59,846] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:53:20,300] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:53:29,596] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:55:23,563] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 07:57:35,610] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 07:57:35,611] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 07:58:05,835] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:00:30,706] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:02:03,867] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:02:03,868] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:02:08,301] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:02:08,303] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:02:18,804] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:02:18,806] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:02:43,117] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:04:37,802] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:04:37,803] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:04:42,619] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:04:42,619] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:04:53,087] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:04:53,087] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:05:36,144] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:07:20,657] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0035_A00035] SEED_MORDELL_WEIL_FINITE_STEP1_STEP1 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.7-flash | 890.3s | tok=221277
+[2026-12-03 08:07:40,970] INFO [reinmann.bsd_runner]: Dalga 36 Basliyor | BSD_CLS_W0036_A00036 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP1 (depth=3, attempts=3) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 08:07:51,130] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:07:51,131] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:07:55,732] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:07:55,732] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:10:11,040] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:14:06,185] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:14:06,186] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:16:11,560] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:22:20,842] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:26:11,139] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:26:11,140] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:26:15,535] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:26:15,537] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:26:26,549] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:26:26,550] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:28:55,311] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:34:39,539] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:34:45,699] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:38:39,613] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0036_A00036] SEED_MORDELL_WEIL_FINITE_STEP2_STEP1 | accepted=False | stage=MODEL_REFUSED | code=MODEL_REFUSED | model=glm-4.5-flash | 1858.7s | tok=0
+[2026-12-03 08:38:59,839] INFO [reinmann.bsd_runner]: Dalga 37 Basliyor | BSD_CLS_W0037_A00037 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (depth=3, attempts=4) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 08:39:27,170] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:40:59,067] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:40:59,067] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:41:03,427] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:41:03,428] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:41:13,929] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:41:13,930] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:41:34,297] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:41:41,817] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:44:07,674] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:44:07,677] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:44:13,078] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:44:13,079] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:44:24,239] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:44:24,240] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:44:45,120] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:44:48,202] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:48:26,705] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:48:26,705] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:48:31,175] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:48:31,176] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:49:23,156] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:51:13,256] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:51:13,259] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:51:17,698] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:51:17,699] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:52:27,249] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:54:52,276] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 08:54:52,277] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 08:55:50,244] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 08:57:44,865] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0037_A00037] SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 1125.0s | tok=242706
+[2026-12-03 08:58:05,106] INFO [reinmann.bsd_runner]: Dalga 38 Basliyor | BSD_CLS_W0038_A00038 | Hedef=SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (depth=3, attempts=7) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 08:58:25,494] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:00:06,614] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:00:06,616] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:00:17,144] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:02:05,163] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:02:05,164] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:02:09,618] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:02:09,619] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:02:20,023] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:02:20,024] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:02:40,463] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:02:47,333] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:06:42,008] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:08:43,029] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:08:43,030] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:09:18,912] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:11:30,333] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:11:30,334] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:12:17,085] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:14:19,412] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0038_A00038] SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 | accepted=False | stage=GATE_3_LAKE_BUILD | code=LEAN_COMPILE_ERROR | model=zai/glm-4.7-flash | 974.3s | tok=240710
+[2026-12-03 09:14:39,642] INFO [reinmann.bsd_runner]: Dalga 39 Basliyor | BSD_CLS_W0039_A00039 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=4) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 09:14:40,391] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:14:40,392] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:14:44,765] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:14:44,766] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:14:55,137] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:14:55,137] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 3/4), retrying in 20.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:15:15,743] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:15:48,906] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:20:40,860] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:23:12,707] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:25:56,647] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:28:16,617] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:28:16,618] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 1/4), retrying in 4.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:28:21,204] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 09:28:21,205] WARNING [reinmann.llm.zai]: Z.ai glm-4.7-flash transient error (attempt 2/4), retrying in 10.0s: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}
+[2026-12-03 09:29:15,076] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:31:15,243] INFO [reinmann.bsd_runner]:   [BSD_CLS_W0039_A00039] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 | accepted=False | stage=GATE_2_STATIC_SCAN | code=GATE2_FORBIDDEN_ESCAPE_HATCH | model=zai/glm-4.7-flash | 995.6s | tok=144132
+[2026-12-03 09:31:35,464] INFO [reinmann.bsd_runner]: Dalga 40 Basliyor | BSD_CLS_W0040_A00040 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=7) | Focus=CLASSICAL | ModelSlot=zai-glm-4.7-flash-free | MaxTurns=5
+[2026-12-03 09:32:07,837] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 09:35:14,006] INFO [httpx2]: HTTP Request: POST https://api.z.ai/api/paas/v4/chat/completions "HTTP/1.1 200 OK"

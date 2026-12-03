@@ -1,0 +1,12 @@
+reinmann BSD Arastirma Sistemi — Uc Uca Pilot
+----------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (5 dugum, 5 acik)
+  Oz-test 1 (sorry reddi)      : OK [GATE_2_STATIC_SCAN/GATE2_FORBIDDEN_ESCAPE_HATCH]
+  Oz-test 2 (tip kilidi)       : OK [GATE_4_KERNEL_LOCK/CHALLENGE_TYPE_MISMATCH]
+  Oz-test 3 (sadakat kilidi)   : OK [GATE_5_AXIOM_AUDIT/UNAUTHORIZED_AXIOMS] — kanonik kaynagin sorryAx bagimliligi yakalandi
+  Oz-test 4 (7 kapi terfisi)   : OK [GATE_7_PROMOTED] modul=BSD.Verified.V_Sanity_601854
+  Kernel-MP yayilimi           : 0 dugum kapatildi []
+----------------------------------------------------------
+  DAG durumu : {'OPEN': 5, 'REDUCED': 0, 'CLOSED': 0}
+SONUC: BASARILI

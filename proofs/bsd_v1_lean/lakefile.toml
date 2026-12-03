@@ -1,0 +1,31 @@
+# BSD proof project — target: the Clay Millennium Birch–Swinnerton-Dyer conjecture.
+# Statement integrity rule (learned from the RH formalization): the conjecture's
+# definitions are NOT redefined here — they are imported from the canonical
+# formal-conjectures repo (google-deepmind), which pins the same Mathlib release.
+
+name = "BSD"
+defaultTargets = ["Statement", "Challenge"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[require]]
+name = "formal_conjectures"
+path = "../../../reference/formal-conjectures"
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "Challenge"
+
+# Kernel duvarinin aday/terfi modulleri (BSD.Candidates.*, BSD.Verified.*)
+[[lean_lib]]
+name = "BSD"
+globs = ["BSD.+"]

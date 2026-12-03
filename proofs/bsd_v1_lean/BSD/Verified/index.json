@@ -1,0 +1,481 @@
+{
+  "modules": [
+    {
+      "stem": "V_KimiW2_WeakBSD_Split_827740",
+      "module_name": "BSD.Verified.V_KimiW2_WeakBSD_Split_827740",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0002_A00002.weak_bsd_given_continuation_of_rank_comparisons"
+      ],
+      "theorem_signatures": [
+        "weak_bsd_given_continuation_of_rank_comparisons (h_order_zero : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → Module.finrank ℤ E.Point = 0) (h_order_one : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.finrank ℤ E.Point = 1) (h_rank_le_order : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → (Module.finrank ℤ E.Point : WithTop ℤ) ≤ meromorphicOrderAt L 1) (h_order_le_rank : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 ≤ (Module.finrank ℤ E.Point : WithTop ℤ)) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = Module.finrank ℤ E.Point"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT",
+      "code_sha256": "0bb008e59f0a685c469f34079debc4062c671412c192de71e72333d60ba2e13a",
+      "promoted_at": 1796154393.5307062
+    },
+    {
+      "stem": "V_KimiW3_OrderZero_1185",
+      "module_name": "BSD.Verified.V_KimiW3_OrderZero_1185",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0003_A00003.weak_bsd_order_zero_of_kolyvagin_torsion"
+      ],
+      "theorem_signatures": [
+        "weak_bsd_order_zero_of_kolyvagin_torsion (h_kolyvagin : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → ∀ P : E.Point, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0) (h_torsion_finrank : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], (∀ P : E.Point, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0) → Module.finrank ℤ E.Point = 0) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → Module.finrank ℤ E.Point = 0"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO",
+      "code_sha256": "c25be210e20b9f0f341bbbc71cbad90b50c6a16e5d860740d897ce85cf0552c0",
+      "promoted_at": 1796156124.4789546
+    },
+    {
+      "stem": "V_BSD_W0007_A00007_T1_507667",
+      "module_name": "BSD.Verified.V_BSD_W0007_A00007_T1_507667",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0007_A00007.torsion_finrank_zero"
+      ],
+      "theorem_signatures": [
+        "torsion_finrank_zero : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], (∀ P : E.Point, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0) → Module.finrank ℤ E.Point = 0"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_TORSIONFINRANK",
+      "code_sha256": "5357c43fd3fc82cd9b890b148110956157d4efec2bdae0d81eab5d492dfc0be9",
+      "promoted_at": 1796159592.2915192
+    },
+    {
+      "stem": "V_BSD_W0008_A00008_T1_95124",
+      "module_name": "BSD.Verified.V_BSD_W0008_A00008_T1_95124",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0008_A00008.kolyvagin_torsion_of_finiteness"
+      ],
+      "theorem_signatures": [
+        "kolyvagin_torsion_of_finiteness (h_kolyvagin_finite : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → Finite E.Point) (h_finite_group_torsion : ∀ (M : Type) [AddCommGroup M], Finite M → ∀ P : M, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → ∀ P : E.Point, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI",
+      "code_sha256": "6589e73dea40cc60f8c6a56571e444eb1ab247edd534c56fef19bec92dca2bd3",
+      "promoted_at": 1796160211.0629249
+    },
+    {
+      "stem": "V_BSD_W0009_A00009_T2_887118",
+      "module_name": "BSD.Verified.V_BSD_W0009_A00009_T2_887118",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0009_A00009.kolyvagin_rank_zero_finiteness_of_nonvanishing"
+      ],
+      "theorem_signatures": [
+        "kolyvagin_rank_zero_finiteness_of_nonvanishing (h_kolyvagin_rank_zero : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → Module.finrank ℤ E.Point = 0) (h_mordell_weil : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) (h_order_zero_ne : ∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 = 0 → L 1 ≠ 0) (h_fg_finrank_zero_finite : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → Module.finrank ℤ M = 0 → Finite M) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → Finite E.Point"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1",
+      "code_sha256": "9fd444a83b5fc93598f1221abb3b5b791df7308a4741270f5b0a2584353053bf",
+      "promoted_at": 1796160994.5888486
+    },
+    {
+      "stem": "V_BSD_W0010_A00010_T1_421246",
+      "module_name": "BSD.Verified.V_BSD_W0010_A00010_T1_421246",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0010_A00010.kolyvagin_rank_zero_of_nonvanishing_finiteness"
+      ],
+      "theorem_signatures": [
+        "kolyvagin_rank_zero_of_nonvanishing_finiteness (h_kolyvagin_finite : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → Finite E.Point) (h_finite_finrank_zero : ∀ (M : Type) [AddCommGroup M], Finite M → Module.finrank ℤ M = 0) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → Module.finrank ℤ E.Point = 0"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1",
+      "code_sha256": "725dfaa142ab78af71dfdcf494ba9837f90e5d5daa8d00c86aeb0b447a2c69af",
+      "promoted_at": 1796161526.1210058
+    },
+    {
+      "stem": "V_BSD_W0011_A00011_T1_155203",
+      "module_name": "BSD.Verified.V_BSD_W0011_A00011_T1_155203",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0011_A00011.kolyvagin_finiteness_of_torsion_and_mordell_weil"
+      ],
+      "theorem_signatures": [
+        "kolyvagin_finiteness_of_torsion_and_mordell_weil (h_mordell_weil : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) (h_kolyvagin_torsion : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → ∀ P : E.Point, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0) (h_fg_finrank_zero_finite : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → Module.finrank ℤ M = 0 → Finite M) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → Finite E.Point"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1",
+      "code_sha256": "6613cfe18df39d4e841f31da8acd85e930a128ae9b0c4e5c5c943a29b2b66d29",
+      "promoted_at": 1796162264.7626634
+    },
+    {
+      "stem": "V_BSD_W0012_A00012_T1_989600",
+      "module_name": "BSD.Verified.V_BSD_W0012_A00012_T1_989600",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0012_A00012.mordell_weil_of_weak_mordell_weil_and_height_descent"
+      ],
+      "theorem_signatures": [
+        "mordell_weil_of_weak_mordell_weil_and_height_descent (h_weak : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], ∃ S : Finset E.Point, ∀ P : E.Point, ∃ Q ∈ S, ∃ R : E.Point, P = Q + (R + R)) (h_height : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], ∃ h : E.Point → ℝ, (∀ B : ℝ, {P : E.Point | h P ≤ B}.Finite) ∧ (∃ c : ℝ, ∀ P : E.Point, 4 * h P - c ≤ h (P + P)) ∧ (∀ Q : E.Point, ∃ c : ℝ, ∀ P : E.Point, h (P + Q) ≤ 2 * h P + c)) (h_descent : ∀ (M : Type) [AddCommGroup M] (h : M → ℝ), (∀ B : ℝ, {P : M | h P ≤ B}.Finite) → (∃ c : ℝ, ∀ P : M, 4 * h P - c ≤ h (P + P)) → (∀ Q : M, ∃ c : ℝ, ∀ P : M, h (P + Q) ≤ 2 * h P + c) → (∃ S : Finset M, ∀ P : M, ∃ Q ∈ S, ∃ R : M, P = Q + (R + R)) → Module.Finite ℤ M) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1",
+      "code_sha256": "c5788e478718e2b005c98bab432cf4bf55dc5355703473910dc0ab8d8677b044",
+      "promoted_at": 1796163137.4566534
+    },
+    {
+      "stem": "V_BSD_W0015_A00015_T2_565331",
+      "module_name": "BSD.Verified.V_BSD_W0015_A00015_T2_565331",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent"
+      ],
+      "theorem_signatures": [
+        "abstract_height_descent (M : Type) [AddCommGroup M] (h : M → ℝ) (h_northcott : ∀ B : ℝ, {P : M | h P ≤ B}.Finite) (h_double : ∃ c : ℝ, ∀ P : M, 4 * h P - c ≤ h (P + P)) (h_add : ∀ Q : M, ∃ c : ℝ, ∀ P : M, h (P + Q) ≤ 2 * h P + c) (h_weak : ∃ S : Finset M, ∀ P : M, ∃ Q ∈ S, ∃ R : M, P = Q + (R + R)) : Module.Finite ℤ M"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP3",
+      "code_sha256": "e3175507e8a89cd06f1c722e9d0cce54a67c473b9c2d2dcab648859a38986143",
+      "promoted_at": 1796169635.9287663
+    },
+    {
+      "stem": "V_BSD_W0016_A00016_T1_216426",
+      "module_name": "BSD.Verified.V_BSD_W0016_A00016_T1_216426",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0016_A00016.kolyvagin_pointwise_torsion_of_rank_zero"
+      ],
+      "theorem_signatures": [
+        "kolyvagin_pointwise_torsion_of_rank_zero (h_kolyvagin_rank_zero : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → Module.rank ℤ E.Point = 0) (h_rank_zero_torsion : ∀ (M : Type) [AddCommGroup M], Module.rank ℤ M = 0 → ∀ P : M, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → L 1 ≠ 0 → ∀ P : E.Point, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP2",
+      "code_sha256": "3f0f886d8f035edd56c1633f51f3080402c0f7eb121aef82a28eab6dfc25cb6e",
+      "promoted_at": 1796170331.655331
+    },
+    {
+      "stem": "V_BSD_W0018_A00018_T1_954969",
+      "module_name": "BSD.Verified.V_BSD_W0018_A00018_T1_954969",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0018_A00018.rank_zero_pointwise_torsion"
+      ],
+      "theorem_signatures": [
+        "rank_zero_pointwise_torsion : ∀ (M : Type) [AddCommGroup M], Module.rank ℤ M = 0 → ∀ P : M, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP2_STEP2",
+      "code_sha256": "94848acc8ffed54c2a64e1516ef58d179276220b2a8308dbae9b64f84b584852",
+      "promoted_at": 1796174025.7772052
+    },
+    {
+      "stem": "V_BSD_W0020_A00020_T1_113767",
+      "module_name": "BSD.Verified.V_BSD_W0020_A00020_T1_113767",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0020_A00020.weakBSDAll_of_analyticContinuation_and_rank_comparisons"
+      ],
+      "theorem_signatures": [
+        "weakBSDAll_of_analyticContinuation_and_rank_comparisons (h_cont : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], ∃ L : ℂ → ℂ, HasseWeil.HasAnalyticContinuation E L) (h_order_le_rank : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≤ (Module.finrank ℤ E.Point : WithTop ℤ)) (h_rank_le_order : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → (Module.finrank ℤ E.Point : WithTop ℤ) ≤ meromorphicOrderAt L 1) : _root_.Statement.WeakBSDAll"
+      ],
+      "claimed_target": "REDUCTION:ROOT_WEAK_BSD_DIRECT",
+      "code_sha256": "73ae44a19cb5552909127eae99209c06994290e0607fc30c1846d30d2d12adb9",
+      "promoted_at": 1796187382.1210742
+    },
+    {
+      "stem": "V_BSD_W0021_A00021_T1_720911",
+      "module_name": "BSD.Verified.V_BSD_W0021_A00021_T1_720911",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0021_A00021.mordell_weil_finite_of_two_descent_and_height"
+      ],
+      "theorem_signatures": [
+        "mordell_weil_finite_of_two_descent_and_height (h_weak : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∃ S : Finset E.Point, ∀ P : E.Point, ∃ Q ∈ S, ∃ R : E.Point, P = Q + (R + R)) (h_height : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∃ h : E.Point → ℝ, (∀ B : ℝ, {P : E.Point | h P ≤ B}.Finite) ∧ (∃ c : ℝ, ∀ P : E.Point, 4 * h P - c ≤ h (P + P)) ∧ (∀ Q : E.Point, ∃ c : ℝ, ∀ P : E.Point, h (P + Q) ≤ 2 * h P + c)) : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], Module.Finite ℤ E.Point"
+      ],
+      "claimed_target": "REDUCTION:SEED_MORDELL_WEIL_FINITE",
+      "code_sha256": "359d6c22b4c4b896808a04cd2a54767a3d86bd5e73888f1776a2690a0c516b73",
+      "promoted_at": 1796187844.5597906
+    },
+    {
+      "stem": "V_BSD_W0022_A00022_T1_238774",
+      "module_name": "BSD.Verified.V_BSD_W0022_A00022_T1_238774",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0022_A00022.weak_bsd_order_one_of_heegner_kolyvagin"
+      ],
+      "theorem_signatures": [
+        "weak_bsd_order_one_of_heegner_kolyvagin (h_heegner : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → ∃ P : E.Point, ∀ n : ℤ, n • P = 0 → n = 0) (h_kolyvagin : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.Finite ℤ E.Point ∧ Module.finrank ℤ E.Point ≤ 1) (h_rank_one_algebra : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → Module.finrank ℤ M ≤ 1 → (∃ P : M, ∀ n : ℤ, n • P = 0 → n = 0) → Module.finrank ℤ M = 1) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.finrank ℤ E.Point = 1"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERONE",
+      "code_sha256": "521555a3c18fac7a15b621782cdebe9adfc746f036367d5d500bf56710e846fb",
+      "promoted_at": 1796188367.1985135
+    },
+    {
+      "stem": "V_BSD_W0031_A00031_T4_761207",
+      "module_name": "BSD.Verified.V_BSD_W0031_A00031_T4_761207",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0031_A00031.finrank_eq_one_of_finrank_le_one_of_exists_infinite_order"
+      ],
+      "theorem_signatures": [
+        "finrank_eq_one_of_finrank_le_one_of_exists_infinite_order : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → Module.finrank ℤ M ≤ 1 → (∃ P : M, ∀ n : ℤ, n • P = 0 → n = 0) → Module.finrank ℤ M = 1"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP3",
+      "code_sha256": "9f86efc853c7b2b74ce7d0424a88c3aa04a23ceadfb9de0dc5dd79b3827aefa0",
+      "promoted_at": 1796194843.3122017
+    },
+    {
+      "stem": "V_BSD_W0032_A00032_T1_963543",
+      "module_name": "BSD.Verified.V_BSD_W0032_A00032_T1_963543",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0032_A00032.finite_addCommGroup_pointwise_torsion"
+      ],
+      "theorem_signatures": [
+        "finite_addCommGroup_pointwise_torsion : ∀ (M : Type) [AddCommGroup M], Finite M → ∀ P : M, ∃ n : ℤ, n ≠ 0 ∧ n • P = 0"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP2",
+      "code_sha256": "664d87d45e1af08e81ae45576b4e6308ffd8580cf47819d2cf503928c981379f",
+      "promoted_at": 1796195046.6223714
+    },
+    {
+      "stem": "V_BSD_W0033_A00033_T4_749627",
+      "module_name": "BSD.Verified.V_BSD_W0033_A00033_T4_749627",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0033_A00033.higher_rank_le_order_of_mw_and_kummer_lattice"
+      ],
+      "theorem_signatures": [
+        "higher_rank_le_order_of_mw_and_kummer_lattice (h_mw : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) (h_kummer_lattice : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → Module.Finite ℤ E.Point → ∃ (n : ℕ) (φ : E.Point →+ (Fin n → ℤ)), Finite φ.ker ∧ ((n : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt L 1) (h_lattice_rank : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → ∀ (n : ℕ) (φ : M →+ (Fin n → ℤ)), Finite φ.ker → (Module.finrank ℤ M : WithTop ℤ) ≤ ((n : ℤ) : WithTop ℤ)) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → (Module.finrank ℤ E.Point : WithTop ℤ) ≤ meromorphicOrderAt L 1"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR",
+      "code_sha256": "04075141c80682792b5337e74d887b60458cf180b656552a01a37d961bab88b7",
+      "promoted_at": 1796196915.3365247
+    },
+    {
+      "stem": "V_BSD_W0036_A00036_T2_794030",
+      "module_name": "BSD.Verified.V_BSD_W0036_A00036_T2_794030",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0036_A00036.higher_order_le_rank_of_independent_selmer_regulator"
+      ],
+      "theorem_signatures": [
+        "higher_order_le_rank_of_independent_selmer_regulator (h_order_cases : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ r : ℕ, 2 ≤ r ∧ meromorphicOrderAt L 1 = (r : WithTop ℤ) ∧ CentralJet L r) (h_regulator : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ) (r : ℕ), HasseWeil.HasMeromorphicContinuation E L → 2 ≤ r → CentralJet L r → RegulatorRealization E L r) (h_independent_finrank : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → ∀ (r : ℕ) (P : Fin r → M), LinearIndependent ℤ P → (r : WithTop ℤ) ≤ (Module.finrank ℤ M : WithTop ℤ)) (h_mw : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 ≤ (Module.finrank ℤ E.Point : WithTop ℤ)"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+      "code_sha256": "0e74150a42a19e349f69fcaab70b78f669d279571d909ff44ec2d66c3dccea22",
+      "promoted_at": 1796198954.8571298
+    },
+    {
+      "stem": "V_BSD_W0037_A00037_T1_118027",
+      "module_name": "BSD.Verified.V_BSD_W0037_A00037_T1_118027",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0037_A00037.finrank_lower_bound_of_linearIndependent"
+      ],
+      "theorem_signatures": [
+        "finrank_lower_bound_of_linearIndependent : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → ∀ (r : ℕ) (P : Fin r → M), LinearIndependent ℤ P → (r : WithTop ℤ) ≤ (Module.finrank ℤ M : WithTop ℤ)"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER_STEP3",
+      "code_sha256": "b8baeeeb20e90973a856815b74c6de2694b2b67eb7c2b216593a9e33e0542f5c",
+      "promoted_at": 1796199209.3022757
+    },
+    {
+      "stem": "V_BSD_W0042_A00042_T4_124202",
+      "module_name": "BSD.Verified.V_BSD_W0042_A00042_T4_124202",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0042_A00042.analyticOrder_le_rank_of_central_jet_gram"
+      ],
+      "theorem_signatures": [
+        "analyticOrder_le_rank_of_central_jet_gram (h_rank_one : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.finrank ℤ E.Point = 1) (h_order_normal_form : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)) (h_jet_gram_points : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L L' : ℂ → ℂ) (q : ℕ), HasseWeil.HasMeromorphicContinuation E L → Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L → AnalyticAt ℂ L' 1 → 2 ≤ q → ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0) → ∃ P : Fin q → E.Point, LinearIndependent ℤ P) (h_mw : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≤ (Module.finrank ℤ E.Point : WithTop ℤ)"
+      ],
+      "claimed_target": "REDUCTION:ROOT_WEAK_BSD_DIRECT_STEP2",
+      "code_sha256": "54fd6dd210ae9083e3ab42c8b2013e54167c0f21105370c2544e1dda57964f28",
+      "promoted_at": 1796203258.146397
+    },
+    {
+      "stem": "V_BSD_W0043_A00043_T1_479271",
+      "module_name": "BSD.Verified.V_BSD_W0043_A00043_T1_479271",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0043_A00043.rank_le_order_of_order_zero_one_higher"
+      ],
+      "theorem_signatures": [
+        "rank_le_order_of_order_zero_one_higher (h_order_zero : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 → Module.finrank ℤ E.Point = 0) (h_order_one : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.finrank ℤ E.Point = 1) (h_higher : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → (Module.finrank ℤ E.Point : WithTop ℤ) ≤ meromorphicOrderAt L 1) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → (Module.finrank ℤ E.Point : WithTop ℤ) ≤ meromorphicOrderAt L 1"
+      ],
+      "claimed_target": "REDUCTION:ROOT_WEAK_BSD_DIRECT_STEP3",
+      "code_sha256": "d17395b83423c9f2ba38d8ea21e8e7a74060ff2ed536dd8146091d66b268ebf9",
+      "promoted_at": 1796203596.7568362
+    },
+    {
+      "stem": "V_BSD_W0044_A00044_T4_46917",
+      "module_name": "BSD.Verified.V_BSD_W0044_A00044_T4_46917",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0044_A00044.weak_mordell_weil_finite_step1_of_kummer_selmer_descent"
+      ],
+      "theorem_signatures": [
+        "weak_mordell_weil_finite_step1_of_kummer_selmer_descent (h_kummer_selmer : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∃ (B : AddSubgroup E.Point) (Sel : Type) (_ : Finite Sel) (κ : E.Point ⧸ B → Sel), Function.Injective κ ∧ ∀ x : E.Point, x ∈ B ↔ ∃ R : E.Point, x = R + R) (h_finite_section : ∀ (A : Type) [AddCommGroup A] (B : AddSubgroup A) [Finite (A ⧸ B)], (∀ x : A, x ∈ B ↔ ∃ R : A, x = R + R) → ∃ S : Finset A, ∀ P : A, ∃ Q ∈ S, ∃ R : A, P = Q + (R + R)) : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∃ S : Finset E.Point, ∀ P : E.Point, ∃ Q ∈ S, ∃ R : E.Point, P = Q + (R + R)"
+      ],
+      "claimed_target": "REDUCTION:SEED_MORDELL_WEIL_FINITE_STEP1",
+      "code_sha256": "29bcb9704f17459224543567f5f36e17b29ca5e48aaefa383bccfc49fdc64e35",
+      "promoted_at": 1796204185.3599322
+    },
+    {
+      "stem": "V_BSD_W0045_A00045_T3_536510",
+      "module_name": "BSD.Verified.V_BSD_W0045_A00045_T3_536510",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit"
+      ],
+      "theorem_signatures": [
+        "height_descent_of_naive_estimates_and_tate_limit (h_naive : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∃ h₀ : E.Point → ℝ, (∀ P : E.Point, 0 ≤ h₀ P) ∧ (∀ B : ℝ, {P : E.Point | h₀ P ≤ B}.Finite) ∧ (∃ C : ℝ, ∀ P : E.Point, |h₀ (P + P) - 4 * h₀ P| ≤ C) ∧ (∃ C : ℝ, ∀ P Q : E.Point, h₀ (P + Q) + h₀ (P - Q) ≤ 2 * h₀ P + 2 * h₀ Q + C)) (h_tate : ∀ {M : Type} [AddCommGroup M] (h₀ : M → ℝ), (∀ P : M, 0 ≤ h₀ P) → (∃ C : ℝ, ∀ P : M, |h₀ (P + P) - 4 * h₀ P| ≤ C) → (∃ C : ℝ, ∀ P Q : M, h₀ (P + Q) + h₀ (P - Q) ≤ 2 * h₀ P + 2 * h₀ Q + C) → ∃ h : M → ℝ, (∀ P : M, 0 ≤ h P) ∧ (∃ C : ℝ, ∀ P : M, |h P - h₀ P| ≤ C) ∧ (∀ P : M, h (P + P) = 4 * h P) ∧ (∀ P Q : M, h (P + Q) + h (P - Q) ≤ 2 * h P + 2 * h Q)) : ∀ {K : Type} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∃ h : E.Point → ℝ, (∀ B : ℝ, {P : E.Point | h P ≤ B}.Finite) ∧ (∃ c : ℝ, ∀ P : E.Point, 4 * h P - c ≤ h (P + P)) ∧ (∀ Q : E.Point, ∃ c : ℝ, ∀ P : E.Point, h (P + Q) ≤ 2 * h P + c)"
+      ],
+      "claimed_target": "REDUCTION:SEED_MORDELL_WEIL_FINITE_STEP2",
+      "code_sha256": "71b5bb8e537fdb1a3754177cf488d8218f60d6e1728f5b0b61de4b10edcc9f98",
+      "promoted_at": 1796204677.5362177
+    },
+    {
+      "stem": "V_BSD_W0047_A00047_T2_484556",
+      "module_name": "BSD.Verified.V_BSD_W0047_A00047_T2_484556",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0047_A00047.heegner_nontorsion_of_order_one"
+      ],
+      "theorem_signatures": [
+        "heegner_nontorsion_of_order_one (h_gz : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → ∃ (h : E.Point → ℝ), (∀ (n : ℤ) (Q : E.Point), h (n • Q) = (n : ℝ) * (n : ℝ) * h Q) ∧ ∃ P : E.Point, 0 < h P) (h_height : ∀ (M : Type) [AddCommGroup M] (h : M → ℝ), (∀ (n : ℤ) (Q : M), h (n • Q) = (n : ℝ) * (n : ℝ) * h Q) → ∀ P : M, 0 < h P → ∀ n : ℤ, n • P = 0 → n = 0) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → ∃ P : E.Point, ∀ n : ℤ, n • P = 0 → n = 0"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1",
+      "code_sha256": "ac492adee27d9b1cb5ef0ecb030ade574054a3b989d3da4ae615ed79f868a7e0",
+      "promoted_at": 1796207614.880293
+    },
+    {
+      "stem": "V_BSD_W0048_A00048_T1_855744",
+      "module_name": "BSD.Verified.V_BSD_W0048_A00048_T1_855744",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0048_A00048.positive_quadratic_height_forces_infinite_order"
+      ],
+      "theorem_signatures": [
+        "positive_quadratic_height_forces_infinite_order : ∀ (M : Type) [AddCommGroup M] (h : M → ℝ), (∀ (n : ℤ) (Q : M), h (n • Q) = (n : ℝ) * (n : ℝ) * h Q) → ∀ P : M, 0 < h P → ∀ n : ℤ, n • P = 0 → n = 0"
+      ],
+      "claimed_target": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP2",
+      "code_sha256": "187461141e417eed81b31bf2af6ed16f296d0a951f9e0d4db48c7f831e269849",
+      "promoted_at": 1796207933.7085843
+    },
+    {
+      "stem": "V_BSD_W0052_A00052_T2_724652",
+      "module_name": "BSD.Verified.V_BSD_W0052_A00052_T2_724652",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0052_A00052.finite_two_quotient_gives_doubling_representatives"
+      ],
+      "theorem_signatures": [
+        "finite_two_quotient_gives_doubling_representatives : ∀ (A : Type) [AddCommGroup A] (B : AddSubgroup A) [Finite (A ⧸ B)], (∀ x : A, x ∈ B ↔ ∃ R : A, x = R + R) → ∃ S : Finset A, ∀ P : A, ∃ Q ∈ S, ∃ R : A, P = Q + (R + R)"
+      ],
+      "claimed_target": "SEED_MORDELL_WEIL_FINITE_STEP1_STEP2",
+      "code_sha256": "c4e42e06ef6ce69b51ca8445f2b3c55e6b7bc6f55ca42fb744a91effa81b6926",
+      "promoted_at": 1796210804.1898024
+    },
+    {
+      "stem": "V_BSD_W0053_A00053_T1_234739",
+      "module_name": "BSD.Verified.V_BSD_W0053_A00053_T1_234739",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0053_A00053.order_one_finite_generation_and_rank_bound"
+      ],
+      "theorem_signatures": [
+        "order_one_finite_generation_and_rank_bound (h_mw : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) (h_kolyvagin : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.Finite ℤ E.Point → Module.finrank ℤ E.Point ≤ 1) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.Finite ℤ E.Point ∧ Module.finrank ℤ E.Point ≤ 1"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2",
+      "code_sha256": "1b6a5689b0c4268dc78d1e9989034ac043f2a9432d2109bea6b2dc11aa0af94b",
+      "promoted_at": 1796211357.9394474
+    },
+    {
+      "stem": "V_BSD_W0055_A00055_T1_724966",
+      "module_name": "BSD.Verified.V_BSD_W0055_A00055_T1_724966",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0055_A00055.kummer_lattice_bound_of_detector_and_order_comparison"
+      ],
+      "theorem_signatures": [
+        "kummer_lattice_bound_of_detector_and_order_comparison (h_detector : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point → ∃ (n : ℕ) (φ : E.Point →+ (Fin n → ℤ)), Finite φ.ker) (h_order_bound : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → Module.Finite ℤ E.Point → ∀ (n : ℕ) (φ : E.Point →+ (Fin n → ℤ)), Finite φ.ker → ((n : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt L 1) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → Module.Finite ℤ E.Point → ∃ (n : ℕ) (φ : E.Point →+ (Fin n → ℤ)), Finite φ.ker ∧ ((n : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt L 1"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+      "code_sha256": "523ec4cd066f04e5b5c7140ddeb785bc17a70324c9df571ac0d391c3b23d22fe",
+      "promoted_at": 1796211890.2413812
+    },
+    {
+      "stem": "V_BSD_W0056_A00056_T1_158252",
+      "module_name": "BSD.Verified.V_BSD_W0056_A00056_T1_158252",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0056_A00056.normalized_punctured_central_jet_normal_form"
+      ],
+      "theorem_signatures": [
+        "normalized_punctured_central_jet_normal_form (h_finite_order : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ ⊤) (h_local_normal_form : ∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 ≠ ⊤ → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)"
+      ],
+      "claimed_target": "REDUCTION:ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
+      "code_sha256": "0a8606e02b927be4ea52d80ba691eb4c037bb96f4cd826ba67924ce877751886",
+      "promoted_at": 1796212309.9952395
+    },
+    {
+      "stem": "V_BSD_W0057_A00057_T1_478352",
+      "module_name": "BSD.Verified.V_BSD_W0057_A00057_T1_478352",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0057_A00057.normalized_punctured_central_jet_normal_form_of_inputs"
+      ],
+      "theorem_signatures": [
+        "normalized_punctured_central_jet_normal_form_of_inputs (h_finite_order : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ ⊤) (h_local_normal_form : ∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 ≠ ⊤ → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)"
+      ],
+      "claimed_target": "REDUCTION:ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
+      "code_sha256": "f9dfe8d987c3553f0c2742b0b050f51288e7f71a4a012acf8b4f10d594ffc280",
+      "promoted_at": 1796212605.7707772
+    },
+    {
+      "stem": "V_BSD_W0058_A00058_T3_86225",
+      "module_name": "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0058_A00058.independent_points_of_jet_rank_bound"
+      ],
+      "theorem_signatures": [
+        "independent_points_of_jet_rank_bound (h_mw : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.Finite ℤ E.Point) (h_rank : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L L' : ℂ → ℂ) (q : ℕ), HasseWeil.HasMeromorphicContinuation E L → Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L → AnalyticAt ℂ L' 1 → 2 ≤ q → ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0) → q ≤ Module.finrank ℤ E.Point) (h_lattice : ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → ∀ (q : ℕ), q ≤ Module.finrank ℤ M → ∃ P : Fin q → M, LinearIndependent ℤ P) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L L' : ℂ → ℂ) (q : ℕ), HasseWeil.HasMeromorphicContinuation E L → Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L → AnalyticAt ℂ L' 1 → 2 ≤ q → ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0) → ∃ P : Fin q → E.Point, LinearIndependent ℤ P"
+      ],
+      "claimed_target": "REDUCTION:ROOT_WEAK_BSD_DIRECT_STEP2_STEP3",
+      "code_sha256": "aa2ad1539d6bcdba8795027b8f8f14bb8c1c5b2ecabee2cde78484eb1c2c4f1c",
+      "promoted_at": 1796213226.3165429
+    },
+    {
+      "stem": "V_BSD_W0127_A00127_T1_551118",
+      "module_name": "BSD.Verified.V_BSD_W0127_A00127_T1_551118",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0127_A00127.higher_order_le_rank_of_selmer_regulator"
+      ],
+      "theorem_signatures": [
+        "higher_order_le_rank_of_selmer_regulator (h_order_cases : OrderCases) (h_regulator : RegulatorStep) (h_mw : MordellWeilRat) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 ≤ (Module.finrank ℤ E.Point : WithTop ℤ)"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+      "code_sha256": "9abba99e7e96406cffa22469d655abb023989149dd2b27bae9673e9617c37f21",
+      "promoted_at": 1796263693.457971
+    },
+    {
+      "stem": "V_BSD_W0128_A00128_T3_582957",
+      "module_name": "BSD.Verified.V_BSD_W0128_A00128_T3_582957",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0128_A00128.order_cases_normal_form_of_finite_order_arith_and_jet"
+      ],
+      "theorem_signatures": [
+        "order_cases_normal_form_of_finite_order_arith_and_jet (hA : OrderFinite) (hB : OrderArith) (hC : AnalyticJet) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ r : ℕ, 2 ≤ r ∧ meromorphicOrderAt L 1 = (r : WithTop ℤ) ∧ BSD.Verified.Attempt_BSD_W0036_A00036.CentralJet L r"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER_STEP1",
+      "code_sha256": "33c5d3ebe4db60b7c8726a00e148b3289c8e2aaf1f860e928ee2476c60269f68",
+      "promoted_at": 1796265722.033371
+    },
+    {
+      "stem": "V_BSD_W0134_A00134_T1_489507",
+      "module_name": "BSD.Verified.V_BSD_W0134_A00134_T1_489507",
+      "theorems": [
+        "BSD.Verified.Attempt_BSD_W0134_A00134.kato_kolyvagin_kummer_lattice_bound_of_central_jet"
+      ],
+      "theorem_signatures": [
+        "kato_kolyvagin_kummer_lattice_bound_of_central_jet (h_jet : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ (∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0) (h_kummer : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L L' : ℂ → ℂ) (q : ℕ), HasseWeil.HasMeromorphicContinuation E L → Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L → AnalyticAt ℂ L' 1 → 2 ≤ q → meromorphicOrderAt L 1 = (q : WithTop ℤ) → (∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) → iteratedDeriv q L' 1 ≠ 0 → Module.Finite ℤ E.Point → ∃ Φ : E.Point →+ (Fin q → ℤ), Finite Φ.ker) : ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → Module.Finite ℤ E.Point → ∃ (n : ℕ) (φ : E.Point →+ (Fin n → ℤ)), Finite φ.ker ∧ ((n : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt L 1"
+      ],
+      "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+      "code_sha256": "c56e946cf15968bc858ac4236d631038108998bc4419febd14ca957d541b0529",
+      "promoted_at": 1796270677.4638262
+    }
+  ],
+  "signatures": {
+    "8c67455907b426fd9307028f8b710f9fc2f573c8fd00ecf1a2e5dc61c659d37b": "BSD.Verified.V_KimiW2_WeakBSD_Split_827740",
+    "f1784609c241765c0d756083a41942920960481fc19755adfc7ee8446d73b613": "BSD.Verified.V_KimiW3_OrderZero_1185",
+    "39f64883b970c507b41792f6d1bf4390301e8ac8c7981f85c4a1b464b3754f6a": "BSD.Verified.V_BSD_W0007_A00007_T1_507667",
+    "a41277b32c8924196c4aa7f17e74b9744671b45ade1033a41da8efcea0c9a46a": "BSD.Verified.V_BSD_W0008_A00008_T1_95124",
+    "4da5ddffe9a5530f091d588d1d95c08872287f5347f971a224722e2b9641f09b": "BSD.Verified.V_BSD_W0009_A00009_T2_887118",
+    "bdadbb354085c432f0d5f38736f4c74820d1b471dc158aca3457667c5375c265": "BSD.Verified.V_BSD_W0010_A00010_T1_421246",
+    "b1b9940fdef9f7186c5d3462583a432e36b63a2093cd9c29fad1dd5475834d5e": "BSD.Verified.V_BSD_W0011_A00011_T1_155203",
+    "e00aa60f7da74869ceaa6f7c1d0a303c01127e30d96a58b46a36afce9ff5a104": "BSD.Verified.V_BSD_W0012_A00012_T1_989600",
+    "431e4b02e80c77a1601aec6384924cf70a9fb5901d9a2619d4a9e488b77f1bfd": "BSD.Verified.V_BSD_W0015_A00015_T2_565331",
+    "f780fb540888b70e28f8d6d6996c884d80203e5393e914212d5f047d3228a2fe": "BSD.Verified.V_BSD_W0016_A00016_T1_216426",
+    "07783ba3ba4d445a2f5c6783103909d1e290423f4474f15ad46f69645933dc55": "BSD.Verified.V_BSD_W0018_A00018_T1_954969",
+    "c04e5c785ca8b58f30ab4fdac51bf8f4760dc37c59d58a0bc04d987b40a90dc6": "BSD.Verified.V_BSD_W0020_A00020_T1_113767",
+    "e5ff6a7a2243e023727537d0a76c584e97f7f32d247148139d4fb99e44ae32c0": "BSD.Verified.V_BSD_W0021_A00021_T1_720911",
+    "201b6ba002a10ffc2a7dcb9a20a931bde1b23572178ff1815021243553a13822": "BSD.Verified.V_BSD_W0022_A00022_T1_238774",
+    "ecb2349d94edad8f831433300cb4a90c1dfd86d306cdbd8cf99df22050dae394": "BSD.Verified.V_BSD_W0031_A00031_T4_761207",
+    "d4e4dcba74fa6e66c2dd07b2bb4ee50b1a8e17062da816edc8f131190ca3bf5c": "BSD.Verified.V_BSD_W0032_A00032_T1_963543",
+    "0f8b188988db72891fb956e0fa07a53ab8d6973eaf9bb7819565fa5f1b524229": "BSD.Verified.V_BSD_W0033_A00033_T4_749627",
+    "f6fb34b1d293aa6f8d89270f58381eede08a4f0e67822a09fab017d77cf9066e": "BSD.Verified.V_BSD_W0036_A00036_T2_794030",
+    "ec2c845577218f13425cd04f6dc73fbfa0c12e4ab89af1bf051e14a7f794a4a7": "BSD.Verified.V_BSD_W0037_A00037_T1_118027",
+    "b65d2d978f7dcf7eb07112952f0f87f55b775faa0ff89e773a8055e716f5d5fe": "BSD.Verified.V_BSD_W0042_A00042_T4_124202",
+    "4efb5b4953694e5a65ea5eb7a5114314fc4587186ddde089da8a391433e38d6f": "BSD.Verified.V_BSD_W0043_A00043_T1_479271",
+    "083037424efe09ae7e582d26b0e0ec2f6483d551e76665c2ea03043d6aacbeaf": "BSD.Verified.V_BSD_W0044_A00044_T4_46917",
+    "7b488501f359e81f9d8f62849de1e94f5d7e9d9f913ddac50f93d9b4a5705afc": "BSD.Verified.V_BSD_W0045_A00045_T3_536510",
+    "e0e974e02cb672493da333a63366a22d6dafceae850a335a0b5e6828cb155c4b": "BSD.Verified.V_BSD_W0047_A00047_T2_484556",
+    "de150f9647ad1f293968126b0d4791dcea40762320fbffb0b483d2605ddcf544": "BSD.Verified.V_BSD_W0048_A00048_T1_855744",
+    "abc81b4f21869844983fa254296f2e8412b272ac9afe2475230dc8eb763cef9e": "BSD.Verified.V_BSD_W0052_A00052_T2_724652",
+    "0032152b240fb1b36f1de7972cd4f5bf78614dd96ce0fd7c0717321982c2ec2f": "BSD.Verified.V_BSD_W0053_A00053_T1_234739",
+    "c18d14464c21b86275662a360d83436f3acd0032cf51c39c94e3756d7a79f007": "BSD.Verified.V_BSD_W0055_A00055_T1_724966",
+    "b4d4531b35d08a6ad8a99b60411459cc86a7f06d7825045c1b8f6720033c42ec": "BSD.Verified.V_BSD_W0057_A00057_T1_478352",
+    "52d43ffc3c9bfb1a468b989a8e63aa4f76508612ca7fea6ce9c538456b9a2b31": "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
+    "d04e5f92aa8e5d082bb0f835358e474a02606ea3b831e4052dab86026dfe6761": "BSD.Verified.V_BSD_W0127_A00127_T1_551118",
+    "b496606ac2a7545286797da4d1c598d4ccb9a2fc39f8861199bbee050354c5a5": "BSD.Verified.V_BSD_W0128_A00128_T3_582957",
+    "44a3c27cfae4e040906a2e7a20268d4135e8f44ecd19991ac4380ccc2ee82d2b": "BSD.Verified.V_BSD_W0134_A00134_T1_489507"
+  }
+}

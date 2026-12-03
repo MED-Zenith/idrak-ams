@@ -1,0 +1,4 @@
+[2026-12-03T12:12:22] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP T1: model reddi (mistralai/mistral-large-4-1t-a52b) — NVIDIA API hatasi: NVIDIA NIM stream wall timeout (150s)
+[2026-12-03T12:18:01] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP T3: model reddi (mistralai/mistral-large-4-1t-a52b) — NVIDIA API hatasi: NVIDIA NIM stream wall timeout (150s)
+[2026-12-03T12:18:08] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP: TUR KIRILMA (2 ardisik bos Lean turu) — deneme erken bitirildi, token tasarrufu.
+[2026-12-03T12:18:08] EXPT_W0001_A00001 ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP: red [NO_LEAN_BLOCK] (tur=4, model=gemini/gemini-2.5-flash)
