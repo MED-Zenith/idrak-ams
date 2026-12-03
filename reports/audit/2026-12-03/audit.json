@@ -1,0 +1,1162 @@
+{
+  "generated_at": "2026-12-03T18:46:37.747954",
+  "duration_s": 3179.7,
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "v4.33.1",
+  "dag_path": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\reports\\bsd_dag\\goal_dag.json",
+  "dag_node_count": 43,
+  "modules": [
+    {
+      "module": "BSD.Verified.V_BSD_W0007_A00007_T1_507667",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0007_A00007.torsion_finrank_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 112.8,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0008_A00008_T1_95124",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0008_A00008.kolyvagin_torsion_of_finiteness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 113.735,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0009_A00009_T2_887118",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0009_A00009.kolyvagin_rank_zero_finiteness_of_nonvanishing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.451,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0010_A00010_T1_421246",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0010_A00010.kolyvagin_rank_zero_of_nonvanishing_finiteness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.315,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0011_A00011_T1_155203",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0011_A00011.kolyvagin_finiteness_of_torsion_and_mordell_weil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.173,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0012_A00012_T1_989600",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0012_A00012.mordell_weil_of_weak_mordell_weil_and_height_descent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.382,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0015_A00015_T2_565331",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 5,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent._proof_1_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent._proof_1_3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent._abel_1_1": [
+          "propext"
+        ],
+        "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent._proof_1_4": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.216,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0016_A00016_T1_216426",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0016_A00016.kolyvagin_pointwise_torsion_of_rank_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 101.064,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0018_A00018_T1_954969",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0018_A00018.rank_zero_pointwise_torsion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.329,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0020_A00020_T1_113767",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0020_A00020.weakBSDAll_of_analyticContinuation_and_rank_comparisons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.079,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0021_A00021_T1_720911",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0021_A00021.mordell_weil_finite_of_two_descent_and_height": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.546,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0022_A00022_T1_238774",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0022_A00022.weak_bsd_order_one_of_heegner_kolyvagin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 101.954,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0031_A00031_T4_761207",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 3,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0031_A00031.finrank_eq_one_of_finrank_le_one_of_exists_infinite_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0031_A00031.finrank_eq_one_of_finrank_le_one_of_exists_infinite_order._proof_1_3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0031_A00031.finrank_eq_one_of_finrank_le_one_of_exists_infinite_order.match_1_1": [
+          "propext"
+        ]
+      },
+      "duration_s": 105.053,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0032_A00032_T1_963543",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0032_A00032.finite_addCommGroup_pointwise_torsion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.774,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0033_A00033_T4_749627",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0033_A00033.higher_rank_le_order_of_mw_and_kummer_lattice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 104.988,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0036_A00036_T2_794030",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 6,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0036_A00036.RegulatorRealization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0036_A00036.higher_order_le_rank_of_independent_selmer_regulator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0036_A00036.heightGram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0036_A00036.HeightPairing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0036_A00036.CentralJet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0036_A00036.centralCoeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 105.893,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0037_A00037_T1_118027",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0037_A00037.finrank_lower_bound_of_linearIndependent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 104.433,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0042_A00042_T4_124202",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0042_A00042.analyticOrder_le_rank_of_central_jet_gram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 105.206,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0043_A00043_T1_479271",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0043_A00043.rank_le_order_of_order_zero_one_higher": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 101.379,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0044_A00044_T4_46917",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0044_A00044.weak_mordell_weil_finite_step1_of_kummer_selmer_descent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 101.894,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0045_A00045_T3_536510",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 3,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit._abel_1_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit._abel_1_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.528,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0047_A00047_T2_484556",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0047_A00047.heegner_nontorsion_of_order_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.147,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0048_A00048_T1_855744",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0048_A00048.positive_quadratic_height_forces_infinite_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.226,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0052_A00052_T2_724652",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 2,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0052_A00052.finite_two_quotient_gives_doubling_representatives": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0052_A00052.finite_two_quotient_gives_doubling_representatives._abel_1_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.994,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0053_A00053_T1_234739",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0053_A00053.order_one_finite_generation_and_rank_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.42,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0055_A00055_T1_724966",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0055_A00055.kummer_lattice_bound_of_detector_and_order_comparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.797,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0056_A00056_T1_158252",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0056_A00056.normalized_punctured_central_jet_normal_form": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.317,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0057_A00057_T1_478352",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0057_A00057.normalized_punctured_central_jet_normal_form_of_inputs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.468,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0058_A00058.independent_points_of_jet_rank_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.768,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0127_A00127_T1_551118",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 4,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0127_A00127.MordellWeilRat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0127_A00127.RegulatorStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0127_A00127.higher_order_le_rank_of_selmer_regulator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0127_A00127.OrderCases": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 103.28,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0128_A00128_T3_582957",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 4,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0128_A00128.AnalyticJet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0128_A00128.order_cases_normal_form_of_finite_order_arith_and_jet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0128_A00128.OrderArith": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BSD.Verified.Attempt_BSD_W0128_A00128.OrderFinite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.472,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_BSD_W0134_A00134_T1_489507",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0134_A00134.kato_kolyvagin_kummer_lattice_bound_of_central_jet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 102.939,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_KimiW2_WeakBSD_Split_827740",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0002_A00002.weak_bsd_given_continuation_of_rank_comparisons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 106.681,
+      "skipped": {}
+    },
+    {
+      "module": "BSD.Verified.V_KimiW3_OrderZero_1185",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [
+        "Modül derlendi ve tüm bildirimler beyaz listede."
+      ],
+      "declared_count": 1,
+      "axioms": {
+        "BSD.Verified.Attempt_BSD_W0003_A00003.weak_bsd_order_zero_of_kolyvagin_torsion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "duration_s": 106.042,
+      "skipped": {}
+    }
+  ],
+  "closed_nodes": [
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_TORSIONFINRANK",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [],
+      "closed_by": "BSD.Verified.V_BSD_W0007_A00007_T1_507667",
+      "closed_theorem": "BSD.Verified.Attempt_BSD_W0007_A00007.torsion_finrank_zero",
+      "locked_theorem": "BSD.Verified.Attempt_BSD_W0007_A00007.torsion_finrank_zero",
+      "lock_variant": "plain",
+      "duration_s": 158.514
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP2",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [],
+      "closed_by": "BSD.Verified.V_BSD_W0032_A00032_T1_963543",
+      "closed_theorem": "BSD.Verified.Attempt_BSD_W0032_A00032.finite_addCommGroup_pointwise_torsion",
+      "locked_theorem": "BSD.Verified.Attempt_BSD_W0032_A00032.finite_addCommGroup_pointwise_torsion",
+      "lock_variant": "plain",
+      "duration_s": 157.122
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP3",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [],
+      "closed_by": "BSD.Verified.V_BSD_W0015_A00015_T2_565331",
+      "closed_theorem": "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent",
+      "locked_theorem": "BSD.Verified.Attempt_BSD_W0015_A00015.abstract_height_descent",
+      "lock_variant": "plain",
+      "duration_s": 153.949
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP3",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [],
+      "closed_by": "BSD.Verified.V_BSD_W0031_A00031_T4_761207",
+      "closed_theorem": "BSD.Verified.Attempt_BSD_W0031_A00031.finrank_eq_one_of_finrank_le_one_of_exists_infinite_order",
+      "locked_theorem": "BSD.Verified.Attempt_BSD_W0031_A00031.finrank_eq_one_of_finrank_le_one_of_exists_infinite_order",
+      "lock_variant": "plain",
+      "duration_s": 151.431
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1_STEP2",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [],
+      "closed_by": "BSD.Verified.V_BSD_W0052_A00052_T2_724652",
+      "closed_theorem": "BSD.Verified.Attempt_BSD_W0052_A00052.finite_two_quotient_gives_doubling_representatives",
+      "locked_theorem": "BSD.Verified.Attempt_BSD_W0052_A00052.finite_two_quotient_gives_doubling_representatives",
+      "lock_variant": "plain",
+      "duration_s": 156.153
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP2",
+      "status": "PASS",
+      "failed_gate": null,
+      "reasons": [],
+      "closed_by": "BSD.Verified.V_BSD_W0048_A00048_T1_855744",
+      "closed_theorem": "BSD.Verified.Attempt_BSD_W0048_A00048.positive_quadratic_height_forces_infinite_order",
+      "locked_theorem": "BSD.Verified.Attempt_BSD_W0048_A00048.positive_quadratic_height_forces_infinite_order",
+      "lock_variant": "plain",
+      "duration_s": 154.453
+    }
+  ],
+  "reduced_nodes": [
+    {
+      "node_id": "ROOT_WEAK_BSD",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Core.weak_bsd_of_continuation_and_order",
+      "reduction_module": "BSD.Core",
+      "child_count": 2,
+      "duration_s": 104.095
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0002_A00002.weak_bsd_given_continuation_of_rank_comparisons",
+      "reduction_module": "BSD.Verified.V_KimiW2_WeakBSD_Split_827740",
+      "child_count": 4,
+      "duration_s": 103.632
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0020_A00020.weakBSDAll_of_analyticContinuation_and_rank_comparisons",
+      "reduction_module": "BSD.Verified.V_BSD_W0020_A00020_T1_113767",
+      "child_count": 3,
+      "duration_s": 103.828
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_RAT",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0012_A00012.mordell_weil_of_weak_mordell_weil_and_height_descent",
+      "reduction_module": "BSD.Verified.V_BSD_W0012_A00012_T1_989600",
+      "child_count": 3,
+      "duration_s": 102.766
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_FINITE",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0021_A00021.mordell_weil_finite_of_two_descent_and_height",
+      "reduction_module": "BSD.Verified.V_BSD_W0021_A00021_T1_720911",
+      "child_count": 2,
+      "duration_s": 101.005
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0003_A00003.weak_bsd_order_zero_of_kolyvagin_torsion",
+      "reduction_module": "BSD.Verified.V_KimiW3_OrderZero_1185",
+      "child_count": 2,
+      "duration_s": 99.685
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0022_A00022.weak_bsd_order_one_of_heegner_kolyvagin",
+      "reduction_module": "BSD.Verified.V_BSD_W0022_A00022_T1_238774",
+      "child_count": 3,
+      "duration_s": 106.251
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0033_A00033.higher_rank_le_order_of_mw_and_kummer_lattice",
+      "reduction_module": "BSD.Verified.V_BSD_W0033_A00033_T4_749627",
+      "child_count": 3,
+      "duration_s": 104.166
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0008_A00008.kolyvagin_torsion_of_finiteness",
+      "reduction_module": "BSD.Verified.V_BSD_W0008_A00008_T1_95124",
+      "child_count": 2,
+      "duration_s": 108.629
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0042_A00042.analyticOrder_le_rank_of_central_jet_gram",
+      "reduction_module": "BSD.Verified.V_BSD_W0042_A00042_T4_124202",
+      "child_count": 4,
+      "duration_s": 111.562
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP3",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0043_A00043.rank_le_order_of_order_zero_one_higher",
+      "reduction_module": "BSD.Verified.V_BSD_W0043_A00043_T1_479271",
+      "child_count": 3,
+      "duration_s": 101.762
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_FINITE_STEP1",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0044_A00044.weak_mordell_weil_finite_step1_of_kummer_selmer_descent",
+      "reduction_module": "BSD.Verified.V_BSD_W0044_A00044_T4_46917",
+      "child_count": 2,
+      "duration_s": 102.594
+    },
+    {
+      "node_id": "SEED_MORDELL_WEIL_FINITE_STEP2",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0045_A00045.height_descent_of_naive_estimates_and_tate_limit",
+      "reduction_module": "BSD.Verified.V_BSD_W0045_A00045_T3_536510",
+      "child_count": 2,
+      "duration_s": 108.13
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0047_A00047.heegner_nontorsion_of_order_one",
+      "reduction_module": "BSD.Verified.V_BSD_W0047_A00047_T2_484556",
+      "child_count": 2,
+      "duration_s": 107.202
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0053_A00053.order_one_finite_generation_and_rank_bound",
+      "reduction_module": "BSD.Verified.V_BSD_W0053_A00053_T1_234739",
+      "child_count": 2,
+      "duration_s": 100.522
+    },
+    {
+      "node_id": "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0134_A00134.kato_kolyvagin_kummer_lattice_bound_of_central_jet",
+      "reduction_module": "BSD.Verified.V_BSD_W0134_A00134_T1_489507",
+      "child_count": 2,
+      "duration_s": 103.383
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0057_A00057.normalized_punctured_central_jet_normal_form_of_inputs",
+      "reduction_module": "BSD.Verified.V_BSD_W0057_A00057_T1_478352",
+      "child_count": 2,
+      "duration_s": 108.014
+    },
+    {
+      "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3",
+      "status": "MISMATCH",
+      "failed_gate": "V4_AXIOM_AUDIT",
+      "reasons": [
+        "reduction_premises eşleşmiyor.",
+        "Aksiyom denetimi hiçbir bildirim okumadı."
+      ],
+      "reduction_theorem": "BSD.Verified.Attempt_BSD_W0058_A00058.independent_points_of_jet_rank_bound",
+      "reduction_module": "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
+      "child_count": 3,
+      "duration_s": 106.167
+    }
+  ],
+  "reachability": {
+    "root": "ROOT_WEAK_BSD",
+    "reachable_node_count": 25,
+    "total_node_count": 43,
+    "reachable_node_ids": [
+      "ROOT_WEAK_BSD",
+      "SEED_HASSE_WEIL_RAT",
+      "SEED_MORDELL_WEIL_RAT",
+      "SEED_WEAK_BSD_GIVEN_CONT",
+      "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER",
+      "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR",
+      "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP1",
+      "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP3",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP3",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP1",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP3",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_TORSIONFINRANK"
+    ],
+    "verified_modules_total": 34,
+    "verified_modules_on_root_path": 14,
+    "verified_modules_on_root_path_ids": [
+      "BSD.Verified.V_BSD_W0007_A00007_T1_507667",
+      "BSD.Verified.V_BSD_W0008_A00008_T1_95124",
+      "BSD.Verified.V_BSD_W0012_A00012_T1_989600",
+      "BSD.Verified.V_BSD_W0015_A00015_T2_565331",
+      "BSD.Verified.V_BSD_W0022_A00022_T1_238774",
+      "BSD.Verified.V_BSD_W0031_A00031_T4_761207",
+      "BSD.Verified.V_BSD_W0032_A00032_T1_963543",
+      "BSD.Verified.V_BSD_W0033_A00033_T4_749627",
+      "BSD.Verified.V_BSD_W0047_A00047_T2_484556",
+      "BSD.Verified.V_BSD_W0048_A00048_T1_855744",
+      "BSD.Verified.V_BSD_W0053_A00053_T1_234739",
+      "BSD.Verified.V_BSD_W0134_A00134_T1_489507",
+      "BSD.Verified.V_KimiW2_WeakBSD_Split_827740",
+      "BSD.Verified.V_KimiW3_OrderZero_1185"
+    ],
+    "orphan_modules": [
+      "BSD.Verified.V_BSD_W0009_A00009_T2_887118",
+      "BSD.Verified.V_BSD_W0010_A00010_T1_421246",
+      "BSD.Verified.V_BSD_W0011_A00011_T1_155203",
+      "BSD.Verified.V_BSD_W0016_A00016_T1_216426",
+      "BSD.Verified.V_BSD_W0018_A00018_T1_954969",
+      "BSD.Verified.V_BSD_W0020_A00020_T1_113767",
+      "BSD.Verified.V_BSD_W0021_A00021_T1_720911",
+      "BSD.Verified.V_BSD_W0036_A00036_T2_794030",
+      "BSD.Verified.V_BSD_W0037_A00037_T1_118027",
+      "BSD.Verified.V_BSD_W0042_A00042_T4_124202",
+      "BSD.Verified.V_BSD_W0043_A00043_T1_479271",
+      "BSD.Verified.V_BSD_W0044_A00044_T4_46917",
+      "BSD.Verified.V_BSD_W0045_A00045_T3_536510",
+      "BSD.Verified.V_BSD_W0052_A00052_T2_724652",
+      "BSD.Verified.V_BSD_W0055_A00055_T1_724966",
+      "BSD.Verified.V_BSD_W0056_A00056_T1_158252",
+      "BSD.Verified.V_BSD_W0057_A00057_T1_478352",
+      "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
+      "BSD.Verified.V_BSD_W0127_A00127_T1_551118",
+      "BSD.Verified.V_BSD_W0128_A00128_T3_582957"
+    ],
+    "orphan_modules_count": 20,
+    "closed_nodes_total": 6,
+    "closed_nodes_on_root_path": 5,
+    "closed_nodes_on_root_path_ids": [
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_TORSIONFINRANK",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP2",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP3",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP3",
+      "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP2"
+    ],
+    "closed_nodes_orphans": [
+      "SEED_MORDELL_WEIL_FINITE_STEP1_STEP2"
+    ]
+  },
+  "pinned_manifest": {
+    "proofs/bsd_v1_lean/Statement.lean": "ce877b0a011fcb763b95cdf9a216bf012723de7489938ead04631eaa212d0df2",
+    "proofs/bsd_v1_lean/Challenge.lean": "c3802a2f2cc7885afa936487af7a4c7346187b129dabfcd8d85b306e221e3120",
+    "proofs/bsd_v1_lean/lakefile.toml": "e0c194f72c52bdc48d23d95d863ac40df41477ed71e06df087e4826d14b4c1ad",
+    "proofs/bsd_v1_lean/lake-manifest.json": "57d644a4e324865ea2db164f3513a3cbaa39e50f5779681967564fa285bac0e7",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0007_A00007_T1_507667.lean": "623d83eb8dbae31dfa672e8590cb0a79f7e23a76bba9d5e7bde0d5e2f95c0607",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0008_A00008_T1_95124.lean": "680e6046b9555062a30aa0cfb1fdb672c6aba6af03445230f3b00341eff16685",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0009_A00009_T2_887118.lean": "f37093d4625549966f30b21f018da83d2546a1a7582ba1624c32e9128976b183",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0010_A00010_T1_421246.lean": "2f85ef6ee8d2f39bf4ed49a949520f89006150f056fcb48141adc84203b27b6b",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0011_A00011_T1_155203.lean": "71078cc72b1e749bc569de603dd53043ef1e7cf352da3e41b9eb9c881198b72b",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0012_A00012_T1_989600.lean": "cad2ad00ed0f4602a29bd7ed0fae1f4354a34b90096ce4a28de7ea637f153ad4",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0015_A00015_T2_565331.lean": "a3265b98e213760503f95fad7e5eb2e29d22e6240e3fab90ce123316e2086f75",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0016_A00016_T1_216426.lean": "867a18c86d6d90f26843ab78061d692d9b1b03b746aa0713ef379fcbc1ebff76",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0018_A00018_T1_954969.lean": "3dc27497c0bf757b3ab2f0f7ab4c44b9b307266b29dcd8e1608cfb35c7979b21",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0020_A00020_T1_113767.lean": "13137e83f941330a025a5e1ae69fe445560b7484a01bad10ba6bdca55e1fd245",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0021_A00021_T1_720911.lean": "63477caa4f1d89acde2056fb9ebbf315c2f54675e54046c12b623f2b403f6c64",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0022_A00022_T1_238774.lean": "e3cec5ebdf0c3fefa2c937d252a564275c1489c4a98b95ff63136c5311a32a5e",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0031_A00031_T4_761207.lean": "02535ecfb489520e86e41ee44c2aff48b62f439ce96a174b6c61d447643d0ea9",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0032_A00032_T1_963543.lean": "91f47fee87f41aa98142ed156b2880c0bda95f65da50dbc32f9337f7d862162b",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0033_A00033_T4_749627.lean": "6eb629e0719f051e5749e18d692a5af7d6d6ecf295e2ddc2924c9d14604a1bee",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0036_A00036_T2_794030.lean": "02113526191111a5b1f7a018761e54de467ef93402cb7e5c790561b2a31e28ab",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0037_A00037_T1_118027.lean": "f07fa9b4ba9428c3ebfc8910401edb50479c4bcbf9f24f4e46d8233833196756",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0042_A00042_T4_124202.lean": "d4b149300175f0d832a53a565fef64c3505b344e9f27222e6b42a12d887e4e6f",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0043_A00043_T1_479271.lean": "1927d3c67227aea67d6b87ae6cb42d42b299bb3aa98c332c69463b3784d5cc8e",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0044_A00044_T4_46917.lean": "be44082251760a5f24bcaa93f97a81d4f74181016a1aa77a191b11b5b4566d2d",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0045_A00045_T3_536510.lean": "7d866a3f534c5175b7518a3a966135394f44336621f464ca4c3f5ce4468f8f8e",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0047_A00047_T2_484556.lean": "41a3b1fa235072a6a15ff9d41be60111f84fed6e6e041732daad7b54f100ba9e",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0048_A00048_T1_855744.lean": "78b0b0dd0cab3a45976140b6f9f88ad3e07896917cb2a4c6998271cf06a1617b",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0052_A00052_T2_724652.lean": "adc523a60bf15bb6e8a9c536a9987b83f4c0d3c722a13b007d9e36fd598deaa3",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0053_A00053_T1_234739.lean": "68a3821a57bd8792f49a1bac19ab2a2220fcb77f98dd2b853d9bc52e50c2b384",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0055_A00055_T1_724966.lean": "8b577c9914c4657fe7909ca8d05ed3836b218154824edee796071e54f676419f",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0056_A00056_T1_158252.lean": "a213d95664ba54c01cbf9b4f22c3df580fa493a26a2b526c2eba3ee4d40919c5",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0057_A00057_T1_478352.lean": "5eac40dfaa649c206c28ad50aafa3c6adef1ec5d94ee823014f3939296528b94",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0058_A00058_T3_86225.lean": "2bbebebf77f86df0583d7cb85519741e77ab301e668256c7ef4b103d248d91d7",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0127_A00127_T1_551118.lean": "69da10d9b2e6a74e02d5862a1dc84f970351fa94abe7a791d5c6e1fd197775dd",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0128_A00128_T3_582957.lean": "46dbf9a7dfd05279e551efd374e127f6a086c63451e41a959c8f84c5feed1f31",
+    "proofs/bsd_v1_lean/BSD/Verified/V_BSD_W0134_A00134_T1_489507.lean": "47e944561ad32f00a8fa8f74d1d703b77502864079e4cd9ebac768065483999f",
+    "proofs/bsd_v1_lean/BSD/Verified/V_KimiW2_WeakBSD_Split_827740.lean": "8ec4328078056a315dca40dd3a8a00457020d57834855fac04e99a7219b51245",
+    "proofs/bsd_v1_lean/BSD/Verified/V_KimiW3_OrderZero_1185.lean": "c25be210e20b9f0f341bbbc71cbad90b50c6a16e5d860740d897ce85cf0552c0",
+    "reports/bsd_dag/goal_dag.json": "0bf90f0d456865c47b2ab9c86382100f97144268ca9c7b7507e4088b478a637e"
+  },
+  "baseline_comparison": {
+    "status": "compared",
+    "baseline_path": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\reports\\audit\\2026-12-03\\pinned_manifest_baseline.json",
+    "changed_count": 0,
+    "summary": "0 değişiklik — 39 dosya birebir aynı",
+    "rows": []
+  },
+  "limitations": [
+    "V5 (lean4checker olean replay) bu makinede kurulu degil -> SKIPPED; lakefile.toml'a dokunulmadi.",
+    "Lean eszamanliligi OneDrive I/O kisiti nedeniyle 2 is parcacigi ile sinirlandi; her denetim ayri bir Lean surumuyle tek tek calistirildi.",
+    "Korpus modulleri gecici dizinde yeniden derlendi; .lake icindeki derleme onbellegi (olean) bir kanit sayilmadi.",
+    "CLOSED/REDUCED hedef tipleri DAG'daki lean_type / reduction_premises metinleridir; eslesmezse 'reduction_premises eslesmiyor' olarak raporlandi (string karsilastirmasi yapilmadi).",
+    "Kokten erisilebilirlik DAG grafiginden (child_ids) statik olarak hesaplandi; kernel uzerinden bagimlilik dogrulamasi yapilmadi."
+  ]
+}

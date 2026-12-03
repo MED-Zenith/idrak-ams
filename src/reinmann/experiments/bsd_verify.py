@@ -501,21 +501,34 @@ def _run_lean(
 # V4 yardımcıları — tüm bildirimlerin aksiyom denetimi
 # ---------------------------------------------------------------------------
 
-def _audit_source(modules: Sequence[str]) -> str:
+def _audit_source(modules: Sequence[str], replica: str | None = None) -> str:
     """Verilen modüllerin TÜM bildirimlerini aksiyom denetiminden geçiren dosya.
 
     `Lean.collectAxioms` + `env.header.moduleData` sayesinde private dahil
     HER bildirim denetlenir (sadece `theorem`/`lemma` değil).
+
+    `replica` verilirse, tip-kilit dosyasındaki ANONİM `example` ile birebir
+    aynı terimi taşıyan adlandırılmış bir bildirim denetlenir (Lean anonim
+    `example` bildirimini modül verisine yazmadığı için doğrudan sayılamaz;
+    replika aynı terimi taşıdığından aksiyom kümesi birebir aynıdır).
     """
     uniq = list(dict.fromkeys(m for m in modules if m))
     imports = "\n".join(f"import {m}" for m in uniq)
     targets = ", ".join(f"`{m}" for m in uniq)
+    replica_block = ""
+    replica_probe = ""
+    if replica:
+        replica_block = f"{replica}\n\n"
+        replica_probe = (
+            '  let raxs ← Lean.collectAxioms `__audit_example_replica\n'
+            '  Lean.logInfo m!"AXIOM __audit_example_replica :: {raxs.toList}"\n'
+        )
     return f"""import Lean
 {imports}
 
-open Lean Elab Command in
+{replica_block}open Lean Elab Command in
 run_cmd do
-  let env ← Lean.getEnv
+{replica_probe}  let env ← Lean.getEnv
   let targets := [{targets}]
   for target in targets do
     let mut found := false
@@ -577,7 +590,9 @@ def _new_workdir(explicit: Path | str | None) -> Path:
         wd = Path(explicit)
         wd.mkdir(parents=True, exist_ok=True)
         return wd.resolve()
-    return Path(tempfile.mkdtemp(prefix="bsd_verify_", dir=str(Path(tempfile.gettempdir()) / "bsd_verify"))).resolve()
+    base = Path(tempfile.gettempdir()) / "bsd_verify"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix="bsd_verify_", dir=str(base))).resolve()
 
 
 def _unique_stem(prefix: str) -> str:
@@ -674,6 +689,7 @@ def verify_candidate(
     lock_stem = _unique_stem("L")
     lock_variants = ("plain", "at")
     locked = False
+    locked_rhs = ""
     v3_reasons: list[str] = []
     if target_theorem:
         candidates = [target_theorem]
@@ -705,6 +721,7 @@ def verify_candidate(
                 locked = True
                 result.locked_theorem = thm
                 result.lock_variant = variant
+                locked_rhs = rhs
                 break
             v3_reasons.append(f"[{variant}] `{thm}` hedef tipi kanıtlamıyor.")
         if locked:
@@ -718,7 +735,13 @@ def verify_candidate(
     # ---- V4 -------------------------------------------------------------
     result.gates.append("V4_AXIOM_AUDIT")
     audit_stem = _unique_stem("A")
-    _write(wd / f"{audit_stem}.lean", _audit_source([stem, lock_stem]))
+    _write(
+        wd / f"{audit_stem}.lean",
+        _audit_source(
+            [stem, lock_stem],
+            replica=f"theorem __audit_example_replica : ({target_type}) := {locked_rhs}",
+        ),
+    )
     ok4, log4 = _run_lean(
         lean_root, wd, f"{audit_stem}.lean",
         extra_lean_path=[str(wd)], timeout_s=timeout_s,
@@ -916,7 +939,13 @@ def verify_reduction(
 
     result.gates.append("V4_AXIOM_AUDIT")
     audit_stem = _unique_stem("A")
-    _write(wd / f"{audit_stem}.lean", _audit_source([lock_stem]))
+    _write(
+        wd / f"{audit_stem}.lean",
+        _audit_source(
+            [lock_stem, module],
+            replica=f"theorem __audit_example_replica : {arrow_chain} := _root_.{reduction_thm}",
+        ),
+    )
     ok4, log4 = _run_lean(
         lean_root, wd, f"{audit_stem}.lean", extra_lean_path=[str(wd)], timeout_s=timeout_s,
     )

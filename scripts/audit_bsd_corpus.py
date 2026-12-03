@@ -195,11 +195,17 @@ def audit_reduced(nodes: dict[str, Any], jobs: int) -> list[dict[str, Any]]:
             thm, premises, parent, lean_dir=LEAN_DIR, module_name=module or None
         )
         kernel_checked = bool(res.ok)
+        if kernel_checked:
+            reasons: list[str] = []
+        elif res.failed_gate == "V3_TYPE_LOCK":
+            reasons = ["reduction_premises eşleşmiyor."]
+        else:
+            reasons = list(res.reasons[:4]) or ["reduction doğrulaması başarısız."]
         return {
             "node_id": nid,
             "status": "KERNEL_CHECKED" if kernel_checked else "MISMATCH",
             "failed_gate": res.failed_gate,
-            "reasons": ([] if kernel_checked else ["reduction_premises eşleşmiyor."]) + res.reasons[:4],
+            "reasons": reasons + ([] if kernel_checked else list(res.reasons[:2])),
             "reduction_theorem": thm,
             "reduction_module": n.get("reduction_module", ""),
             "child_count": len(premises),
@@ -375,6 +381,12 @@ def main(argv: list[str] | None = None) -> int:
         "eşzamanlılığı 2 ile sınırlıdır; daha fazlası geçici I/O hatası verir)",
     )
     ap.add_argument("--baseline", action="store_true", help="yalnız değişmezlik tabanını yaz")
+    ap.add_argument(
+        "--only",
+        choices=("all", "modules", "closed", "reduced"),
+        default="all",
+        help="yalnız belirli bölümü yeniden hesapla (diğerleri mevcut audit.json'dan alınır)",
+    )
     ap.add_argument("--limitations", action="append", default=None, help="rapora eklenecek sınır notu")
     args = ap.parse_args(argv)
 
@@ -398,12 +410,26 @@ def main(argv: list[str] | None = None) -> int:
     nodes = dag["nodes"]
     modules = sorted(f"BSD.Verified.{p.stem}" for p in (LEAN_DIR / "BSD" / "Verified").glob("*.lean"))
 
-    print(f"[audit] modüller: {len(modules)}")
-    a_res = audit_modules(modules, args.jobs)
-    print(f"[audit] CLOSED düğümler")
-    b_res = audit_closed(nodes, args.jobs)
-    print(f"[audit] REDUCED düğümler")
-    c_res = audit_reduced(nodes, args.jobs)
+    audit_path = out_dir / "audit.json"
+    existing: dict[str, Any] = {}
+    if args.only != "all" and audit_path.exists():
+        existing = json.loads(audit_path.read_text(encoding="utf-8"))
+
+    if args.only in ("all", "modules"):
+        print(f"[audit] modüller: {len(modules)}")
+        a_res = audit_modules(modules, args.jobs)
+    else:
+        a_res = existing.get("modules", [])
+    if args.only in ("all", "closed"):
+        print("[audit] CLOSED düğümler")
+        b_res = audit_closed(nodes, args.jobs)
+    else:
+        b_res = existing.get("closed_nodes", [])
+    if args.only in ("all", "reduced"):
+        print("[audit] REDUCED düğümler")
+        c_res = audit_reduced(nodes, args.jobs)
+    else:
+        c_res = existing.get("reduced_nodes", [])
     d_res = reachability(nodes)
 
     info = bsd_verify.toolchain_info(LEAN_DIR)
@@ -449,7 +475,7 @@ def main(argv: list[str] | None = None) -> int:
         "reachability": d_res,
         "pinned_manifest": manifest,
         "baseline_comparison": comparison,
-        "limitations": args.limitations or [],
+        "limitations": args.limitations or existing.get("limitations", []),
     }
     (out_dir / "audit.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
