@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from reinmann.experiments import bsd_verify
 from reinmann.experiments.p_vs_np_frontier_governance import (
     _lean_subprocess_env,
     resolve_lake_binary,
@@ -73,6 +74,42 @@ _PROTECTED_BSD_NAMESPACE_RE = re.compile(
     r"^\s*namespace\s+(?:_root_\.)?(?:Statement|Challenge|BSD(?:\.(?:Core|Candidates|Verified))?)\s*$",
     flags=re.MULTILINE,
 )
+
+
+def _sound_oracle_enabled() -> bool:
+    """`BSD_SOUND_ORACLE` bayrağı — varsayılan 1 (sesli oracle).
+
+    1: kapı 2/4/5 `bsd_verify`'a devredilir (kernel tip kilidi + TÜM bildirimlerin
+       aksiyom denetimi).
+    0: eski (ses'siz) yol — yalnız duvarın kendi Gate 2/4/5 mantığı.
+    """
+    return str(os.environ.get("BSD_SOUND_ORACLE", "1")).strip().lower() not in (
+        "0",
+        "false",
+        "off",
+        "no",
+    )
+
+
+def _sound_gate_mapping(failed_gate: str | None, *, reduction: bool) -> tuple[str, str]:
+    """Sesli oracle kapı reddini duvarın MEVCUT red kodu/stage eşlemesine çevirir.
+
+    Journal/dashboard bu kodlara göre çalıştığı için kodlar korunur.
+    """
+    if failed_gate == "V1_POLICY_SCAN":
+        return ("GATE_2_STATIC_SCAN", "GATE2_FORBIDDEN_ESCAPE_HATCH")
+    if failed_gate == "V2_COMPILE":
+        return ("GATE_3_LAKE_BUILD", "LEAN_COMPILE_ERROR")
+    if failed_gate == "V3_TYPE_LOCK":
+        return (
+            "GATE_4_KERNEL_LOCK",
+            "REDUCTION_TYPE_MISMATCH" if reduction else "CHALLENGE_TYPE_MISMATCH",
+        )
+    if failed_gate == "V4_AXIOM_AUDIT":
+        return ("GATE_5_AXIOM_AUDIT", "UNAUTHORIZED_AXIOMS")
+    if failed_gate == "V5_LEAN4CHECKER":
+        return ("GATE_5_AXIOM_AUDIT", "MISSING_AXIOM_AUDIT")
+    return ("GATE_4_KERNEL_LOCK", "CHALLENGE_TYPE_MISMATCH")
 
 
 def _escape_hatch_feedback(lean_code: str, label: str) -> str:
@@ -1028,6 +1065,21 @@ class BSDKernelSubmissionWall:
                 else:
                     return _reject("GATE_2_STATIC_SCAN", rc2, msg2)
 
+            # Sesli oracle'un V1 ön-filtresi (duvarın kendi taramasına EK kural).
+            # `sorry`-benzeri yer tutucularda duvarın "önce derle, sonra kaçış reddi"
+            # davranışı korunur (model gerçek Lean hatalarını görsün).
+            if _sound_oracle_enabled() and not placeholder_only:
+                v1_reasons = bsd_verify.policy_scan(
+                    lean_code,
+                    verified_module_names=sorted(p.stem for p in self.verified_dir.glob("*.lean")),
+                )
+                if v1_reasons:
+                    return _reject(
+                        "GATE_2_STATIC_SCAN",
+                        "GATE2_FORBIDDEN_ESCAPE_HATCH",
+                        "\n".join(v1_reasons),
+                    )
+
             clean_code = _strip_comments_and_strings(lean_code)
             headers = _extract_theorem_headers(clean_code)
             thms = extract_lean_theorem_names(lean_code)
@@ -1081,50 +1133,74 @@ class BSDKernelSubmissionWall:
                         theorems_declared=thms,
                     )
 
-                # Gate 4: independent host-generated kernel lock
-                audit_lines = [
-                    "import Statement",
-                    "import BSD",
-                    f"import BSD.Candidates.{cand_stem}",
-                    "",
-                    *[f"#print axioms _root_.{t}" for t in thms],
-                    "",
-                    f"theorem __kernel_wall_challenge_lock : ({node_type_expr}) :=",
-                    f"  _root_.{chosen_thm}",
-                    "#print axioms __kernel_wall_challenge_lock",
-                ]
-                expected_audit_thms = list(thms) + ["__kernel_wall_challenge_lock"]
-                atomic_write_text_safe(audit_file, "\n".join(audit_lines) + "\n")
-                ok4, _rc4, out4 = _run_lake_env_lean(self.lean_dir, audit_file, self.lake_timeout_s)
-                if not ok4:
-                    return _reject(
-                        "GATE_4_KERNEL_LOCK",
-                        "CHALLENGE_TYPE_MISMATCH",
-                        (
-                            f"Candidate theorem `{chosen_thm}` does NOT match locked DAG node `{node_id}` "
-                            f"(`{node_type_expr}`). Unrelated/easier lemmas are forbidden.\n"
-                            + extract_lean_compiler_errors(out4)
-                        ),
-                        lean_output=out3,
-                        axiom_output=out4,
-                        theorems_declared=thms,
-                        chosen_theorem=chosen_thm,
+                # Gate 4 (kernel tip kilidi) + Gate 5 (aksiyom denetimi)
+                if _sound_oracle_enabled():
+                    # SESLİ YOL: tip kilidi ve TÜM bildirimlerin aksiyom denetimi
+                    # bsd_verify'a devredilir (autoImplicit kapalı, birebir tip kilidi).
+                    vres = bsd_verify.verify_candidate(
+                        candidate_path=cand_file,
+                        target_type=node_type_expr,
+                        workdir=None,
+                        lean_dir=self.lean_dir,
+                        target_theorem=chosen_thm,
                     )
+                    out4 = vres.lean_log
+                    if not vres.ok:
+                        stage, code = _sound_gate_mapping(vres.failed_gate, reduction=False)
+                        return _reject(
+                            stage,
+                            code,
+                            "\n".join(vres.reasons) or "Sesli oracle reddi.",
+                            lean_output=out3,
+                            axiom_output=out4,
+                            theorems_declared=thms,
+                            chosen_theorem=chosen_thm,
+                        )
+                else:
+                    # Gate 4: independent host-generated kernel lock
+                    audit_lines = [
+                        "import Statement",
+                        "import BSD",
+                        f"import BSD.Candidates.{cand_stem}",
+                        "",
+                        *[f"#print axioms _root_.{t}" for t in thms],
+                        "",
+                        f"theorem __kernel_wall_challenge_lock : ({node_type_expr}) :=",
+                        f"  _root_.{chosen_thm}",
+                        "#print axioms __kernel_wall_challenge_lock",
+                    ]
+                    expected_audit_thms = list(thms) + ["__kernel_wall_challenge_lock"]
+                    atomic_write_text_safe(audit_file, "\n".join(audit_lines) + "\n")
+                    ok4, _rc4, out4 = _run_lake_env_lean(self.lean_dir, audit_file, self.lake_timeout_s)
+                    if not ok4:
+                        return _reject(
+                            "GATE_4_KERNEL_LOCK",
+                            "CHALLENGE_TYPE_MISMATCH",
+                            (
+                                f"Candidate theorem `{chosen_thm}` does NOT match locked DAG node `{node_id}` "
+                                f"(`{node_type_expr}`). Unrelated/easier lemmas are forbidden.\n"
+                                + extract_lean_compiler_errors(out4)
+                            ),
+                            lean_output=out3,
+                            axiom_output=out4,
+                            theorems_declared=thms,
+                            chosen_theorem=chosen_thm,
+                        )
 
-                # Gate 5: transitive axiom audit
-                ax_ok, bad_axioms, ax_msg = verify_kernel_axiom_output(
-                    out4, expected_audit_thms, allowed_axioms=KERNEL_ALLOWED_AXIOMS
-                )
-                if not ax_ok:
-                    return _reject(
-                        "GATE_5_AXIOM_AUDIT",
-                        "UNAUTHORIZED_AXIOMS" if bad_axioms else "MISSING_AXIOM_AUDIT",
-                        f"{ax_msg} (disallowed={bad_axioms})",
-                        lean_output=out3,
-                        axiom_output=out4,
-                        theorems_declared=thms,
-                        chosen_theorem=chosen_thm,
+                    # Gate 5: transitive axiom audit
+                    ax_ok, bad_axioms, ax_msg = verify_kernel_axiom_output(
+                        out4, expected_audit_thms, allowed_axioms=KERNEL_ALLOWED_AXIOMS
                     )
+                    if not ax_ok:
+                        return _reject(
+                            "GATE_5_AXIOM_AUDIT",
+                            "UNAUTHORIZED_AXIOMS" if bad_axioms else "MISSING_AXIOM_AUDIT",
+                            f"{ax_msg} (disallowed={bad_axioms})",
+                            lean_output=out3,
+                            axiom_output=out4,
+                            theorems_declared=thms,
+                            chosen_theorem=chosen_thm,
+                        )
 
                 clean_sigs = [f"{nm} {hd.split(nm, 1)[-1].strip()}".strip() for nm, hd in headers]
                 self._verify_immutability()
@@ -1324,6 +1400,19 @@ class BSDKernelSubmissionWall:
             if not ok2:
                 return _reject("GATE_2_STATIC_SCAN", rc2, msg2)
 
+            # Sesli oracle'un V1 ön-filtresi (duvarın kendi taramasına EK kural).
+            if _sound_oracle_enabled():
+                v1_reasons = bsd_verify.policy_scan(
+                    lean_code,
+                    verified_module_names=sorted(p.stem for p in self.verified_dir.glob("*.lean")),
+                )
+                if v1_reasons:
+                    return _reject(
+                        "GATE_2_STATIC_SCAN",
+                        "GATE2_FORBIDDEN_ESCAPE_HATCH",
+                        "\n".join(v1_reasons),
+                    )
+
             clean_code = _strip_comments_and_strings(lean_code)
             headers = _extract_theorem_headers(clean_code)
             thms = extract_lean_theorem_names(lean_code)
@@ -1357,53 +1446,76 @@ class BSDKernelSubmissionWall:
                         theorems_declared=thms,
                     )
 
-                # Gate 4: kernel lock on exact reduction implication Sub_0 → ... → Sub_{k-1} → Parent
-                sub_defs = [f"def __sub_{i} : Prop := ({st})" for i, st in enumerate(sub_types)]
-                arrow_chain = " → ".join([f"__sub_{i}" for i in range(len(sub_types))] + [f"({node_type_expr})"])
-                audit_lines = [
-                    "import Statement",
-                    "import BSD",
-                    f"import BSD.Candidates.{cand_stem}",
-                    "",
-                    *sub_defs,
-                    "",
-                    *[f"#print axioms _root_.{t}" for t in thms],
-                    "",
-                    f"theorem __kernel_node_reduction_lock : {arrow_chain} :=",
-                    f"  _root_.{chosen_thm}",
-                    "#print axioms __kernel_node_reduction_lock",
-                ]
-                expected_audit_thms = list(thms) + ["__kernel_node_reduction_lock"]
-                atomic_write_text_safe(audit_file, "\n".join(audit_lines) + "\n")
-                ok4, _rc4, out4 = _run_lake_env_lean(self.lean_dir, audit_file, self.lake_timeout_s)
-                if not ok4:
-                    return _reject(
-                        "GATE_4_KERNEL_LOCK",
-                        "REDUCTION_TYPE_MISMATCH",
-                        (
-                            f"Reduction theorem `{chosen_thm}` does NOT prove `Sub_1 → ... → {node_id}`.\n"
-                            + extract_lean_compiler_errors(out4)
-                        ),
-                        lean_output=out3,
-                        axiom_output=out4,
-                        theorems_declared=thms,
-                        chosen_theorem=chosen_thm,
+                # Gate 4 (kernel tip kilidi) + Gate 5 (aksiyom denetimi)
+                if _sound_oracle_enabled():
+                    # SESLİ YOL: indirgeme zinciri kernel'de doğrulanır.
+                    vres = bsd_verify.verify_reduction(
+                        reduction_thm=chosen_thm,
+                        child_types=sub_types,
+                        parent_type=node_type_expr,
+                        lean_dir=self.lean_dir,
+                        module_name=f"BSD.Candidates.{cand_stem}",
                     )
+                    out4 = vres.lean_log
+                    if not vres.ok:
+                        stage, code = _sound_gate_mapping(vres.failed_gate, reduction=True)
+                        return _reject(
+                            stage,
+                            code,
+                            "\n".join(vres.reasons) or "Sesli oracle reddi.",
+                            lean_output=out3,
+                            axiom_output=out4,
+                            theorems_declared=thms,
+                            chosen_theorem=chosen_thm,
+                        )
+                else:
+                    # Gate 4: kernel lock on exact reduction implication Sub_0 → ... → Sub_{k-1} → Parent
+                    sub_defs = [f"def __sub_{i} : Prop := ({st})" for i, st in enumerate(sub_types)]
+                    arrow_chain = " → ".join([f"__sub_{i}" for i in range(len(sub_types))] + [f"({node_type_expr})"])
+                    audit_lines = [
+                        "import Statement",
+                        "import BSD",
+                        f"import BSD.Candidates.{cand_stem}",
+                        "",
+                        *sub_defs,
+                        "",
+                        *[f"#print axioms _root_.{t}" for t in thms],
+                        "",
+                        f"theorem __kernel_node_reduction_lock : {arrow_chain} :=",
+                        f"  _root_.{chosen_thm}",
+                        "#print axioms __kernel_node_reduction_lock",
+                    ]
+                    expected_audit_thms = list(thms) + ["__kernel_node_reduction_lock"]
+                    atomic_write_text_safe(audit_file, "\n".join(audit_lines) + "\n")
+                    ok4, _rc4, out4 = _run_lake_env_lean(self.lean_dir, audit_file, self.lake_timeout_s)
+                    if not ok4:
+                        return _reject(
+                            "GATE_4_KERNEL_LOCK",
+                            "REDUCTION_TYPE_MISMATCH",
+                            (
+                                f"Reduction theorem `{chosen_thm}` does NOT prove `Sub_1 → ... → {node_id}`.\n"
+                                + extract_lean_compiler_errors(out4)
+                            ),
+                            lean_output=out3,
+                            axiom_output=out4,
+                            theorems_declared=thms,
+                            chosen_theorem=chosen_thm,
+                        )
 
-                # Gate 5: transitive axiom audit
-                ax_ok, bad_axioms, ax_msg = verify_kernel_axiom_output(
-                    out4, expected_audit_thms, allowed_axioms=KERNEL_ALLOWED_AXIOMS
-                )
-                if not ax_ok:
-                    return _reject(
-                        "GATE_5_AXIOM_AUDIT",
-                        "UNAUTHORIZED_AXIOMS" if bad_axioms else "MISSING_AXIOM_AUDIT",
-                        f"{ax_msg} (disallowed={bad_axioms})",
-                        lean_output=out3,
-                        axiom_output=out4,
-                        theorems_declared=thms,
-                        chosen_theorem=chosen_thm,
+                    # Gate 5: transitive axiom audit
+                    ax_ok, bad_axioms, ax_msg = verify_kernel_axiom_output(
+                        out4, expected_audit_thms, allowed_axioms=KERNEL_ALLOWED_AXIOMS
                     )
+                    if not ax_ok:
+                        return _reject(
+                            "GATE_5_AXIOM_AUDIT",
+                            "UNAUTHORIZED_AXIOMS" if bad_axioms else "MISSING_AXIOM_AUDIT",
+                            f"{ax_msg} (disallowed={bad_axioms})",
+                            lean_output=out3,
+                            axiom_output=out4,
+                            theorems_declared=thms,
+                            chosen_theorem=chosen_thm,
+                        )
 
                 # Gate 4.5: Batched Single-Invocation Anti-Vacuity & Anti-Farming Kernel Probes
                 # Runs TrivProbe (strengthened against wrappers), TautProbe, FalsifyProbe, and
