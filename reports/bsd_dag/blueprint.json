@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 09:31:15",
+  "updated_at": "2026-12-03 21:45:17",
   "dag_counts": {
     "total": 43,
     "open": 19,
@@ -166,6 +166,16 @@
           "python_passed": true,
           "score": 85,
           "domains": 3
+        },
+        {
+          "idea_id": "IDEA_BB0D1453",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
+          "title": "Garrett–Nekovář p-adic Triple Product Height Pairing for Rank One",
+          "status": "TESTED",
+          "skeptic_verdict": "UNREVIEWED",
+          "python_passed": true,
+          "score": 75,
+          "domains": 5
         },
         {
           "idea_id": "IDEA_E303E08D",
@@ -528,16 +538,6 @@
       "goal": "Induct analytic/algebraic rank comparisons via effective Chebotarev twist families and explicit formulas.",
       "active_ideas": [
         {
-          "idea_id": "IDEA_C55BB598",
-          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
-          "title": "Kolyvagin–Chebotarev–Selmer Parity Bridge for Analytic Rank One",
-          "status": "TESTED",
-          "skeptic_verdict": "UNREVIEWED",
-          "python_passed": true,
-          "score": 75,
-          "domains": 5
-        },
-        {
           "idea_id": "IDEA_ARCH_04",
           "node_id": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO",
           "title": "GRH Mestre-Weil Explicit Formula x Punctured Meromorphic Jet x Spectral Trace x MinkowskiSecond",
@@ -546,6 +546,16 @@
           "python_passed": true,
           "score": 75,
           "domains": 4
+        },
+        {
+          "idea_id": "IDEA_C55BB598",
+          "node_id": "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2",
+          "title": "Kolyvagin–Chebotarev–Selmer Parity Bridge for Analytic Rank One",
+          "status": "TRIED",
+          "skeptic_verdict": "NEEDS_REFINEMENT",
+          "python_passed": true,
+          "score": 45,
+          "domains": 5
         },
         {
           "idea_id": "IDEA_7BBFC3B1",

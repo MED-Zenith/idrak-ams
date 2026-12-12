@@ -2788,3 +2788,413 @@ TimeoutError: Timed out waiting for cross-process lock: C:\Users\cagla\OneDrive\
 [2026-12-03 09:29:46,081] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
 [2026-12-03 09:32:16,018] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
 [2026-12-03 09:33:57,405] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 21:37:11,239] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 21:37:11,239] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_20261203_213711] (Focus=AUTO)
+[2026-12-03 21:37:11,239] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-03 21:37:11,239] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 21:37:11,544] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.04s]
+[2026-12-03 21:37:11,986] INFO [reinmann.bsd_runner]: Dalga 153 Basliyor | BSD_W0153_A00153 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=7) | Focus=RANK>=2 | ModelSlot=auto | MaxTurns=5
+[2026-12-03 21:37:54,487] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 21:42:09,709] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 21:42:09,709] INFO [reinmann.bsd_runner]: REINMANN BSD ZERO-ESCAPE OTONOM ARASTIRMA MOTORU [BSD_20261203_214209] (Focus=AUTO)
+[2026-12-03 21:42:09,709] INFO [reinmann.bsd_runner]: Lean=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean | DAG=C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json | MaxWaves=7/24 sinirsiz
+[2026-12-03 21:42:09,709] INFO [reinmann.bsd_runner]: ========================================================================
+[2026-12-03 21:42:09,873] INFO [reinmann.bsd_runner]: Yerel arama indeksi hazir (v2): 259334 bildirim [mathlib=-, fc=-, fc_mathlib=-, rh_grh_lean=-, rh_grh_notes=-, cached=True, 0.02s]
+[2026-12-03 21:42:10,334] INFO [reinmann.bsd_runner]: Dalga 154 Basliyor | BSD_W0154_A00154 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=7) | Focus=RANK>=2 | ModelSlot=auto | MaxTurns=5
+[2026-12-03 21:42:31,671] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+[2026-12-03 21:42:31,673] WARNING [reinmann.llm.nvidia_nim]: NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'Service temporarily overloaded', 'type': 'Overloaded', 'code': 503}
+[2026-12-03 21:42:40,277] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 21:42:40,277] WARNING [reinmann.llm.nvidia_nim]: NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 2/4), sleeping 30.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+[2026-12-03 21:43:26,144] INFO [httpx2]: HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+[2026-12-03 21:43:54,226] INFO [httpx2]: HTTP Request: POST https://api.experientiallabs.ai/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 21:43:55,801] INFO [httpx2]: HTTP Request: POST https://api.experientiallabs.ai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[2026-12-03 21:43:59,017] INFO [httpx2]: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 503 Service Unavailable"
+[2026-12-03 21:44:05,197] INFO [httpx2]: HTTP Request: POST https://proxy.gonkabroker.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 21:44:33,737] INFO [httpx2]: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions "HTTP/1.1 503 Service Unavailable"
+[2026-12-03 21:44:36,257] INFO [httpx2]: HTTP Request: POST https://proxy.gonkabroker.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-12-03 21:45:17,812] INFO [reinmann.bsd_runner]:   [BSD_W0154_A00154] SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 | accepted=False | stage=NO_LEAN_SUBMISSION | code=NO_LEAN_BLOCK | model=gonka/zai-org/GLM-5.3-Flash | 187.5s | tok=66323
+[2026-12-03 21:45:38,116] INFO [reinmann.bsd_runner]: Dalga 155 Basliyor | BSD_W0155_A00155 | Hedef=SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (depth=4, attempts=8) | Focus=RANK>=2 | ModelSlot=auto | MaxTurns=5
+[2026-12-03 21:45:46,586] INFO [httpx2]: HTTP Request: POST https://proxy.gonkabroker.com/v1/chat/completions "HTTP/1.1 200 OK"
+=== DONGU 1 BASLANGIC 2026-12-03 21:47:06 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=gemini/gemini-2.5-flash tur=5 (827.91s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 1 BITIS 2026-12-03 22:01:04 EXIT=0 ===
+=== DONGU 2 BASLANGIC 2026-12-03 22:11:04 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=gemini/gemini-2.5-flash tur=5 (819.19s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 2 BITIS 2026-12-03 22:24:52 EXIT=0 ===
+=== DONGU 3 BASLANGIC 2026-12-03 22:34:52 ===
+Experiential ergo-1.0:free transient error (retrying in 1.5s): Error code: 429 - {'error': {'message': "Free ergo-1.0 runs only on some of its providers, and this request was routed to one outside the free offer: it asked for an option the fre
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=nvidia/nemotron-3-ultra-550b-a55b tur=5 (839.72s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 3 BITIS 2026-12-03 22:48:59 EXIT=0 ===
+=== DONGU 4 BASLANGIC 2026-12-03 22:58:59 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3 (max_turns=5) --
+    ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=gemini/gemini-2.5-flash tur=5 (1240.85s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 4 BITIS 2026-12-03 23:19:46 EXIT=0 ===
+=== DONGU 5 BASLANGIC 2026-12-03 23:29:47 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=gemini/gemini-2.5-flash tur=5 (746.79s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 5 BITIS 2026-12-03 23:42:27 EXIT=0 ===
+=== DONGU 6 BASLANGIC 2026-12-03 23:52:28 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'Service temporarily overloaded', 'type': 'Overloaded', 'code': 503}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (544.75s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 6 BITIS 2026-12-04 00:01:38 EXIT=0 ===
+=== DONGU 7 BASLANGIC 2026-12-04 00:11:38 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'Service temporarily overloaded', 'type': 'Overloaded', 'code': 503}
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 2/4), sleeping 30.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (1080.78s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 7 BITIS 2026-12-04 00:29:57 EXIT=0 ===
+=== DONGU 8 BASLANGIC 2026-12-04 00:39:57 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (668.67s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 8 BITIS 2026-12-04 00:51:11 EXIT=0 ===
+=== DONGU 9 BASLANGIC 2026-12-04 01:01:12 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3 (max_turns=5) --
+    ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (828.78s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 9 BITIS 2026-12-04 01:15:06 EXIT=0 ===
+=== DONGU 10 BASLANGIC 2026-12-04 01:25:06 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (925.08s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 10 BITIS 2026-12-04 01:40:38 EXIT=0 ===
+=== DONGU 11 BASLANGIC 2026-12-04 01:50:38 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (1084.6s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 11 BITIS 2026-12-04 02:08:49 EXIT=0 ===
+=== DONGU 12 BASLANGIC 2026-12-04 02:18:49 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3 (max_turns=5) --
+    ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (834.01s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 12 BITIS 2026-12-04 02:32:48 EXIT=0 ===
+=== DONGU 13 BASLANGIC 2026-12-04 02:42:48 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'Service temporarily overloaded', 'type': 'Overloaded', 'code': 503}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (582.9s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 13 BITIS 2026-12-04 02:52:37 EXIT=0 ===
+=== DONGU 14 BASLANGIC 2026-12-04 03:02:37 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_2_STATIC_SCAN/GATE2_FORBIDDEN_ESCAPE_HATCH] model=experiential/gpt-6-luna tur=3 (740.7s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 14 BITIS 2026-12-04 03:15:03 EXIT=0 ===
+=== DONGU 15 BASLANGIC 2026-12-04 03:25:04 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 19 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3 (max_turns=5) --
+    ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3: KABUL [GATE_7_PROMOTED/] model=experiential/gpt-6-luna tur=1 (293.35s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=1)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 15 BITIS 2026-12-04 03:30:02 EXIT=0 ===
+=== DONGU 16 BASLANGIC 2026-12-04 03:40:02 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=experiential/gpt-6-luna tur=5 (1428.1s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 16 BITIS 2026-12-04 04:03:56 EXIT=0 ===
+=== DONGU 17 BASLANGIC 2026-12-04 04:13:56 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=experiential/gpt-6-luna tur=5 (958.36s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 17 BITIS 2026-12-04 04:30:01 EXIT=0 ===
+=== DONGU 18 BASLANGIC 2026-12-04 04:40:01 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15000, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15000, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=experiential/deepseek-v4.1-flash tur=5 (1925.62s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 18 BITIS 2026-12-04 05:12:12 EXIT=0 ===
+=== DONGU 19 BASLANGIC 2026-12-04 05:22:12 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=experiential/gpt-6-luna tur=4 (1441.08s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 19 BITIS 2026-12-04 05:46:19 EXIT=0 ===
+=== DONGU 20 BASLANGIC 2026-12-04 05:56:19 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (1531.96s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 20 BITIS 2026-12-04 06:21:56 EXIT=0 ===
+=== DONGU 21 BASLANGIC 2026-12-04 06:31:56 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'Service temporarily overloaded', 'type': 'Overloaded', 'code': 503}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_2_STATIC_SCAN/GATE2_FORBIDDEN_ESCAPE_HATCH] model=kilo/reflection/beam-contributor tur=5 (706.32s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 21 BITIS 2026-12-04 06:43:49 EXIT=0 ===
+=== DONGU 22 BASLANGIC 2026-12-04 06:53:49 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (558.35s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 22 BITIS 2026-12-04 07:03:12 EXIT=0 ===
+=== DONGU 23 BASLANGIC 2026-12-04 07:13:12 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15000, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15000, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=gemini/gemini-2.5-flash tur=5 (739.13s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 23 BITIS 2026-12-04 07:25:37 EXIT=0 ===
+=== DONGU 24 BASLANGIC 2026-12-04 07:35:37 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (485.46s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 24 BITIS 2026-12-04 07:43:48 EXIT=0 ===
+=== DONGU 25 BASLANGIC 2026-12-04 07:53:48 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15000, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15000, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (572.34s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 25 BITIS 2026-12-04 08:03:26 EXIT=0 ===
+=== DONGU 26 BASLANGIC 2026-12-04 08:13:26 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15001, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15001, 'limit': 15000}}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (562.85s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 26 BITIS 2026-12-04 08:22:55 EXIT=0 ===
+=== DONGU 27 BASLANGIC 2026-12-04 08:32:55 ===
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 (max_turns=5) --
+    SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (1166.09s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 27 BITIS 2026-12-04 08:52:37 EXIT=0 ===
+=== DONGU 28 BASLANGIC 2026-12-04 09:02:37 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'Service temporarily overloaded', 'type': 'Overloaded', 'code': 503}
+reinmann BSD Arastirma Sistemi — Zero-Escape Pilot (v2)
+--------------------------------------------------------------
+  Lean projesi : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\proofs\bsd_v1_lean
+  DAG          : C:\Users\cagla\OneDrive\Belgeler\GitHub\idrak\bsd-proje\ams\reports\bsd_dag\goal_dag.json (43 dugum, 18 acik)
+  Birincil model: moonshotai/kimi-k3.1-pro
+  Onarim modeli : deepseek-v4.1-flash:free
+  -- Dalga 1 | Hedef: SEED_MORDELL_WEIL_FINITE_STEP2_STEP2 (max_turns=5) --
+    SEED_MORDELL_WEIL_FINITE_STEP2_STEP2: RED [GATE_3_LAKE_BUILD/LEAN_COMPILE_ERROR] model=kilo/reflection/beam-contributor tur=5 (513.33s)
+--------------------------------------------------------------
+  DAG durumu : {'total': 43, 'open': 18, 'reduced': 18, 'closed': 7, 'open_dynamic_leaves': 16} (canli kabul=0)
+SONUC: DAG ACIK DUGUMLERLE SUREYOR
+=== DONGU 28 BITIS 2026-12-04 09:11:16 EXIT=0 ===
+=== DONGU 29 BASLANGIC 2026-12-04 09:21:16 ===
+NVIDIA NIM moonshotai/kimi-k3.1-pro (attempt 1/4), sleeping 8.0s: Error code: 503 - {'message': 'router policy class "default" queue max_wait_ms limit reached (current=15000, limit=15000)', 'type': 'Overloaded', 'code': 503, 'details': {'policy_class': 'default', 'limit_kind': 'max_wait_ms', 'current': 15000, 'limit': 15000}}

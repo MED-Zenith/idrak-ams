@@ -441,6 +441,19 @@
       "claimed_target": "REDUCTION:SEED_WEAK_BSD_GIVEN_CONT_HIGHERRANKLEOR_STEP2",
       "code_sha256": "c56e946cf15968bc858ac4236d631038108998bc4419febd14ca957d541b0529",
       "promoted_at": 1796270677.4638262
+    },
+    {
+      "stem": "V_PILOT_W01_43908_T1_963416",
+      "module_name": "BSD.Verified.V_PILOT_W01_43908_T1_963416",
+      "theorems": [
+        "BSD.Verified.Attempt_PILOT_W01_43908.lattice_extraction_from_finrank_lower_bound"
+      ],
+      "theorem_signatures": [
+        "lattice_extraction_from_finrank_lower_bound (M : Type) [AddCommGroup M] (hM : Module.Finite ℤ M) (q : ℕ) (hq : q ≤ Module.finrank ℤ M) : ∃ P : Fin q → M, LinearIndependent ℤ P"
+      ],
+      "claimed_target": "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3",
+      "code_sha256": "9278b59e1dc006919481bec5d3b3a256d57f5133d021fed3b87e43824519557b",
+      "promoted_at": 1796344125.6209013
     }
   ],
   "signatures": {
@@ -476,6 +489,7 @@
     "52d43ffc3c9bfb1a468b989a8e63aa4f76508612ca7fea6ce9c538456b9a2b31": "BSD.Verified.V_BSD_W0058_A00058_T3_86225",
     "d04e5f92aa8e5d082bb0f835358e474a02606ea3b831e4052dab86026dfe6761": "BSD.Verified.V_BSD_W0127_A00127_T1_551118",
     "b496606ac2a7545286797da4d1c598d4ccb9a2fc39f8861199bbee050354c5a5": "BSD.Verified.V_BSD_W0128_A00128_T3_582957",
-    "44a3c27cfae4e040906a2e7a20268d4135e8f44ecd19991ac4380ccc2ee82d2b": "BSD.Verified.V_BSD_W0134_A00134_T1_489507"
+    "44a3c27cfae4e040906a2e7a20268d4135e8f44ecd19991ac4380ccc2ee82d2b": "BSD.Verified.V_BSD_W0134_A00134_T1_489507",
+    "95ac7fa2b55591605c6493879a898fb08edaedae793a905a46d201123b71d8ce": "BSD.Verified.V_PILOT_W01_43908_T1_963416"
   }
 }

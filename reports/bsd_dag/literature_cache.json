@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T05:07:48+00:00",
+  "updated_at": "2026-12-03T18:37:21+00:00",
   "papers": {
     "OA_34128151d9dc": {
       "paper_id": "OA_34128151d9dc",
@@ -1853,7 +1853,7 @@
       "venue": "Journal of Algebraic Geometry",
       "doi": "https://doi.org/10.1090/s1056-3911-2015-00675-0",
       "url": "https://hdl.handle.net/2117/116321",
-      "cited_by_count": 65,
+      "cited_by_count": 66,
       "abstract": "Let E E be an elliptic curve over Q \\mathbb {Q} and let ϱ \\varrho be an odd, irreducible two-dimensional Artin representation. This article proves the Birch and Swinnerton-Dyer conjecture in analytic rank zero for the Hasse-Weil-Artin L L -series L (E, ϱ, s) L(E,\\varrho ,s), namely, the implication \\[L (E, ϱ, 1) ≠ 0 ⇒ (E (H) ⊗ ϱ) G a l (H / Q) = 0, L(E,\\varrho ,1) \\ne 0\\quad \\Rightarrow \\quad (E(H)\\otimes \\varrho )^{\\mathrm {Gal}(H/\\mathbb {Q})} = 0, \\] where H H is the finite extension of Q \\mathbb {Q} cut out by ϱ \\varrho. The proof relies on p p -adic families of global Galois cohomology classes arising from Beilinson-Flach elements in a tower of products of modular curves.",
       "queries_matched": [
         "Kolyvagin Euler system rank one Birch Swinnerton Dyer"
@@ -2634,11 +2634,13 @@
       "cited_by_count": 0,
       "abstract": "Formule de Gross-Zagier P-adique pour les points de Heegner sur les courbes de Shimura sur corps totalement réels Le résultat principal de ce texte est une généralisation de la formule de Gross-Zagier p-adique de Perrin-Riou au cas de courbes de Shimura sur les corps totalement réels. Soit F un corps totalement réel. Soit f une forme modulaire de Hilbert sur F de poids parallel 2, qui est une forme nouvelle et est ordinaire en p. Soit E est une extension quadratique totalement imaginaire de F de discriminant premier à p et au conducteur de f. On peut construire une fonction L p-adique qui interpole valeurs spéciales de la fonction L complexe associée à f, E et caractères de Hecke d'ordre fini de E. La formule p-adique de Gross-Zagier relie la dérivée centrale de cette fonction L p-adique à la hauteur d'un divisor de Heegner sur une certaine courbe de Shimura. La stratégie de la preuve est proche de celle du travail original de Perrin-Riou. Dans la partie analytique, on construit le noyau analytique par calculs adéliques; dans la partie géométrique, on décompose le noyau géométrique en deux parties: places hors de p et places divisant p. Pour les places hors de p, les hauteurs p-adiques sont essentiellement des nombres d'intersection et sont calculées dans les travaux de S. Zhang, et il s'avère que cette partie est bien liée au noyau analytique. Pour les places divisant p, on utilise la méthode dans le travail de J. Nekovar pour montrer que la contribution de cette partie est nulle.",
       "queries_matched": [
-        "Gross Zagier Kolyvagin Heegner points Selmer group finiteness"
+        "Gross Zagier Kolyvagin Heegner points Selmer group finiteness",
+        "Gross Zagier formula Heegner points elliptic curves rank one BSD"
       ],
       "node_ids": [
         "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2",
-        "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1"
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1",
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
       ],
       "fetched_at": "2026-12-02T21:11:14+00:00"
     },
@@ -2679,11 +2681,13 @@
       "cited_by_count": 26,
       "abstract": "",
       "queries_matched": [
-        "Gross Zagier Kolyvagin Heegner points Selmer group finiteness"
+        "Gross Zagier Kolyvagin Heegner points Selmer group finiteness",
+        "Gross Zagier formula Heegner points elliptic curves rank one BSD"
       ],
       "node_ids": [
         "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1_STEP1_STEP1_STEP1_STEP2",
-        "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1"
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1",
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
       ],
       "fetched_at": "2026-12-02T21:11:14+00:00"
     },
@@ -3640,6 +3644,109 @@
         "SEED_MORDELL_WEIL_FINITE_STEP1_STEP1"
       ],
       "fetched_at": "2026-12-02T22:12:20+00:00"
+    },
+    "CR_bb637be00424": {
+      "paper_id": "CR_bb637be00424",
+      "title": "Heegner Points and Elliptic Curves of Large Rank over Function Fields",
+      "authors": [
+        "Henri Darmon"
+      ],
+      "year": 2004,
+      "source": "crossref",
+      "venue": "Heegner Points and Rankin L-Series",
+      "doi": "https://doi.org/10.1017/cbo9780511756375.012",
+      "url": "https://doi.org/10.1017/cbo9780511756375.012",
+      "cited_by_count": 1,
+      "abstract": "",
+      "queries_matched": [
+        "Gross Zagier formula Heegner points elliptic curves rank one BSD"
+      ],
+      "node_ids": [
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
+      ],
+      "fetched_at": "2026-12-03T18:37:15+00:00"
+    },
+    "CR_b71cd1680db8": {
+      "paper_id": "CR_b71cd1680db8",
+      "title": "The Gross-Zagier Formula on Shimura Curves",
+      "authors": [
+        "Xinyi Yuan",
+        "Shou-wu Zhang",
+        "Wei Zhang"
+      ],
+      "year": 2012,
+      "source": "crossref",
+      "venue": "",
+      "doi": "https://doi.org/10.23943/princeton/9780691155913.001.0001",
+      "url": "https://doi.org/10.23943/princeton/9780691155913.001.0001",
+      "cited_by_count": 25,
+      "abstract": "This comprehensive account of the Gross–Zagier formula on Shimura curves over totally real fields relates the heights of Heegner points on abelian varieties to the derivatives of L-series. The formula will have new applications for the Birch and Swinnerton-Dyer conjecture and Diophantine equations. The book begins with a conceptual formulation of the Gross–Zagier formula in terms of incoherent quaternion algebras and incoherent automorphic representations with rational coefficients attached naturally to abelian varieties parametrized by Shimura curves. This is followed by a complete proof of its coherent analogue: the Waldspurger formula, which relates the periods of integrals and the special values of L-series by means of Weil representations. The Gross–Zagier formula is then reformulated in terms of incoherent Weil representations and Kudla's generating series. Using Arakelov theory and the modularity of Kudla's generating series, the proof of the Gross–Zagier formula is reduced to local formulas. This book will be of great use to students wishing to enter this area and to those already working in it.",
+      "queries_matched": [
+        "Gross Zagier formula Heegner points elliptic curves rank one BSD"
+      ],
+      "node_ids": [
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
+      ],
+      "fetched_at": "2026-12-03T18:37:15+00:00"
+    },
+    "CR_f50ffd05c7ee": {
+      "paper_id": "CR_f50ffd05c7ee",
+      "title": "Chapter Eight. Local Heights of CM Points",
+      "authors": [],
+      "year": 2012,
+      "source": "crossref",
+      "venue": "The Gross-Zagier Formula on Shimura Curves",
+      "doi": "https://doi.org/10.1515/9781400845644.230",
+      "url": "https://doi.org/10.1515/9781400845644.230",
+      "cited_by_count": 0,
+      "abstract": "",
+      "queries_matched": [
+        "Gross Zagier formula Heegner points elliptic curves rank one BSD"
+      ],
+      "node_ids": [
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
+      ],
+      "fetched_at": "2026-12-03T18:37:15+00:00"
+    },
+    "CR_606e8a09d5da": {
+      "paper_id": "CR_606e8a09d5da",
+      "title": "Chapter One. Introduction and Statement of Main Results",
+      "authors": [],
+      "year": 2012,
+      "source": "crossref",
+      "venue": "The Gross-Zagier Formula on Shimura Curves",
+      "doi": "https://doi.org/10.1515/9781400845644.1",
+      "url": "https://doi.org/10.1515/9781400845644.1",
+      "cited_by_count": 0,
+      "abstract": "",
+      "queries_matched": [
+        "Gross Zagier formula Heegner points elliptic curves rank one BSD"
+      ],
+      "node_ids": [
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
+      ],
+      "fetched_at": "2026-12-03T18:37:15+00:00"
+    },
+    "OA_09a6261a18dc": {
+      "paper_id": "OA_09a6261a18dc",
+      "title": "Selmer Modules, Euler Systems and the Birch and Swinnerton-Dyer Conjecture: An Exact-Arithmetic Approach.",
+      "authors": [
+        "Mauricio Miguel Paniagua Ramirez"
+      ],
+      "year": 2026,
+      "source": "openalex",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "https://doi.org/10.5281/zenodo.21581477",
+      "url": "https://doi.org/10.5281/zenodo.21581477",
+      "cited_by_count": 0,
+      "abstract": "We develop the algebraic theory of Selmer modules attached to an elliptic curve $E/\\mathbb{Q}$ and a prime $p$, in a form in which every invariant is an exact rational number and every local condition is a finite computation over $\\mathbb{Z}$. Section~1 sets up the Kummer sequence, defines $\\operatorname{Sel}_p(E/\\mathbb{Q})$ as the kernel of a local-to-global map, and isolates the local invariants that determine it, together with the exact criteria under which each of them is provably computable. Section~2 lifts the picture to the cyclotomic $\\mathbb{Z}_p$-extension, classifies the resulting finitely generated modules over the Iwasawa algebra $\\Lambda = \\mathbb{Z}_p[[T]]$, and records the Mazur--Swinnerton-Dyer / Greenberg control theorems that identify the characteristic ideal of $X(E/K_\\infty)$ with the $p$-adic $L$-function $\\mathcal{L}_p(E,T)$. Section~3 constructs Euler systems and Kolyvagin's derivative operators, and records the Gross--Zagier / Kolyvagin bound that converts a nontorsion Heegner point into $\\operatorname{rank} E(\\mathbb{Q}) = 1$ with $\\operatorname{Sha}(E/\\mathbb{Q})[p] = 0$. Section~4 treats the supersingular frontier $a_p \\equiv 0 \\pmod p$: the failure of ordinary control, Kobayashi's plus and minus Selmer groups, Pollack's signed $p$-adic $L$-functions, and the two-variable Iwasawa algebra $\\Lambda_2 = \\mathbb{Z}_p[[T,S]]$. Section~5 lifts the theory to abelian varieties of dimension $g \\ge 2$, records the generalised BSD formula and the failure of classical modular parametrizations, and introduces Chow--Heegner cycles on symplectic Shimura varieties. Section~6 converts the apparatus into an exact certification procedure: certificates that $\\operatorname{Sha}(A/\\mathbb{Q})[p^\\infty] = 0$, uniform boundedness hypotheses on twist families, and the elimination of Poitou--Tate obstruction classes by nondegenerate $p$-adic regulators. Section~7 removes residual irreducibility and Fitting-defect obstructions: non-semisimple Barsotti--Tate deform",
+      "queries_matched": [
+        "Kolyvagin Euler system rank one Birch Swinnerton Dyer"
+      ],
+      "node_ids": [
+        "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2"
+      ],
+      "fetched_at": "2026-12-03T18:37:18+00:00"
     }
   },
   "node_last_scout": {
@@ -3652,7 +3759,7 @@
     "SEED_MORDELL_WEIL_FINITE_STEP2_STEP1": 1796274468.3751576,
     "SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO_KOLYVAGINTORSI_STEP1": 1796257854.7154331,
     "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1": 1796261731.648096,
-    "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2": 1796258707.8487778,
+    "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2": 1796323041.4379346,
     "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO": 1796236517.9018233,
     "ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP": 1796237523.63028,
     "ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP2": 1796238524.2577777,

@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-03 09:32:15",
+  "updated_at": "2026-12-04 09:11:15",
   "counts": {
     "total": 161,
-    "active": 20,
+    "active": 17,
     "promising": 13,
     "tested": 95,
     "pinned": 0,
-    "tried": 41,
-    "proved": 11,
+    "tried": 43,
+    "proved": 12,
     "refuted": 89,
     "human": 0,
     "multi_source": 132
@@ -2006,7 +2006,7 @@
       "python_passed": true,
       "skeptic_verdict": "PROMISING",
       "skeptic_critique": "The algebraic mechanism is sound: over the PID ℤ, a finitely generated module has free rank equal to Module.finrank ℤ M, and a basis of its free quotient gives an independent family of that size, restrictable via Fin.castLE. The only caveat is implementation-level: the Smith-normal-form/free-presentation lemma must be supplied or proven in Lean, but there is no circularity or BSD analytic pitfall here.",
-      "status": "TRIED",
+      "status": "PROVED",
       "origin": "AGENT",
       "served_model": "moonshotai/kimi-k3.1-pro",
       "sources": [
@@ -2031,11 +2031,27 @@
           "rejection_code": "LEAN_COMPILE_ERROR",
           "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_BSD_W0126_A00126_T3_307750.lean:50:18: error: unexpected token '#'; expected term\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_BSD_W0126_A00126_T3_307750",
           "timestamp": "2026-12-03 04:56:01"
+        },
+        {
+          "attempt_id": "PILOT_W01_39934",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_39934_T5_726212.lean:57:29: error(lean.unknownIdentifier): Unknown constant `Module.Free.of_isTorsionFree`\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Cand",
+          "timestamp": "2026-12-04 02:32:48"
+        },
+        {
+          "attempt_id": "PILOT_W01_43908",
+          "accepted": true,
+          "stage": "GATE_7_PROMOTED",
+          "rejection_code": "",
+          "lesson": "Use the supremum characterization of `Module.rank ℤ M`: every linearly independent set has cardinality bounded by `finrank`, while a cardinal strictly below the supremum is exceeded by some linearly independent set. Since `q ≤ finrank`, that set contains at least `q` elements, which can be reindexed",
+          "timestamp": "2026-12-04 03:30:02"
         }
       ],
       "created_at": "2026-12-02 23:18:33",
-      "updated_at": "2026-12-03 04:56:01",
-      "score": 60
+      "updated_at": "2026-12-04 03:30:02",
+      "score": -500
     },
     {
       "idea_id": "IDEA_52317DC4",
@@ -4586,11 +4602,19 @@
           "rejection_code": "LEAN_COMPILE_ERROR",
           "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_BSD_W0143_A00143_T4_990575.lean:52:29: error(lean.unknownIdentifier): Unknown constant `AddSubgroup.toSubmodule`\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidat",
           "timestamp": "2026-12-03 08:17:21"
+        },
+        {
+          "attempt_id": "PILOT_W01_35277",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_35277_T5_60285.lean:58:4: error(lean.unknownIdentifier): Unknown constant `Module.finrank_quotient_torsion`\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Can",
+          "timestamp": "2026-12-04 01:15:06"
         }
       ],
       "created_at": "2026-12-03 07:54:09",
-      "updated_at": "2026-12-03 08:17:21",
-      "score": 60
+      "updated_at": "2026-12-04 01:15:06",
+      "score": 45
     },
     {
       "idea_id": "IDEA_9325E66C",
@@ -4661,7 +4685,7 @@
       "python_passed": true,
       "skeptic_verdict": "NEEDS_REFINEMENT",
       "skeptic_critique": "<think>\nThe user wants me to evaluate a proposed cross-bridge idea for a Lean proof. Let me analyze the target and the proposed idea carefully.\n\nTarget DAG Node: ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP3 — Lattice extraction from a finrank lower bound\nLocked Lean Type: ∀ (M : Type) [AddCommGroup M], Module.Finite ℤ M → ∀ (q : ℕ), q ≤ Module.finrank ℤ M → ∃ P :",
-      "status": "TESTED",
+      "status": "TRIED",
       "origin": "AGENT",
       "served_model": "gemini/gemini-2.5-flash",
       "sources": [
@@ -4671,10 +4695,19 @@
         "WeierstrassCurve.Affine.NumberField.WeakBSD"
       ],
       "synthesis_depth": 4,
-      "attempt_history": [],
+      "attempt_history": [
+        {
+          "attempt_id": "PILOT_W01_27945",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_27945_T5_111492.lean:53:75: error: Application type mismatch: The argument\n  ℤ\nhas type\n  Type\nof sort `Type 1` but is expected to have type\n  Submodule.span ?m.28 (Set.range ?m.36) = ⊤\nof sort ",
+          "timestamp": "2026-12-03 23:19:46"
+        }
+      ],
       "created_at": "2026-12-03 08:17:47",
-      "updated_at": "2026-12-03 08:22:12",
-      "score": 85
+      "updated_at": "2026-12-03 23:19:46",
+      "score": 45
     },
     {
       "idea_id": "IDEA_3C8841CC",
@@ -4870,11 +4903,27 @@
           "rejection_code": "LEAN_COMPILE_ERROR",
           "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_BSD_CLS_W0038_A00038_T2_892860.lean:92:6: error: No goals to be solved\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_BSD_CLS_W0038_A00038_T2_892860.lean:1",
           "timestamp": "2026-12-03 09:14:19"
+        },
+        {
+          "attempt_id": "PILOT_W01_60033",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_60033_T5_562143.lean:86:52: error: Type mismatch\n  hd_bound k P\nhas type\n  |d k P| ≤ Cdup / 4 ^ (k + 1)\nbut is expected to have type\n  ‖|d k P|‖ ≤ Cdup / 4 ^ (k + 1)\nTry this:\n  [apply] ring_nf\n",
+          "timestamp": "2026-12-04 08:03:25"
+        },
+        {
+          "attempt_id": "PILOT_W01_61211",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_61211_T5_724800.lean:96:16: error: unsolved goals\ncase succ\nM : Type\ninst✝ : AddCommGroup M\nh₀ : M → ℝ\nh_nonneg : ∀ (P : M), 0 ≤ h₀ P\nCdup : ℝ\nhdup : ∀ (P : M), |h₀ (P + P) - 4 * h₀ P| ≤ Cdup\nCp",
+          "timestamp": "2026-12-04 08:22:54"
         }
       ],
       "created_at": "2026-12-03 08:40:43",
-      "updated_at": "2026-12-03 09:14:19",
-      "score": 15
+      "updated_at": "2026-12-04 08:22:54",
+      "score": -15
     },
     {
       "idea_id": "IDEA_BFE1E927",
@@ -4962,11 +5011,51 @@
           "rejection_code": "NO_LEAN_BLOCK",
           "lesson": "No Lean code emitted",
           "timestamp": "2026-12-03 09:09:52"
+        },
+        {
+          "attempt_id": "PILOT_W01_29800",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_29800_T5_501621.lean:54:22: error: failed to prove positivity/nonnegativity/nonzeroness\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_",
+          "timestamp": "2026-12-03 23:42:27"
+        },
+        {
+          "attempt_id": "PILOT_W01_32315",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_32315_T5_348498.lean:69:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?n • ?m • ?a\nin the target expression\n  2 ^ (k + 1) • P = 2 ^ k • P + 2 ^ k • P\n\nM : Type\n",
+          "timestamp": "2026-12-04 00:29:56"
+        },
+        {
+          "attempt_id": "PILOT_W01_36712",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_36712_T5_574051.lean:67:6: error: Type mismatch: After simplification, term\n  this\n has type\n  |h₀ (2 ^ k • P + 2 ^ k • P) - 4 * h₀ (2 ^ k • P)| ≤ C\nbut is expected to have type\n  |h₀ (2 ^ (k + ",
+          "timestamp": "2026-12-04 01:40:37"
+        },
+        {
+          "attempt_id": "PILOT_W01_48406",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_48406_T5_287131.lean:73:6: error: No goals to be solved\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_48406_T5_287131.lean:88:26: erro",
+          "timestamp": "2026-12-04 05:12:11"
+        },
+        {
+          "attempt_id": "PILOT_W01_52984",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_52984_T5_474646.lean:101:4: error: Type mismatch: After simplification, term\n  Summable.mul_left (1 / 4) hgeom0\n has type\n  Summable fun i => 4⁻¹ * (4 ^ i)⁻¹\nbut is expected to have type\n  Summa",
+          "timestamp": "2026-12-04 06:21:56"
         }
       ],
       "created_at": "2026-12-03 09:02:47",
-      "updated_at": "2026-12-03 09:09:52",
-      "score": 75
+      "updated_at": "2026-12-04 06:21:56",
+      "score": 0
     },
     {
       "idea_id": "IDEA_66D0E97D",
@@ -5056,11 +5145,43 @@
           "rejection_code": "LEAN_COMPILE_ERROR",
           "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_BSD_W0149_A00149_T4_568346.lean:60:2: error: unsolved goals\ncase h.refine_1\nM : Type\ninst✝ : AddCommGroup M\nh₀ : M → ℝ\nh_nonneg : ∀ (P : M), 0 ≤ h₀ P\nC : ℝ\nhC : ∀ (P : M), |h₀ (P + P) - 4 * h₀ P| ≤ C\nD : ",
           "timestamp": "2026-12-03 09:16:59"
+        },
+        {
+          "attempt_id": "PILOT_W01_41374",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_41374_T5_894604.lean:95:37: error: Application type mismatch: The argument\n  ?m.771\nhas type\n  1 / 4 < 1\nbut is expected to have type\n  0 ≤ 1 / 4\nin the application\n  summable_geometric_of_lt_on",
+          "timestamp": "2026-12-04 02:52:36"
+        },
+        {
+          "attempt_id": "PILOT_W01_44807",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_44807_T5_174978.lean:46:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'nonco",
+          "timestamp": "2026-12-04 04:03:55"
+        },
+        {
+          "attempt_id": "PILOT_W01_56433",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_56433_T5_947048.lean:132:18: error: unsolved goals\ncase succ\nM : Type\ninst✝ : AddCommGroup M\nh₀ : M → ℝ\nh_nonneg : ∀ (P : M), 0 ≤ h₀ P\nC0 : ℝ\nhC0 : ∀ (P : M), |h₀ (P + P) - 4 * h₀ P| ≤ C0\nC : ℝ ",
+          "timestamp": "2026-12-04 07:03:12"
+        },
+        {
+          "attempt_id": "PILOT_W01_64162",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_64162_T5_633575.lean:95:11: error: unsolved goals\ncase zero\nM : Type\ninst✝ : AddCommGroup M\nh₀ : M → ℝ\nh_nonneg : ∀ (P : M), 0 ≤ h₀ P\nCdup : ℝ\nhdup : ∀ (P : M), |h₀ (P + P) - 4 * h₀ P| ≤ Cdup\nCp",
+          "timestamp": "2026-12-04 09:11:15"
         }
       ],
       "created_at": "2026-12-03 09:10:32",
-      "updated_at": "2026-12-03 09:16:59",
-      "score": 45
+      "updated_at": "2026-12-04 09:11:15",
+      "score": -15
     },
     {
       "idea_id": "IDEA_FB497BC5",
@@ -5163,7 +5284,7 @@
       "python_passed": true,
       "skeptic_verdict": "NEEDS_REFINEMENT",
       "skeptic_critique": "<think>\nWe need answer only JSON. Need evaluate. Need parse. We are R:SKEPTIC. Need rigorous arithmetic-geometry referee. Target DAG node: SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2 — Order-one Kolyvagin rank bound. Locked Lean Type: ∀ E affine Q elliptic, L C→C, HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.Finite ℤ E.Point → Modul",
-      "status": "TESTED",
+      "status": "TRIED",
       "origin": "AGENT",
       "served_model": "nvidia/nemotron-3-ultra-550b-a55b",
       "sources": [
@@ -5174,10 +5295,67 @@
         "External: Dokchitser–Dokchitser Parity (analytic rank ≡ Selmer corank mod 2)"
       ],
       "synthesis_depth": 5,
-      "attempt_history": [],
+      "attempt_history": [
+        {
+          "attempt_id": "BSD_W0154_A00154",
+          "accepted": false,
+          "stage": "NO_LEAN_SUBMISSION",
+          "rejection_code": "NO_LEAN_BLOCK",
+          "lesson": "No Lean code emitted",
+          "timestamp": "2026-12-03 21:45:17"
+        },
+        {
+          "attempt_id": "PILOT_W01_25072",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_25072_T5_790986.lean:52:6: error: Type mismatch\n  hfinite\nhas type\n  Module.Finite ℤ E.Point\nbut is expected to have type\n  Module.Finite ℤ E'.Point\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak",
+          "timestamp": "2026-12-03 22:24:51"
+        },
+        {
+          "attempt_id": "PILOT_W01_31153",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_31153_T5_653908.lean:45:26: error: Application type mismatch: The argument\n  Nat.lt_succ_self (Module.finrank ℤ E.Point)\nhas type\n  Module.finrank ℤ E.Point < (Module.finrank ℤ E.Point).succ\nbut",
+          "timestamp": "2026-12-04 00:01:38"
+        },
+        {
+          "attempt_id": "PILOT_W01_38243",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_38243_T5_277931.lean:55:4: error(lean.unknownIdentifier): Unknown identifier `_root_.BSD.Verified.Attempt_BSD_W0055_A00055.order_one_kolyvagin_rank_bound`",
+          "timestamp": "2026-12-04 02:08:48"
+        },
+        {
+          "attempt_id": "PILOT_W01_46842",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_46842_T5_759784.lean:61:26: error: Type mismatch\n  hfinite\nhas type\n  Module.Finite ℤ E✝.Point\nbut is expected to have type\n  Module.Finite ℤ E.Point\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idra",
+          "timestamp": "2026-12-04 04:30:00"
+        },
+        {
+          "attempt_id": "PILOT_W01_55122",
+          "accepted": false,
+          "stage": "GATE_2_STATIC_SCAN",
+          "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+          "lesson": "Forbidden Lean construct detected: `sorry`. It appears on line(s) 51:\n  line 51: sorry\nReplace ONLY that step with a real proof (no `sorry`, no `axiom`, no `native_decide`, no `admit`), keep every other line of your module exactly as it is, and re-emit the FULL module. If you cannot justify that ste",
+          "timestamp": "2026-12-04 06:43:48"
+        },
+        {
+          "attempt_id": "PILOT_W01_58942",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_58942_T5_386991.lean:49:8: error(lean.unknownIdentifier): Unknown identifier `BSD.Verified.Attempt_BSD_W0056_A00056.order_one_kolyvagin_rank_bound`",
+          "timestamp": "2026-12-04 07:43:48"
+        }
+      ],
       "created_at": "2026-12-03 09:27:52",
-      "updated_at": "2026-12-03 09:32:15",
-      "score": 85
+      "updated_at": "2026-12-04 07:43:48",
+      "score": -45
     },
     {
       "idea_id": "IDEA_BB0D1453",
@@ -5192,7 +5370,7 @@
       "python_passed": true,
       "skeptic_verdict": "UNREVIEWED",
       "skeptic_critique": "",
-      "status": "TESTED",
+      "status": "TRIED",
       "origin": "AGENT",
       "served_model": "nvidia/nemotron-3-ultra-550b-a55b",
       "sources": [
@@ -5203,10 +5381,67 @@
         "External: Bertolini–Darmon–Prasanna (p-adic Gross–Zagier for rank 1)"
       ],
       "synthesis_depth": 5,
-      "attempt_history": [],
+      "attempt_history": [
+        {
+          "attempt_id": "PILOT_W01_23635",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_23635_T5_405648.lean:56:6: error: Type mismatch\n  hfinite\nhas type\n  Module.Finite ℤ E.Point\nbut is expected to have type\n  Module.Finite ℤ E'.Point\nC:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak",
+          "timestamp": "2026-12-03 22:01:03"
+        },
+        {
+          "attempt_id": "PILOT_W01_26499",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_26499_T5_336282.lean:3:0: error: unexpected end of input; expected ')'",
+          "timestamp": "2026-12-03 22:48:58"
+        },
+        {
+          "attempt_id": "PILOT_W01_34002",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_34002_T5_624497.lean:46:8: error(lean.unknownIdentifier): Unknown identifier `BSD.Verified.Attempt_BSD_W0055_A00055.order_one_kolyvagin_rank_bound`",
+          "timestamp": "2026-12-04 00:51:11"
+        },
+        {
+          "attempt_id": "PILOT_W01_42562",
+          "accepted": false,
+          "stage": "GATE_2_STATIC_SCAN",
+          "rejection_code": "GATE2_FORBIDDEN_ESCAPE_HATCH",
+          "lesson": "Forbidden Lean construct detected: `placeholder ellipsis (...)`. Remove it and emit the complete module again.",
+          "timestamp": "2026-12-04 03:15:03"
+        },
+        {
+          "attempt_id": "PILOT_W01_50937",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_50937_T2_977039.lean:50:113: error: Application type mismatch: The argument\n  hord\nhas type\n  meromorphicOrderAt L 1 = 1\nbut is expected to have type\n  meromorphicOrderAt L 1 ≠ 0\nin the applicat",
+          "timestamp": "2026-12-04 05:46:18"
+        },
+        {
+          "attempt_id": "PILOT_W01_57597",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_57597_T5_298642.lean:53:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  fun P => 0\nin the target expression\n  Finite ↥(AddMonoidHom.ker ?m.68)\n\nE✝ : Affine ℚ\ninst",
+          "timestamp": "2026-12-04 07:25:36"
+        },
+        {
+          "attempt_id": "PILOT_W01_62390",
+          "accepted": false,
+          "stage": "GATE_3_LAKE_BUILD",
+          "rejection_code": "LEAN_COMPILE_ERROR",
+          "lesson": "C:\\Users\\cagla\\OneDrive\\Belgeler\\GitHub\\idrak\\bsd-proje\\ams\\proofs\\bsd_v1_lean\\BSD\\Candidates\\C_PILOT_W01_62390_T5_509498.lean:49:8: error(lean.unknownIdentifier): Unknown identifier `BSD.Verified.Attempt_BSD_W0056_A00056.order_one_kolyvagin_rank_bound`",
+          "timestamp": "2026-12-04 08:52:36"
+        }
+      ],
       "created_at": "2026-12-03 09:32:15",
-      "updated_at": "2026-12-03 09:32:15",
-      "score": 75
+      "updated_at": "2026-12-04 08:52:36",
+      "score": -55
     }
   ]
 }

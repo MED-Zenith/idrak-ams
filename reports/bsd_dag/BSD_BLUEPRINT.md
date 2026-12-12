@@ -1,6 +1,6 @@
 # İDRAK BSD — 3 Hatlı Blueprint ve Mikro-Merdiven Yol Haritası
 
-- **Son Güncelleme:** `2026-12-03 09:31:15`
+- **Son Güncelleme:** `2026-12-03 21:45:17`
 - **DAG:** `{'total': 43, 'open': 19, 'reduced': 18, 'closed': 6, 'open_dynamic_leaves': 17}` | **Beklemedeki Klasik Düğüm:** `10` | **Aktif Rank ≥ 2 / Çekirdek Düğüm:** `8`
 
 ## Hat 1 — Hazır Lean 4 Altyapı Denetimi
@@ -22,18 +22,18 @@
 ## Hat 2 — Kilitli 3 Keşif & Çürütme Hattı (Rank ≥ 2)
 ### Track A — Kudla–Rallis Iterated Theta/Seesaw × Higher Gross–Zagier
 - **Hedef:** Bridge central Taylor jet order q >= 2 to Néron–Tate Gram regulator and independent points.
-- **Sayaç:** `37` aktif aday · `6` PROMISING · `6` PROVED · `53` mezarlık (REFUTED)
+- **Sayaç:** `38` aktif aday · `6` PROMISING · `6` PROVED · `53` mezarlık (REFUTED)
   - `[IDEA_3D3C497D]` **Torsion-Quotient Lattice Extraction via Finitely Generated PID Modules** (skor=85, skeptic=NEEDS_REFINEMENT, python=PASS, alan=4)
   - `[IDEA_45231775]` **Order-Cases Normal Form and Higher-Order Central Jet Vanishing for Meromorphic L-Series** (skor=85, skeptic=NEEDS_REFINEMENT, python=PASS, alan=3)
+  - `[IDEA_BB0D1453]` **Garrett–Nekovář p-adic Triple Product Height Pairing for Rank One** (skor=75, skeptic=UNREVIEWED, python=PASS, alan=5)
   - `[IDEA_E303E08D]` **TateDyadicHeightGeometricSeriesCanonicalization** (skor=75, skeptic=PROMISING, python=PASS, alan=3)
   - `[IDEA_03C03407]` **WithTop ℤ Order Trichotomy via Untop and Integer Dichotomy** (skor=75, skeptic=UNREVIEWED, python=PASS, alan=3)
-  - `[IDEA_ARCH_01]` **Iterated Kudla-Rallis Theta Chains x Higher Gross-Zagier x Nekovar Selmer x ValueFamilies x HeightLe Cancellation** (skor=75, skeptic=PROMISING, python=PASS, alan=5)
 
 ### Track B — Dokchitser Parity × Quadratic Twist (ZeroFreeTwist) Rank-Drop Induction
 - **Hedef:** Induct analytic/algebraic rank comparisons via effective Chebotarev twist families and explicit formulas.
 - **Sayaç:** `14` aktif aday · `3` PROMISING · `2` PROVED · `17` mezarlık (REFUTED)
-  - `[IDEA_C55BB598]` **Kolyvagin–Chebotarev–Selmer Parity Bridge for Analytic Rank One** (skor=75, skeptic=UNREVIEWED, python=PASS, alan=5)
   - `[IDEA_ARCH_04]` **GRH Mestre-Weil Explicit Formula x Punctured Meromorphic Jet x Spectral Trace x MinkowskiSecond** (skor=75, skeptic=PROMISING, python=PASS, alan=4)
+  - `[IDEA_C55BB598]` **Kolyvagin–Chebotarev–Selmer Parity Bridge for Analytic Rank One** (skor=45, skeptic=NEEDS_REFINEMENT, python=PASS, alan=5)
   - `[IDEA_7BBFC3B1]` **Chebotarev-selected local Kummer conditions with Rallis–Seesaw rank propagation** (skor=45, skeptic=PROMISING, python=PASS, alan=5)
   - `[IDEA_E0082889]` **Meromorphic Regularization and Analytic Continuation Match for Weak BSD at s = 1** (skor=45, skeptic=NEEDS_REFINEMENT, python=PASS, alan=3)
   - `[IDEA_7B7A7368]` **Chebotarev–Selmer Jet Obstruction** (skor=45, skeptic=NEEDS_REFINEMENT, python=PASS, alan=4)

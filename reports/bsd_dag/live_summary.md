@@ -1,10 +1,10 @@
-# REINMANN BSD Otonom Araştırma Özeti (`BSD_20261203_065132`)
+# REINMANN BSD Otonom Araştırma Özeti (`BSD_20261203_214209`)
 
 - **Durum:** `RUNNING`
-- **Dalga:** `151` | **Deneme:** `151`
+- **Dalga:** `154` | **Deneme:** `154`
 - **DAG:** `open=19 | reduced=18 | closed=6 | total=43`
 - **Doğrulanmış Modül:** `34`
-- **Son Model:** `private/nvidia/nemotron-3.5-super-120b-a12b`
+- **Son Model:** `gonka/zai-org/GLM-5.3-Flash`
 
 ## Proof DAG
 - [REDUCED] `ROOT_WEAK_BSD`: `_root_.Statement.WeakBSDAll` | REDUCED via `_root_.BSD.Core.weak_bsd_of_continuation_and_order` -> children=['SEED_HASSE_WEIL_RAT', 'SEED_WEAK_BSD_GIVEN_CONT']
@@ -43,7 +43,7 @@
 - [OPEN] `SEED_MORDELL_WEIL_FINITE_STEP2_STEP2`: `∀ {M : Type} [AddCommGroup M] (h₀ : M → ℝ), (∀ P : M, 0 ≤ h₀ P) → (∃ C : ℝ, ∀ P : M, |h₀ (P + P) - 4 * h₀ P| ≤ C) → (∃ C : ℝ, ∀ P Q : M, h₀ (P + Q) + h₀ (P - Q) ≤ 2 * h₀ P + 2 * h₀ Q + C) → ∃ h : M → ℝ, (∀ P : M, 0 ≤ h P) ∧ (∃ C : ℝ, ∀ P : M, |h P - h₀ P| ≤ C) ∧ (∀ P : M, h (P + P) = 4 * h P) ∧ (∀ P Q : M, h (P + Q) + h (P - Q) ≤ 2 * h P + 2 * h Q)` | depth=3, attempts=11 [PINNED]
 - [OPEN] `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP1`: `∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → ∃ (h : E.Point → ℝ), (∀ (n : ℤ) (Q : E.Point), h (n • Q) = (n : ℝ) * (n : ℝ) * h Q) ∧ ∃ P : E.Point, 0 < h P` | depth=4, attempts=4
 - [CLOSED] `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP1_STEP2`: `∀ (M : Type) [AddCommGroup M] (h : M → ℝ), (∀ (n : ℤ) (Q : M), h (n • Q) = (n : ℝ) * (n : ℝ) * h Q) → ∀ P : M, 0 < h P → ∀ n : ℤ, n • P = 0 → n = 0` | CLOSED by `_root_.BSD.Verified.Attempt_BSD_W0048_A00048.positive_quadratic_height_forces_infinite_order` (`BSD.Verified.V_BSD_W0048_A00048_T1_855744`)
-- [OPEN] `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2`: `∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.Finite ℤ E.Point → Module.finrank ℤ E.Point ≤ 1` | depth=4, attempts=6 [PINNED]
+- [OPEN] `SEED_WEAK_BSD_GIVEN_CONT_ORDERONE_STEP2_STEP2`: `∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 → Module.Finite ℤ E.Point → Module.finrank ℤ E.Point ≤ 1` | depth=4, attempts=8 [PINNED]
 - [OPEN] `ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITECENTRALO`: `∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 ≠ ⊤` | depth=4, attempts=7
 - [OPEN] `ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP`: `∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 ≠ ⊤ → meromorphicOrderAt L 1 ≠ 0 → meromorphicOrderAt L 1 ≠ 1 → meromorphicOrderAt L 1 < 0 ∨ ∃ (q : ℕ) (L' : ℂ → ℂ), 2 ≤ q ∧ Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L ∧ AnalyticAt ℂ L' 1 ∧ meromorphicOrderAt L 1 = (q : WithTop ℤ) ∧ ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0)` | depth=4, attempts=8
 - [OPEN] `ROOT_WEAK_BSD_DIRECT_STEP2_STEP3_STEP2`: `∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L L' : ℂ → ℂ) (q : ℕ), HasseWeil.HasMeromorphicContinuation E L → Filter.EventuallyEq (nhdsWithin (1 : ℂ) {x : ℂ | x ≠ 1}) L' L → AnalyticAt ℂ L' 1 → 2 ≤ q → ((∀ k : ℕ, k < q → iteratedDeriv k L' 1 = 0) ∧ iteratedDeriv q L' 1 ≠ 0) → q ≤ Module.finrank ℤ E.Point` | depth=4, attempts=7
