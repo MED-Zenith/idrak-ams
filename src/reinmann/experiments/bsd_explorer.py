@@ -32,6 +32,7 @@ from reinmann.experiments.bsd_proof_dag import (
     MATHEMATICAL_VERIFICATION_STAGES,
     BSDProofDAG,
     BsdNode,
+    diagnose_first_lean_error,
     normalize_first_lean_error,
     proof_body_fingerprint,
     statement_digest,
@@ -353,6 +354,118 @@ def _extract_unknown_identifiers(diag: str) -> list[str]:
         if name and name not in out:
             out.append(name)
     return out
+
+
+def _diagnose_submission(wall_res: Any, lean_code: str) -> dict[str, Any]:
+    """Tek bir duvar sonucundan yapılandırılmış tanı üretir.
+
+    Matematiksel doğrulama aşamalarında ilk esas Lean hatası ayrıştırılır; diğer aşamalarda
+    hiçbir matematiksel tanı uydurulmaz ve sınıf yalnızca aşama/red kodundan gelir.
+    """
+    stage = str(getattr(wall_res, "stage_reached", "") or "")
+    code = str(getattr(wall_res, "rejection_code", "") or "")
+    detail = str(getattr(wall_res, "rejection_detail", "") or getattr(wall_res, "lean_output", "") or "")
+    if stage in MATHEMATICAL_VERIFICATION_STAGES:
+        diag = diagnose_first_lean_error(detail, lean_code=lean_code)
+        diag["stage"] = stage
+        diag["rejection_code"] = code
+        return diag
+
+    upper_code = code.upper()
+    if "TIMEOUT" in upper_code:
+        cls = "TIMEOUT"
+    elif stage == "GATE_2_STATIC_SCAN" or upper_code.startswith("GATE2"):
+        cls = "STATIC_REJECTION"
+    elif "LAKE" in upper_code:
+        cls = "ENVIRONMENT"
+    elif stage in ("NO_LEAN_SUBMISSION", "MODEL_ERROR") or upper_code in (
+        "NO_LEAN_BLOCK",
+        "MODEL_EXCEPTION",
+        "MODEL_REFUSED",
+        "SURRENDER_REJECTED",
+    ):
+        cls = "PROVIDER_OR_SUBMISSION_ERROR"
+    else:
+        cls = "NON_MATHEMATICAL_STAGE"
+    return {
+        "class": cls,
+        "severity": "",
+        "location": {},
+        "message": "",
+        "missing_name": "",
+        "given_type": "",
+        "expected_type": "",
+        "offending_expr": "",
+        "application": "",
+        "open_goal": "",
+        "failing_tactic": "",
+        "local_hypotheses": [],
+        "nearby_lines": "",
+        "error_count": 0,
+        "non_mathematical_signals": [cls],
+        "action": "Not a mathematical failure — no mathematical diagnosis is recorded for this stage.",
+        "missing_fields": [],
+        "block": "",
+        "stage": stage,
+        "rejection_code": code,
+    }
+
+
+def _diagnosis_key(diag: dict[str, Any]) -> str:
+    loc = diag.get("location") or {}
+    return "|".join([
+        str(diag.get("class", "")),
+        str(diag.get("message", "")),
+        str(loc.get("line", "")),
+        str(loc.get("column", "")),
+        str(diag.get("missing_name", "")),
+        str(diag.get("given_type", "")),
+        str(diag.get("expected_type", "")),
+        str(diag.get("failing_tactic", "")),
+    ])
+
+
+def _format_diagnosis_block(diag: dict[str, Any], *, turn: int, candidate_digest: str) -> str:
+    """Tanıyı adaya bağlı, sınıf alanlarıyla sınırlı bir prompt bloğuna çevirir."""
+    lines = [
+        f"=== STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN {turn} "
+        f"(candidate digest `{candidate_digest}`) ===",
+        f"Class: {diag.get('class', 'UNKNOWN')}",
+    ]
+    loc = diag.get("location") or {}
+    if loc.get("line"):
+        lines.append(f"Location: line {loc.get('line')}, column {loc.get('column')}")
+    if diag.get("message"):
+        lines.append(f"Message: {diag['message']}")
+    if diag.get("missing_name"):
+        lines.append(f"Missing name: `{diag['missing_name']}`")
+    if diag.get("given_type") or diag.get("expected_type"):
+        lines.append(f"Given type:    {diag.get('given_type') or '(not extracted)'}")
+        lines.append(f"Expected type: {diag.get('expected_type') or '(not extracted)'}")
+    if diag.get("offending_expr"):
+        lines.append(f"Offending expression: `{diag['offending_expr']}`")
+    if diag.get("application"):
+        lines.append(f"In application: `{diag['application']}`")
+    if diag.get("failing_tactic"):
+        lines.append(f"Failing tactic: `{diag['failing_tactic']}`")
+    if diag.get("open_goal"):
+        lines.append("Remaining goal:\n" + str(diag["open_goal"]))
+    if diag.get("local_hypotheses"):
+        lines.append("Local hypotheses:\n" + "\n".join(f"- {h}" for h in diag["local_hypotheses"]))
+    if diag.get("nearby_lines"):
+        lines.append("Nearby lines:\n" + str(diag["nearby_lines"]))
+    if diag.get("missing_fields"):
+        lines.append(
+            "Fields that could NOT be extracted (do not guess them): "
+            + ", ".join(str(f) for f in diag["missing_fields"])
+        )
+    if diag.get("non_mathematical_signals"):
+        lines.append("Non-mathematical signals present: " + ", ".join(str(s) for s in diag["non_mathematical_signals"]))
+    lines.append(f"Required action: {diag.get('action', '')}")
+    lines.append(
+        "This diagnosis belongs ONLY to the candidate above; do not carry it over to a different draft."
+    )
+    return "\n".join(lines)
 
 
 # Bir turda derleme denemesine hiç ulaşılamayan red kodları: bunlar "matematik
@@ -880,6 +993,8 @@ class BSDZeroEscapeExplorer:
         latest_feedback_block = ""
         live_injected_docs_block = ""
         force_repair_next = False
+        last_diagnosis_key = ""
+        last_diagnosis_turn = 0
 
         p_toks = 0
         c_toks = 0
@@ -1501,10 +1616,36 @@ class BSDZeroEscapeExplorer:
                     best_attempt_diag = diag
                     best_attempt_stage = wall_res.stage_reached
 
+            turn_diagnosis = _diagnose_submission(
+                wall_res,
+                compiled_code if wall_res.stage_reached == "GATE_3_LAKE_BUILD" else lean_code,
+            )
+            turn_rec["diagnosis"] = turn_diagnosis
+            candidate_digest = proof_body_fingerprint(
+                lean_code,
+                attempt_namespace=safe_ns,
+                attempt_id=attempt_id,
+            )
+            diag_key = _diagnosis_key(turn_diagnosis)
+            if diag_key and diag_key == last_diagnosis_key:
+                diagnosis_block = (
+                    f"=== DIAGNOSIS OF TURN {turn} (candidate digest `{candidate_digest}`) ===\n"
+                    f"Same diagnosis class and location as Turn {last_diagnosis_turn}: "
+                    f"{turn_diagnosis.get('class')} — the previous edit did not change it. "
+                    "Do not repeat the same edit."
+                )
+            else:
+                diagnosis_block = _format_diagnosis_block(
+                    turn_diagnosis, turn=turn, candidate_digest=candidate_digest
+                )
+            last_diagnosis_key = diag_key
+            last_diagnosis_turn = turn
+
             feedback_parts = [py_notes] if py_notes else []
             feedback_parts.append(
                 f"SUBMISSION REJECTED AT `{wall_res.stage_reached}` ({wall_res.rejection_code}):\n{diag[:2500]}"
             )
+            feedback_parts.append(diagnosis_block)
             if self.mathlib_search is not None:
                 try:
                     auto_hits: list[dict[str, Any]] = []
@@ -1552,17 +1693,19 @@ class BSDZeroEscapeExplorer:
                                 continue
                         if sugg:
                             lines = [
-                                "PROBABLE CORRECT MATHLIB DECLARATIONS (the identifiers you used DO NOT EXIST in "
-                                "Mathlib 4.33.1 — use these real declarations instead, with their exact signatures):"
+                                "INDEX CANDIDATES FOR THE UNKNOWN NAME(S) (local Mathlib index match only — "
+                                "NOT Lean-verified for this project; compile to confirm before relying on one):"
                             ]
-                            for s in sugg[:8]:
+                            for s in sugg[:3]:
                                 lines.append(
-                                    f"- `{s.get('full_name','')}` (in `{s.get('module','')}`): `{s.get('signature','')}`"
+                                    f"- `{s.get('full_name','')}` (module `{s.get('module','')}`): "
+                                    f"`{s.get('signature','')}`"
                                 )
                             feedback_parts.append("\n".join(lines))
                             self.dag.journal(
-                                f"{attempt_id} {node.node_id}: API-HALLUCINATION FIX "
-                                f"({len(unknown_ids)} bilinmeyen isim -> {len(sugg)} gercek bildirim onerildi)"
+                                f"{attempt_id} {node.node_id}: INDEX CANDIDATE LOOKUP "
+                                f"({len(unknown_ids)} bilinmeyen isim -> {min(len(sugg), 3)} aday, "
+                                "Lean ile dogrulanmadi)"
                             )
 
                     rh_hits_q: list[dict[str, Any]] = []
@@ -1685,6 +1828,25 @@ class BSDZeroEscapeExplorer:
             "verified_modules": verified_modules_now,
         }
 
+        if last_res is None:
+            final_diagnosis: dict[str, Any] = {
+                "class": "NO_SUBMISSION",
+                "action": "No wall submission — NOT recorded as a mathematical failure.",
+                "stage": final_stage,
+                "rejection_code": "",
+            }
+        elif last_res.accepted:
+            final_diagnosis = {
+                "class": "ACCEPTED",
+                "action": "",
+                "stage": final_stage,
+                "rejection_code": "",
+            }
+        else:
+            final_diagnosis = _diagnose_submission(
+                last_res, last_submitted_lean_code or best_attempt_code or ""
+            )
+
         entry = {
             "attempt_id": attempt_id,
             "node_id": node.node_id,
@@ -1729,6 +1891,7 @@ class BSDZeroEscapeExplorer:
             "timestamp_str": _now_str(),
             "repeat_signature": repeat_signature,
             "repeat_limit_active": bool(active_repeat),
+            "diagnosis": final_diagnosis,
         }
         self.journal.record_attempt(entry)
         return entry

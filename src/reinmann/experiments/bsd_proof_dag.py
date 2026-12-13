@@ -135,6 +135,297 @@ def normalize_first_lean_error(diagnostics: str) -> str:
     return msg
 
 
+_DIAG_HEADER_PARTS_RE = re.compile(
+    r"^\s*(?P<file>\S.*?):(?P<line>\d+):(?P<col>\d+):\s*(?P<sev>error|warning|info)"
+    r"(?:\((?P<tag>[^)]*)\))?:\s*(?P<msg>.*)$"
+)
+_UNKNOWN_NAME_RE = re.compile(
+    r"Unknown (?:constant|identifier)\s+[`'\"]?([A-Za-z_][A-Za-z0-9_'.]*)[`'\"]?",
+    flags=re.IGNORECASE,
+)
+_TACTIC_FAILED_RE = re.compile(r"^(?:unknown\s+)?tactic\s+`([^`]+)`", flags=re.IGNORECASE)
+
+
+def _first_error_block(diagnostics: str) -> tuple[dict[str, Any], list[str]]:
+    """İlk `error` tanısının başlığını ve gövdesini döndürür; uyarı/bilgi tanıları atlanır."""
+    lines = (diagnostics or "").splitlines()
+    for i, line in enumerate(lines):
+        m = _DIAG_HEADER_PARTS_RE.match(line)
+        if not m or m.group("sev") != "error":
+            continue
+        body: list[str] = []
+        for nxt in lines[i + 1:]:
+            if _DIAG_ANY_HEADER_RE.match(nxt):
+                break
+            if _SOURCE_QUOTE_RE.match(nxt):
+                continue
+            body.append(nxt)
+        header = {
+            "file": m.group("file"),
+            "line": int(m.group("line")),
+            "column": int(m.group("col")),
+            "severity": m.group("sev"),
+            "tag": m.group("tag") or "",
+            "message": m.group("msg").strip(),
+        }
+        return header, body
+    return {}, []
+
+
+def _count_error_headers(diagnostics: str) -> int:
+    return sum(
+        1
+        for line in (diagnostics or "").splitlines()
+        if (m := _DIAG_HEADER_PARTS_RE.match(line)) and m.group("sev") == "error"
+    )
+
+
+def _extract_local_hypotheses(body: list[str]) -> list[str]:
+    out: list[str] = []
+    for line in body:
+        s = line.strip()
+        if not s or s.startswith("case "):
+            continue
+        m = re.match(r"^([A-Za-z_][^\s:]*)\s*:\s*(.+)$", s)
+        if m:
+            out.append(f"{m.group(1)} : {m.group(2)}")
+        if len(out) >= 12:
+            break
+    return out
+
+
+def _extract_type_mismatch_fields(body: list[str]) -> dict[str, str]:
+    out = {"given_type": "", "expected_type": "", "offending_expr": "", "application": ""}
+    idx_has = idx_exp = idx_app = -1
+    for i, line in enumerate(body):
+        s = line.strip()
+        if idx_has < 0 and s == "has type":
+            idx_has = i
+        elif idx_has >= 0 and idx_exp < 0 and s.startswith("but is expected to have type"):
+            idx_exp = i
+        elif idx_exp >= 0 and idx_app < 0 and s == "in the application":
+            idx_app = i
+    if idx_has >= 0:
+        out["offending_expr"] = " ".join(x.strip() for x in body[:idx_has] if x.strip())
+        end = idx_exp if idx_exp >= 0 else len(body)
+        out["given_type"] = " ".join(x.strip() for x in body[idx_has + 1:end] if x.strip())
+    if idx_exp >= 0:
+        end = idx_app if idx_app >= 0 else len(body)
+        out["expected_type"] = " ".join(x.strip() for x in body[idx_exp + 1:end] if x.strip())
+    if idx_app >= 0:
+        out["application"] = " ".join(x.strip() for x in body[idx_app + 1:] if x.strip())
+    return out
+
+
+def _nearby_lines(lean_code: str, line_no: int, radius: int = 3) -> str:
+    if not lean_code or not line_no:
+        return ""
+    lines = lean_code.splitlines()
+    lo = max(1, line_no - radius)
+    hi = min(len(lines), line_no + radius)
+    return "\n".join(f"{i:4d} | {lines[i - 1]}" for i in range(lo, hi + 1))
+
+
+_DIAGNOSIS_ACTIONS = {
+    "UNKNOWN_IDENTIFIER": (
+        "The name below does not exist. At most three INDEX CANDIDATES are given with module and "
+        "signature; they are candidates only and are NOT Lean-verified for this project — compile "
+        "before relying on one."
+    ),
+    "TYPE_MISMATCH": (
+        "Given type and expected type are shown side by side. Change ONLY the offending expression; "
+        "leave the rest of the proof as it is."
+    ),
+    "TYPECLASS_SYNTHESIS": (
+        "A type-class instance could not be synthesized. Supply the instance or restate the step so "
+        "that an existing instance applies."
+    ),
+    "OPEN_GOAL": (
+        "Only the remaining goal and the local hypotheses listed above are in scope. Close the goal "
+        "with an existing declaration or an explicit local argument."
+    ),
+    "TACTIC": (
+        "The tactic step below failed. Adjust only that step using the local hypotheses listed above."
+    ),
+    "SYNTAX": "Syntax error at the reported location; fix the token and the nearby lines shown.",
+    "ENVIRONMENT": "Environment/import problem — NOT recorded as a mathematical failure.",
+    "TIMEOUT": "Timeout — NOT recorded as a mathematical failure.",
+    "NO_ERROR": "No error diagnostic found — NOT recorded as a mathematical failure.",
+    "NO_DIAGNOSTIC": "No diagnostic at all — NOT recorded as a mathematical failure.",
+    "UNKNOWN": "Ambiguous diagnostic; no class asserted and no field invented.",
+}
+
+
+def diagnose_first_lean_error(
+    diagnostics: str,
+    *,
+    lean_code: str = "",
+    error_count: int | None = None,
+) -> dict[str, Any]:
+    """İlk esas Lean hatasından yapılandırılmış tanı üretir; eksik alanı uydurmaz.
+
+    `normalize_first_lean_error` ile aynı tanı ayrıştırmasını kullanır, ancak uyarı/bilgi
+    tanılarını atlayıp ilk `error` tanısını esas alır. Çıkarılamayan alanlar boş bırakılır ve
+    `missing_fields` içinde listelenir.
+    """
+    header, body = _first_error_block(diagnostics)
+    block_text = "\n".join(body).strip()
+    signals: list[str] = []
+    low_all = (diagnostics or "").lower()
+    if "timeout" in low_all:
+        signals.append("TIMEOUT")
+    if "object file" in low_all or "unknown module prefix" in low_all or "unknown package" in low_all:
+        signals.append("ENVIRONMENT")
+
+    result: dict[str, Any] = {
+        "class": "UNKNOWN",
+        "severity": header.get("severity", ""),
+        "location": (
+            {"file": header["file"], "line": header["line"], "column": header["column"]}
+            if header
+            else {}
+        ),
+        "message": header.get("message", ""),
+        "missing_name": "",
+        "given_type": "",
+        "expected_type": "",
+        "offending_expr": "",
+        "application": "",
+        "open_goal": "",
+        "failing_tactic": "",
+        "local_hypotheses": [],
+        "nearby_lines": "",
+        "error_count": error_count if isinstance(error_count, int) else _count_error_headers(diagnostics),
+        "non_mathematical_signals": signals,
+        "action": "",
+        "missing_fields": [],
+        "block": block_text[:1200],
+    }
+
+    if not header:
+        any_header = any(
+            _DIAG_HEADER_PARTS_RE.match(line) for line in (diagnostics or "").splitlines()
+        )
+        if not (diagnostics or "").strip():
+            result["class"] = "NO_DIAGNOSTIC"
+        elif any_header:
+            result["class"] = "NO_ERROR"
+        else:
+            result["class"] = "UNKNOWN"
+        result["action"] = _DIAGNOSIS_ACTIONS[result["class"]]
+        return result
+
+    msg = header["message"]
+    low = msg.lower()
+    tag = (header.get("tag") or "").lower()
+    missing: list[str] = []
+
+    if tag == "lean.unknownidentifier" or low.startswith("unknown constant") or low.startswith("unknown identifier"):
+        result["class"] = "UNKNOWN_IDENTIFIER"
+        m = _UNKNOWN_NAME_RE.search(f"{msg}\n{block_text}")
+        result["missing_name"] = m.group(1) if m else ""
+        if not result["missing_name"]:
+            missing.append("missing_name")
+    elif "type mismatch" in low:
+        result["class"] = "TYPE_MISMATCH"
+        fields = _extract_type_mismatch_fields(body)
+        result.update(fields)
+        for key in ("given_type", "expected_type", "offending_expr"):
+            if not result[key]:
+                missing.append(key)
+    elif "failed to synthesize" in low or tag == "lean.synthinstancefailed":
+        result["class"] = "TYPECLASS_SYNTHESIS"
+        result["expected_type"] = next((x.strip() for x in body if x.strip()), "")
+        if not result["expected_type"]:
+            missing.append("expected_type")
+    elif _TACTIC_FAILED_RE.match(msg) or "unknown tactic" in low or "simp made no progress" in low:
+        result["class"] = "TACTIC"
+        m = _TACTIC_FAILED_RE.match(msg)
+        result["failing_tactic"] = m.group(1) if m else ""
+        result["local_hypotheses"] = _extract_local_hypotheses(body)
+        if not result["failing_tactic"]:
+            missing.append("failing_tactic")
+    elif "unsolved goals" in low:
+        result["class"] = "OPEN_GOAL"
+        result["open_goal"] = block_text[:800]
+        result["local_hypotheses"] = _extract_local_hypotheses(body)
+        if not result["open_goal"]:
+            missing.append("open_goal")
+    elif "timeout" in low:
+        result["class"] = "TIMEOUT"
+    elif (
+        "object file" in low
+        or "unknown module prefix" in low
+        or "unknown package" in low
+        or "does not exist" in low
+    ):
+        result["class"] = "ENVIRONMENT"
+    elif "unexpected token" in low or low.startswith("expected token") or (
+        low.startswith("expected") and " got" in low
+    ):
+        result["class"] = "SYNTAX"
+        result["nearby_lines"] = _nearby_lines(lean_code, header["line"])
+        if not result["nearby_lines"]:
+            missing.append("nearby_lines")
+
+    result["missing_fields"] = missing
+    result["action"] = _DIAGNOSIS_ACTIONS.get(result["class"], _DIAGNOSIS_ACTIONS["UNKNOWN"])
+    return result
+
+
+_LEAN_STRING_RE = re.compile(
+    r'r(#+)"(?:[^"]|"(?!#))*"\1'
+    r'|"(?:\\.|[^"\\])*"'
+    r"|'(?:\\.|[^'\\\s])'"
+)
+_DECL_KEYWORDS = (
+    "theorem",
+    "lemma",
+    "def",
+    "abbrev",
+    "instance",
+    "example",
+    "structure",
+    "class",
+    "inductive",
+    "opaque",
+    "axiom",
+)
+_DECL_RE = re.compile(
+    r"(?<![A-Za-z0-9_'.])(?:" + "|".join(_DECL_KEYWORDS) + r")(?![\w'])\s+"
+    r"([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)"
+)
+
+
+def _mask_string_literals(code: str) -> tuple[str, list[str]]:
+    """Lean metin ve karakter sabitlerini yer tutucuyla gizler; içerikleri olduğu gibi döner."""
+    literals: list[str] = []
+
+    def _keep(match: "re.Match[str]") -> str:
+        literals.append(match.group(0))
+        return f"\x00STR{len(literals) - 1}\x00"
+
+    return _LEAN_STRING_RE.sub(_keep, code), literals
+
+
+def _temporary_declaration_names(masked_code: str, attempt_id: str) -> list[str]:
+    """Bu adayda BİLDİRİLMİŞ ve deneme kimliğini taşıyan niteliksiz adlar.
+
+    Yalnız bildirim konumundaki adlar adaydır; başka bir lemmanın adının içinde geçen
+    kimlik aday sayılmaz. Nitelikli (`Foo.bar`) bildirim adları belirsiz olduğu için atlanır.
+    """
+    ids = {attempt_id, re.sub(r"[^A-Za-z0-9_]", "_", attempt_id)}
+    ids = {i for i in ids if i}
+    names: list[str] = []
+    for m in _DECL_RE.finditer(masked_code):
+        name = m.group(1)
+        if "." in name:
+            continue
+        if any(i in name for i in ids) and name not in names:
+            names.append(name)
+    return names
+
+
 def normalize_proof_body(
     lean_code: str,
     *,
@@ -143,25 +434,42 @@ def normalize_proof_body(
 ) -> str:
     """Gönderilen Lean adayının yorumdan ve boşluk farkından arındırılmış gövdesi.
 
-    Yalnız sistemin ürettiği dış ad alanı (`BSD.Verified.Attempt_*`) ve deneme kimliğini
-    taşıyan geçici adlar kararlı hale getirilir. Gerçek lemma referansları, hipotezler ve
-    ispat içeriği olduğu gibi korunur; sistem tarafından üretilmeyen hiçbir ad eşitlenmez.
+    Yalnız iki sistem üretimi ad kararlı hale getirilir: doğrulanmış dış ad alanı
+    (`BSD.Verified.Attempt_*`) ve bu adayda bildirilmiş tek geçici bildirim adı — ikisi de
+    yalnızca tam ad sınırında, açık referanslarıyla birlikte. Gerçek lemma adları, hipotezler,
+    metin sabitleri ve ispat içeriği olduğu gibi korunur. Deneme kimliğini taşıyan birden çok
+    bildirim adı varsa ya da ad nitelikliyse durum belirsizdir ve hiçbir ad eşitlenmez.
+
+    Bu özet ispat eşdeğerliği kanıtı değildir; yalnızca aynı gönderim biçimini tanımak içindir.
+    `r#"..."#` ham metin sabitleri, normal metin sabitleri ve tek karakterlik sabitler maskelenir;
+    `r"..."` biçimi normal metin sabiti olarak ele alınır.
     """
     if not lean_code or not lean_code.strip():
         return ""
     code = re.sub(r"/-.*?-/", " ", lean_code, flags=re.S)
     code = re.sub(r"--[^\n]*", " ", code)
-    unstable = [
-        (token, placeholder)
-        for token, placeholder in (
-            (attempt_namespace, "<ATTEMPT_NS>"),
-            (attempt_id, "<ATTEMPT_ID>"),
+    masked, literals = _mask_string_literals(code)
+
+    if attempt_id and attempt_id.strip():
+        names = _temporary_declaration_names(masked, attempt_id)
+        if len(names) == 1:
+            masked = re.sub(
+                r"(?<![A-Za-z0-9_'])" + re.escape(names[0]) + r"(?![A-Za-z0-9_'])",
+                "<TMP_DECL>",
+                masked,
+            )
+
+    if attempt_namespace and attempt_namespace.strip():
+        masked = re.sub(
+            r"(?<![A-Za-z0-9_'.])" + re.escape(attempt_namespace) + r"(?![A-Za-z0-9_'])",
+            "<ATTEMPT_NS>",
+            masked,
         )
-        if token and token.strip()
-    ]
-    for token, placeholder in sorted(unstable, key=lambda item: len(item[0]), reverse=True):
-        code = code.replace(token, placeholder)
-    return re.sub(r"\s+", " ", code).strip()
+
+    masked = re.sub(r"\s+", " ", masked).strip()
+    for i, lit in enumerate(literals):
+        masked = masked.replace(f"\x00STR{i}\x00", lit)
+    return masked
 
 
 def proof_body_fingerprint(

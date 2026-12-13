@@ -4147,6 +4147,448 @@ def test_faz12_statement_change_drops_old_constraint_without_new_attempt(tmp_pat
     assert model_b.prompts and "REPEAT LIMIT ACTIVE" not in model_b.prompts[0]
 
 
+# ---------------------------------------------------------------------------
+# Faz 2 — gövde normalleştirmesi yalnız doğrulanmış ad alanı ve geçici bildirim adı
+# ---------------------------------------------------------------------------
+def test_faz2_normalization_keeps_real_names_literals_and_namespace_prefixes() -> None:
+    from reinmann.experiments.bsd_proof_dag import normalize_proof_body, proof_body_fingerprint
+
+    def _fp(code: str, ns: str, aid: str) -> str:
+        return proof_body_fingerprint(code, attempt_namespace=ns, attempt_id=aid)
+
+    ns1, aid1 = "BSD.Verified.Attempt_a1", "a1"
+    ns2, aid2 = "BSD.Verified.Attempt_a2", "a2"
+
+    # (1) Deneme kimliği gerçek bir lemma adının İÇİNDE geçerse eşitleme yapılmaz:
+    # farklı gerçek lemma referanslı iki ispat aynı özete düşmemeli.
+    ref1 = f"namespace {ns1}\ntheorem t : True := foo_{aid1}\nend {ns1}\n"
+    ref2 = f"namespace {ns2}\ntheorem t : True := foo_{aid2}\nend {ns2}\n"
+    assert _fp(ref1, ns1, aid1) != _fp(ref2, ns2, aid2)
+    assert f"foo_{aid1}" in normalize_proof_body(ref1, attempt_namespace=ns1, attempt_id=aid1)
+
+    # (2) Metin sabitleri korunur; sabit içindeki kimlik eşitlik üretmez.
+    lit1 = f'namespace {ns1}\ntheorem t : True := by\n  have s := "{aid1}"\n  trivial\nend {ns1}\n'
+    lit2 = f'namespace {ns2}\ntheorem t : True := by\n  have s := "{aid2}"\n  trivial\nend {ns2}\n'
+    assert _fp(lit1, ns1, aid1) != _fp(lit2, ns2, aid2)
+    assert f'"{aid1}"' in normalize_proof_body(lit1, attempt_namespace=ns1, attempt_id=aid1)
+
+    # (3) Doğrulanmış ad alanının uzantısı olan FARKLI bir ad alanı bozulmaz.
+    prefixed = f"namespace {ns1}\ntheorem t : True := {ns1}_2.helper\nend {ns1}\n"
+    norm_prefixed = normalize_proof_body(prefixed, attempt_namespace=ns1, attempt_id=aid1)
+    assert f"{ns1}_2" in norm_prefixed
+    assert "<ATTEMPT_NS>_2" not in norm_prefixed
+
+    # (4) Bildirilmemiş (yalnız referans verilen) ad, geçici bildirim adı olsa bile korunur.
+    ref_only = f"namespace {ns1}\ntheorem main_{aid1} : True := helper_{aid1}\nend {ns1}\n"
+    norm_ref_only = normalize_proof_body(ref_only, attempt_namespace=ns1, attempt_id=aid1)
+    assert f"helper_{aid1}" in norm_ref_only
+    assert f"main_{aid1}" not in norm_ref_only
+
+    # (5) Belirsizlik: kimliği taşıyan BİRDEN ÇOK bildirim adı varsa hiçbiri eşitlenmez.
+    amb1 = (
+        f"namespace {ns1}\ntheorem main_{aid1} : True := trivial\n"
+        f"lemma helper_{aid1} : True := trivial\nend {ns1}\n"
+    )
+    amb2 = (
+        f"namespace {ns2}\ntheorem main_{aid2} : True := trivial\n"
+        f"lemma helper_{aid2} : True := trivial\nend {ns2}\n"
+    )
+    amb_norm = normalize_proof_body(amb1, attempt_namespace=ns1, attempt_id=aid1)
+    assert f"main_{aid1}" in amb_norm and f"helper_{aid1}" in amb_norm
+    assert _fp(amb1, ns1, aid1) != _fp(amb2, ns2, aid2)
+
+    # (6) Tek ve belirsiz olmayan geçici bildirim adı ile açık referansları kararlılaşır.
+    tmp1 = (
+        f"namespace {ns1}\ntheorem main_{aid1} : True := trivial\n"
+        f"theorem u : True := main_{aid1}\ntheorem v : True := {ns1}.main_{aid1}\nend {ns1}\n"
+    )
+    tmp2 = (
+        f"namespace {ns2}\ntheorem main_{aid2} : True := trivial\n"
+        f"theorem u : True := main_{aid2}\ntheorem v : True := {ns2}.main_{aid2}\nend {ns2}\n"
+    )
+    assert _fp(tmp1, ns1, aid1) == _fp(tmp2, ns2, aid2)
+
+
+# ---------------------------------------------------------------------------
+# Faz 2 — tek tanıdan yapılandırılmış karar
+# ---------------------------------------------------------------------------
+# Aşağıdaki tanı metinleri salt okunur canlı günlükten
+# (reports/bsd_dag/research_journal.jsonl) alınmıştır; yalnız dizin kısmı kısaltılmıştır.
+_FAZ2_TYPE_MISMATCH = (  # BSD_W0017_A00017
+    "C:\\cand\\C_BSD_W0017_A00017_T3_599784.lean:21:2: error: Type mismatch\n"
+    "  hL1\n"
+    "has type\n"
+    "  L 1 ≠ 0\n"
+    "but is expected to have type\n"
+    "  Module.rank ℤ E.Point = 0\n"
+)
+_FAZ2_APP_TYPE_MISMATCH = (  # BSD_W0013_A00013
+    "C:\\cand\\C_BSD_W0013_A00013_T5_296649.lean:20:72: error: Application type mismatch: The argument\n"
+    "  ?m.15\n"
+    "has type\n"
+    "  AddSubgroup E.Point\n"
+    "but is expected to have type\n"
+    "  AddSubgroup ℤ\n"
+    "in the application\n"
+    "  AddSubgroup.map (AddMonoidHom.id ℤ) ?m.15\n"
+)
+_FAZ2_TWO_DIAGNOSTICS = (  # BSD_W0004_A00004: bir uyarı + üç ayrı hata
+    "C:\\cand\\C_BSD_W0004_A00004_T5_579241.lean:5:0: warning: This file has no module docstring.\n"
+    "\n"
+    "Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n"
+    "C:\\cand\\C_BSD_W0004_A00004_T5_579241.lean:22:15: error: expected token\n"
+    "C:\\cand\\C_BSD_W0004_A00004_T5_579241.lean:18:8: error(lean.unknownIdentifier): "
+    "Unknown constant `Module.isTorsion_iff`\n"
+    "C:\\cand\\C_BSD_W0004_A00004_T5_579241.lean:15:38: error: unsolved goals\n"
+    "case hq\n"
+    "E : Affine ℚ\n"
+    "⊢ ℚ\n"
+)
+_FAZ2_UNKNOWN_NAME = (  # BSD_W0014_A00014
+    "C:\\cand\\C_BSD_W0014_A00014_T5_343444.lean:33:13: error(lean.unknownIdentifier): "
+    "Unknown constant `WeierstrassCurve.Affine.naiveHeight`\n"
+)
+_FAZ2_OPEN_GOAL = (  # BSD_W0004_A00004, "unsolved goals" tanısı
+    "C:\\cand\\C_BSD_W0004_A00004_T5_579241.lean:15:38: error: unsolved goals\n"
+    "case hq\n"
+    "E : Affine ℚ\n"
+    "inst✝ : WeierstrassCurve.IsElliptic E\n"
+    "hTorsion : ∀ (P : E.Point), ∃ n, n ≠ 0 ∧ n • P = 0\n"
+    "hT : Module.IsTorsion ℤ E.Point\n"
+    "⊢ ℚ\n"
+)
+_FAZ2_TACTIC = (  # BSD_W0005_A00005, turn 1
+    "C:\\cand\\C_BSD_W0005_A00005_T1_740102.lean:16:2: error: Tactic `rfl` failed: The left-hand side\n"
+    "  Cardinal.toNat 0\n"
+    "is not definitionally equal to the right-hand side\n"
+    "  0\n"
+    "\n"
+    "E : WeierstrassCurve.Affine ℚ\n"
+    "inst✝ : WeierstrassCurve.IsElliptic E\n"
+    "hTorsion : ∀ (P : E.Point), ∃ n, n ≠ 0 ∧ n • P = 0\n"
+    "hrank : Module.rank ℤ E.Point = 0\n"
+    "⊢ Cardinal.toNat 0 = 0\n"
+)
+_FAZ2_SYNTAX = (  # BSD_W0015_A00015, turn 1
+    "C:\\cand\\C_BSD_W0015_A00015_T1_522998.lean:30:18: error: unexpected token 'in'; expected ','\n"
+)
+_FAZ2_ENVIRONMENT = (  # BSD_W0039_A00039
+    "C:\\cand\\C_BSD_W0039_A00039_T5_660622.lean:1:0: error: object file "
+    "'C:\\lake\\build\\lib\\lean\\BSD\\Verified\\V_BSD_W0037_A00037_T1_118027.olean' of module "
+    "BSD.Verified.V_BSD_W0037_A00037_T1_118027 does not exist\n"
+)
+_FAZ2_TIMEOUT = (  # BSD_W0035_A00035, ikinci tanı
+    "C:\\cand\\C_BSD_W0035_A00035_T5_738517.lean:32:0: error: (deterministic) timeout at `whnf`, "
+    "maximum number of heartbeats (800000) has been reached\n"
+    "\n"
+    "Note: Use `set_option maxHeartbeats <num>` to set the limit.\n"
+)
+_FAZ2_UNKNOWN_OUTPUT = "derleyici çıktısı tanı biçiminde değil\n"  # SENTETİK örnek
+
+
+def test_faz2_diagnosis_multiline_type_mismatch_and_two_diagnostics() -> None:
+    from reinmann.experiments.bsd_proof_dag import diagnose_first_lean_error
+
+    d1 = diagnose_first_lean_error(_FAZ2_TYPE_MISMATCH)
+    assert d1["class"] == "TYPE_MISMATCH"
+    assert d1["location"]["line"] == 21 and d1["location"]["column"] == 2
+    assert d1["given_type"] == "L 1 ≠ 0"
+    assert d1["expected_type"] == "Module.rank ℤ E.Point = 0"
+    assert d1["offending_expr"] == "hL1"
+    assert d1["missing_fields"] == []
+    assert d1["error_count"] == 1
+    assert "side by side" in d1["action"]
+
+    d2 = diagnose_first_lean_error(_FAZ2_APP_TYPE_MISMATCH)
+    assert d2["class"] == "TYPE_MISMATCH"
+    assert d2["given_type"] == "AddSubgroup E.Point"
+    assert d2["expected_type"] == "AddSubgroup ℤ"
+    assert d2["offending_expr"] == "?m.15"
+    assert d2["application"] == "AddSubgroup.map (AddMonoidHom.id ℤ) ?m.15"
+
+    # İki ayrı tanı + öncesinde uyarı: ilk ESAS HATA seçilir, uyarı atlanır.
+    d3 = diagnose_first_lean_error(_FAZ2_TWO_DIAGNOSTICS)
+    assert d3["class"] == "SYNTAX"
+    assert d3["location"]["line"] == 22 and d3["location"]["column"] == 15
+    assert d3["severity"] == "error"
+    assert d3["error_count"] == 3
+    assert "module docstring" not in d3["block"]
+
+
+def test_faz2_diagnosis_unknown_name_open_goal_tactic_and_syntax() -> None:
+    from reinmann.experiments.bsd_proof_dag import diagnose_first_lean_error
+
+    u = diagnose_first_lean_error(_FAZ2_UNKNOWN_NAME)
+    assert u["class"] == "UNKNOWN_IDENTIFIER"
+    assert u["missing_name"] == "WeierstrassCurve.Affine.naiveHeight"
+    assert u["missing_fields"] == []
+    assert "INDEX CANDIDATES" in u["action"] and "candidates only" in u["action"]
+    assert "NOT Lean-verified" in u["action"]
+
+    g = diagnose_first_lean_error(_FAZ2_OPEN_GOAL)
+    assert g["class"] == "OPEN_GOAL"
+    assert "⊢ ℚ" in g["open_goal"]
+    assert any(h.startswith("hTorsion :") for h in g["local_hypotheses"])
+    assert any(h.startswith("E :") for h in g["local_hypotheses"])
+
+    t = diagnose_first_lean_error(_FAZ2_TACTIC)
+    assert t["class"] == "TACTIC"
+    assert t["failing_tactic"] == "rfl"
+    assert any(h.startswith("hrank :") for h in t["local_hypotheses"])
+    assert t["missing_fields"] == []
+
+    s = diagnose_first_lean_error(_FAZ2_SYNTAX)
+    assert s["class"] == "SYNTAX"
+    assert s["location"]["line"] == 30 and s["location"]["column"] == 18
+    assert s["missing_fields"] == ["nearby_lines"]
+
+    s_with_code = diagnose_first_lean_error(_FAZ2_SYNTAX, lean_code="import Statement\n" * 40)
+    assert s_with_code["class"] == "SYNTAX"
+    assert "Nearby lines:" not in s_with_code["nearby_lines"]
+    assert "  27 |" in s_with_code["nearby_lines"]
+    assert s_with_code["missing_fields"] == []
+
+
+def test_faz2_diagnosis_environment_timeout_and_unknown_are_not_mathematical() -> None:
+    from reinmann.experiments.bsd_proof_dag import diagnose_first_lean_error
+
+    env = diagnose_first_lean_error(_FAZ2_ENVIRONMENT)
+    assert env["class"] == "ENVIRONMENT"
+    assert "ENVIRONMENT" in env["non_mathematical_signals"]
+    assert "NOT recorded as a mathematical failure" in env["action"]
+    assert env["given_type"] == "" and env["expected_type"] == "" and env["missing_name"] == ""
+
+    tmo = diagnose_first_lean_error(_FAZ2_TIMEOUT)
+    assert tmo["class"] == "TIMEOUT"
+    assert "TIMEOUT" in tmo["non_mathematical_signals"]
+    assert "NOT recorded as a mathematical failure" in tmo["action"]
+
+    unk = diagnose_first_lean_error(_FAZ2_UNKNOWN_OUTPUT)
+    assert unk["class"] == "UNKNOWN"
+    assert unk["location"] == {}
+    assert unk["missing_fields"] == []
+    assert unk["given_type"] == "" and unk["expected_type"] == "" and unk["missing_name"] == ""
+    assert "no class asserted" in unk["action"]
+
+    empty = diagnose_first_lean_error("")
+    assert empty["class"] == "NO_DIAGNOSTIC"
+    assert empty["error_count"] == 0
+
+    warn_only = diagnose_first_lean_error(
+        "C:\\cand\\C.lean:5:0: warning: This file has no module docstring.\n"
+    )
+    assert warn_only["class"] == "NO_ERROR"
+    assert warn_only["error_count"] == 0
+
+
+class _Faz2Search:
+    """Taklit Mathlib araması: beş aday döndürür; hiçbir Lean doğrulaması yapmaz."""
+
+    IMPORTABLE_LEAN_SOURCES = ("mathlib",)
+
+    def lookup_rh_grh_for_node(self, *_a: Any, **_kw: Any) -> list[dict[str, Any]]:
+        return []
+
+    def lookup_for_target_type(self, *_a: Any, **_kw: Any) -> list[dict[str, Any]]:
+        return []
+
+    def lookup_for_compiler_errors(self, *_a: Any, **_kw: Any) -> list[dict[str, Any]]:
+        return []
+
+    def extract_search_queries(self, *_a: Any, **_kw: Any) -> list[str]:
+        return []
+
+    def extract_rh_search_queries(self, *_a: Any, **_kw: Any) -> list[str]:
+        return []
+
+    def search(self, *_a: Any, **_kw: Any) -> list[dict[str, Any]]:
+        return []
+
+    def search_rh_grh_corpus(self, *_a: Any, **_kw: Any) -> list[dict[str, Any]]:
+        return []
+
+    def lookup_decl_names(self, *_a: Any, **_kw: Any) -> dict[str, dict[str, Any]]:
+        return {}
+
+    def format_search_results(self, _hits: Any, heading: str = "") -> str:
+        return ""
+
+    def suggest_similar_names(self, _name: str, limit: int = 3) -> list[dict[str, Any]]:
+        return [
+            {
+                "module": f"Mathlib.Fake{i}",
+                "full_name": f"Fake.lemma_{i}",
+                "signature": f"(h{i} : Nat) : Nat",
+            }
+            for i in range(5)
+        ]
+
+
+def _faz2_run_explorer(
+    tmp_path: Path,
+    *,
+    diagnostics_per_turn: list[str],
+    attempt_id: str = "F2_1",
+) -> dict[str, Any]:
+    from reinmann.experiments.bsd_proof_dag import proof_body_fingerprint
+
+    dag = BSDProofDAG(tmp_path / "goal_dag.json")
+    journal = BSDResearchJournal(tmp_path)
+    knowledge = BSDKnowledgeStore(uploads_dir=tmp_path / "uploads")
+
+    calls: list[dict[str, Any]] = []
+    submitted: list[str] = []
+
+    class Model:
+        model_id = "fake-primary"
+        family = "test"
+
+        def generate(self, req: Any) -> tuple[Extracted, Usage]:
+            n = len(calls) + 1
+            body = f"theorem t{n} : True := trivial"
+            txt = (
+                f"[IDEA]: deneme {n}\n"
+                "[MODE]: DIRECT_CLOSE\n"
+                "```lean\nimport Statement\n"
+                f"namespace BSD.Verified.Mock\n{body}\nend BSD.Verified.Mock\n```"
+            )
+            calls.append({"prompt": req.prompt, "model_id": self.model_id})
+            return Extracted(ParseStatus.OK, raw=txt, cleaned=txt), Usage(
+                prompt_tokens=10, completion_tokens=10, served_model=self.model_id
+            )
+
+    class RepairModel(Model):
+        model_id = "fake-repair"
+
+    class Wall:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def build_context_summary(self) -> str:
+            return "=== MOCK CONTEXT ==="
+
+        def get_referenced_verified_definitions(self, *_a: Any, **_kw: Any) -> str:
+            return ""
+
+        def verified_modules(self) -> list[str]:
+            return []
+
+        def existing_verified_namespaces(self) -> set[str]:
+            return set()
+
+        def submit_dag_direct_close(self, lean_code: str, **kwargs: Any) -> WallSubmissionResult:
+            submitted.append(lean_code)
+            detail = diagnostics_per_turn[min(self.calls, len(diagnostics_per_turn) - 1)]
+            self.calls += 1
+            return WallSubmissionResult(
+                accepted=False,
+                stage_reached="GATE_3_LAKE_BUILD",
+                rejection_code="LEAN_COMPILE_ERROR",
+                rejection_detail=detail,
+            )
+
+    explorer = BSDZeroEscapeExplorer(  # type: ignore[arg-type]
+        Wall(), dag, journal, knowledge, mathlib_search=_Faz2Search()  # type: ignore[arg-type]
+    )
+    entry = explorer.run_node_attempt(
+        Model(),
+        attempt_id=attempt_id,
+        node_id="SEED_HASSE_WEIL_RAT",
+        max_turns=len(diagnostics_per_turn),
+        repair_model=RepairModel(),
+    )
+    ns = f"BSD.Verified.Attempt_{attempt_id}"
+    digests = [proof_body_fingerprint(c, attempt_namespace=ns, attempt_id=attempt_id) for c in submitted]
+    return {"entry": entry, "calls": calls, "submitted": submitted, "digests": digests}
+
+
+def test_faz2_explorer_repair_request_carries_candidate_bound_diagnosis(tmp_path: Path) -> None:
+    unknown = (
+        "C:\\cand\\C_T1.lean:11:8: error(lean.unknownIdentifier): "
+        "Unknown constant `Module.rank_eq_zero_iff`\n"
+    )
+    out = _faz2_run_explorer(
+        tmp_path,
+        diagnostics_per_turn=[unknown, _FAZ2_TYPE_MISMATCH, _FAZ2_OPEN_GOAL, _FAZ2_TACTIC],
+    )
+    calls = out["calls"]
+    digests = out["digests"]
+    assert len(calls) == 4
+    assert len(digests) == 4
+
+    # İki başarısız onarım sonrası ana modele dönüş: ana, onarım, onarım, ana.
+    assert [c["model_id"] for c in calls] == [
+        "fake-primary",
+        "fake-repair",
+        "fake-repair",
+        "fake-primary",
+    ]
+
+    p2 = calls[1]["prompt"]
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 1" in p2
+    assert f"(candidate digest `{digests[0]}`)" in p2
+    assert "Class: UNKNOWN_IDENTIFIER" in p2
+    assert "Missing name: `Module.rank_eq_zero_iff`" in p2
+    assert "Required action:" in p2 and "NOT Lean-verified" in p2
+    assert "INDEX CANDIDATES" in p2
+    assert p2.count("- `Fake.lemma_") == 3  # en fazla üç aday
+    assert "PROBABLE CORRECT MATHLIB DECLARATIONS" not in p2
+    assert "DO NOT EXIST" not in p2
+    assert "real declarations instead" not in p2
+
+    p3 = calls[2]["prompt"]
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 2" in p3
+    assert f"(candidate digest `{digests[1]}`)" in p3
+    assert "Class: TYPE_MISMATCH" in p3
+    assert "Given type:    L 1 ≠ 0" in p3
+    assert "Expected type: Module.rank ℤ E.Point = 0" in p3
+    assert "Offending expression: `hL1`" in p3
+    # Eski adayın tanısı ve özeti yeni adaya taşınmaz.
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 1" not in p3
+    assert f"(candidate digest `{digests[0]}`)" not in p3
+    assert "Missing name: `Module.rank_eq_zero_iff`" not in p3
+
+    p4 = calls[3]["prompt"]
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 3" in p4
+    assert f"(candidate digest `{digests[2]}`)" in p4
+    assert "Class: OPEN_GOAL" in p4
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 2" not in p4
+    assert f"(candidate digest `{digests[1]}`)" not in p4
+
+    entry = out["entry"]
+    assert entry["diagnosis"]["class"] == "TACTIC"
+    assert [t["diagnosis"]["class"] for t in entry["turn_history"]] == [
+        "UNKNOWN_IDENTIFIER",
+        "TYPE_MISMATCH",
+        "OPEN_GOAL",
+        "TACTIC",
+    ]
+
+
+def test_faz2_explorer_does_not_repeat_identical_diagnosis(tmp_path: Path) -> None:
+    out = _faz2_run_explorer(
+        tmp_path,
+        diagnostics_per_turn=[_FAZ2_TACTIC, _FAZ2_TACTIC, _FAZ2_TACTIC, _FAZ2_TACTIC],
+    )
+    calls = out["calls"]
+    digests = out["digests"]
+    assert len(calls) == 4
+
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 1" in calls[1]["prompt"]
+    assert "Class: TACTIC" in calls[1]["prompt"]
+    assert "Failing tactic: `rfl`" in calls[1]["prompt"]
+
+    p3 = calls[2]["prompt"]
+    assert "Same diagnosis class and location as Turn 1" in p3
+    assert "STRUCTURED DIAGNOSIS OF THE CANDIDATE SUBMITTED IN TURN 2" not in p3
+    assert "Class: TACTIC" not in p3
+    assert f"(candidate digest `{digests[1]}`)" in p3  # yine de yeni adaya bağlı
+
+    p4 = calls[3]["prompt"]
+    assert "Same diagnosis class and location as Turn 2" in p4
+    assert f"(candidate digest `{digests[2]}`)" in p4
+
+
 
 
 
