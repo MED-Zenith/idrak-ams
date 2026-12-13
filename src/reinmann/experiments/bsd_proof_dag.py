@@ -16,6 +16,7 @@ Temel garantiler:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import threading
@@ -37,12 +38,156 @@ MAX_OPEN_DYNAMIC_LEAVES = 32
 MAX_CHILDREN_PER_REDUCTION = 4
 MAX_STALE_DRAFT_FAILURES = 4
 
+WEAK_ROOT_FALLBACK_IDS = ("ROOT_WEAK_BSD", "ROOT_WEAK_BSD_DIRECT")
+REPEAT_STREAK_LIMIT = 3
+
+# Yalnız Lean derleme/kernel aşamasına ulaşmış denemeler "tam deneme" sayılır; statik
+# tarama, spesifikasyon ve model/sağlayıcı hataları matematiksel başarısızlık değildir.
+MATHEMATICAL_VERIFICATION_STAGES = frozenset({
+    "GATE_3_LAKE_BUILD",
+    "GATE_4_KERNEL_LOCK",
+    "GATE_5_AXIOM_AUDIT",
+    "GATE_6_NON_TRIVIALITY",
+    "GATE_7_PROMOTION_BUILD",
+})
+
+# Grafikte Weak köklerinden bağlantısı bulunmayan ama Weak yükümlülüğüne hizmet eden
+# yardımcı altyapı hedefleri. Her kayıt hangi Weak yükümlülüğüne hizmet ettiğini açıkça taşır.
+SUPPORT_ROLE_LINKS: dict[str, dict[str, str]] = {
+    "SEED_MORDELL_WEIL_RAT": {
+        "serves": "ROOT_WEAK_BSD",
+        "reason": (
+            "Statement.WeakBSDAll ifadesindeki `Module.finrank ℤ E.Point` terimi E(ℚ)'nın sonlu "
+            "üretilmiş olmasını gerektirir; ℚ üzerindeki Mordell–Weil bu Weak yükümlülüğünün "
+            "altyapısıdır."
+        ),
+    },
+}
+
 
 def _count_lean_errors(diagnostics: str) -> int:
     if not diagnostics or not diagnostics.strip():
         return 0
     cnt = len(re.findall(r":\s*error(?:\([^)]*\))?:", diagnostics))
     return cnt if cnt > 0 else 1
+
+
+_DIAG_HEADER_RE = re.compile(
+    r"^\s*(?P<loc>\S.*?:\d+:\d+:)\s*(?:error|warning|info)(?:\([^)]*\))?:\s*(?P<msg>.*)$"
+)
+_DIAG_ANY_HEADER_RE = re.compile(
+    r"^\s*\S.*?:\d+:\d+:\s*(?:error|warning|info)(?:\([^)]*\))?:"
+)
+_SOURCE_QUOTE_RE = re.compile(r"^\s*\d+\s*\|")
+_BARE_ERROR_HEADERS = frozenset({
+    "type mismatch",
+    "application type mismatch",
+    "unknown identifier",
+    "unknown constant",
+    "unsolved goals",
+    "failed to synthesize",
+    "invalid argument",
+    "ambiguous, possible interpretations",
+})
+
+
+def _first_diagnostic_block(diagnostics: str) -> str:
+    """İlk tanının başlığını ve çok satırlı gövdesini döndürür; sonraki tanıya geçmez."""
+    lines = diagnostics.splitlines()
+    start = -1
+    header = ""
+    for i, line in enumerate(lines):
+        m = _DIAG_HEADER_RE.match(line)
+        if m:
+            start = i
+            header = m.group("msg")
+            break
+    if start < 0:
+        return diagnostics
+    body = [header]
+    for line in lines[start + 1:]:
+        if _DIAG_ANY_HEADER_RE.match(line):
+            break
+        if _SOURCE_QUOTE_RE.match(line):
+            continue
+        body.append(line)
+    return "\n".join(body)
+
+
+def normalize_first_lean_error(diagnostics: str) -> str:
+    """İlk esas Lean hatasının tüm tanı gövdesini dosya yolu ve konum olmadan normalize eder.
+
+    Beklenen ve verilen tipler korunur; yalnızca dosya yolu ve satır/sütun bilgisi temizlenir.
+    Yalnızca başlık kalmışsa (ör. sadece "Type mismatch") yeterli bilgi yok sayılır ve boş döner.
+    """
+    if not diagnostics or not diagnostics.strip():
+        return ""
+    msg = _first_diagnostic_block(diagnostics)
+    msg = re.sub(r"[A-Za-z]:\\[^\s:]+", "<path>", msg)
+    msg = re.sub(r"(?<![\w<])/(?:[\w.\-]+/)+[\w.\-]+", "<path>", msg)
+    msg = re.sub(r"[\w./\\-]+\.lean\b", "<path>", msg)
+    msg = re.sub(r"\s+at\s+\S+:\d+:\d+", "", msg)
+    msg = re.sub(r":\d+:\d+", "", msg)
+    msg = re.sub(r"\s+", " ", msg).strip()
+    msg = msg[:600]
+    if not msg or msg.strip(". ").lower() in _BARE_ERROR_HEADERS:
+        return ""
+    return msg
+
+
+def normalize_proof_body(
+    lean_code: str,
+    *,
+    attempt_namespace: str = "",
+    attempt_id: str = "",
+) -> str:
+    """Gönderilen Lean adayının yorumdan ve boşluk farkından arındırılmış gövdesi.
+
+    Yalnız sistemin ürettiği dış ad alanı (`BSD.Verified.Attempt_*`) ve deneme kimliğini
+    taşıyan geçici adlar kararlı hale getirilir. Gerçek lemma referansları, hipotezler ve
+    ispat içeriği olduğu gibi korunur; sistem tarafından üretilmeyen hiçbir ad eşitlenmez.
+    """
+    if not lean_code or not lean_code.strip():
+        return ""
+    code = re.sub(r"/-.*?-/", " ", lean_code, flags=re.S)
+    code = re.sub(r"--[^\n]*", " ", code)
+    unstable = [
+        (token, placeholder)
+        for token, placeholder in (
+            (attempt_namespace, "<ATTEMPT_NS>"),
+            (attempt_id, "<ATTEMPT_ID>"),
+        )
+        if token and token.strip()
+    ]
+    for token, placeholder in sorted(unstable, key=lambda item: len(item[0]), reverse=True):
+        code = code.replace(token, placeholder)
+    return re.sub(r"\s+", " ", code).strip()
+
+
+def proof_body_fingerprint(
+    lean_code: str,
+    *,
+    attempt_namespace: str = "",
+    attempt_id: str = "",
+) -> str:
+    """Aynı normalize edilmiş ispat gövdesi için aynı, farklı gövde için farklı özet."""
+    body = normalize_proof_body(
+        lean_code,
+        attempt_namespace=attempt_namespace,
+        attempt_id=attempt_id,
+    )
+    if not body:
+        return ""
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:32]
+
+
+def statement_digest(lean_type: str) -> str:
+    """Hedef ifadesinin tamamının kararlı özeti (boşluk farkları hariç)."""
+    norm = re.sub(r"\s+", " ", (lean_type or "").strip())
+    if not norm:
+        return ""
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:32]
+
 
 
 def _slug_id(text: str, max_len: int = 18) -> str:
@@ -52,6 +197,68 @@ def _slug_id(text: str, max_len: int = 18) -> str:
 
 def _norm_lean_type(expr: str) -> str:
     return re.sub(r"\s+", " ", (expr or "").strip())
+
+
+_TRANSPARENT_REASONS = frozenset({"NO_WALL_SUBMISSION", "PROVIDER_ERROR", "NETWORK_ERROR"})
+_PROVIDER_CODE_RE = re.compile(
+    r"PROVIDER|NETWORK|TIMEOUT|RATE_LIMIT|HTTP_|CONNECTION|API_ERROR|MODEL_EXCEPTION|MODEL_ERROR",
+    re.IGNORECASE,
+)
+
+
+def _attempt_kind(entry: dict[str, Any], *, worker_focus: str = "") -> str:
+    """Denemeyi sınıflandırır: FULL (matematiksel tam deneme), TRANSPARENT (sağlayıcı/ağ hatası,
+    seriyi bozmaz) veya BREAK (seriyi yeniden başlatır)."""
+    sig = entry.get("repeat_signature")
+    if not isinstance(sig, dict):
+        if entry.get("accepted"):
+            return "BREAK"
+        blob = f"{entry.get('rejection_code') or ''} {str(entry.get('rejection_detail') or '')[:160]}"
+        return "TRANSPARENT" if _PROVIDER_CODE_RE.search(blob) else "BREAK"
+    reason = str(sig.get("non_mathematical_reason") or "")
+    if reason in _TRANSPARENT_REASONS:
+        return "TRANSPARENT"
+    if reason:
+        return "BREAK"
+    if worker_focus and str(sig.get("worker_focus") or "") != worker_focus:
+        return "BREAK"
+    method = str(sig.get("method") or "")
+    basis = str(sig.get("method_basis") or "")
+    err = str(sig.get("essential_error") or "")
+    digest = str(sig.get("statement_digest") or "")
+    ec = sig.get("error_count")
+    if not (
+        sig.get("is_full_attempt")
+        and basis == "normalized_proof_body"
+        and method
+        and err
+        and digest
+        and isinstance(ec, int)
+    ):
+        return "BREAK"
+    return "FULL"
+
+
+def _series_row(entry: dict[str, Any]) -> dict[str, Any]:
+    sig = entry["repeat_signature"]
+    return {
+        "attempt_id": str(entry.get("attempt_id") or ""),
+        "mode": str(sig.get("mode") or ""),
+        "method": str(sig.get("method") or ""),
+        "essential_error": str(sig.get("essential_error") or ""),
+        "statement_digest": str(sig.get("statement_digest") or ""),
+        "error_count": int(sig.get("error_count")),
+        "verified_modules": sig.get("verified_modules"),
+    }
+
+
+def _same_series(prev: dict[str, Any], row: dict[str, Any]) -> bool:
+    return (
+        row["method"] == prev["method"]
+        and row["essential_error"] == prev["essential_error"]
+        and row["statement_digest"] == prev["statement_digest"]
+        and row["error_count"] >= prev["error_count"]
+    )
 
 
 @dataclass
@@ -403,68 +610,281 @@ class BSDProofDAG:
             cur = self.nodes.get(cur.parent_id)
         return out
 
-    def acquire_open_nodes(
+    def _descendant_ids(self, node_id: str) -> set[str]:
+        out: set[str] = set()
+        queue = list(self.nodes.get(node_id).child_ids if node_id in self.nodes else [])
+        while queue:
+            cid = queue.pop(0)
+            if cid in out or cid not in self.nodes:
+                continue
+            out.add(cid)
+            queue.extend(self.nodes[cid].child_ids or [])
+        return out
+
+    def _downward_edges(self) -> dict[str, set[str]]:
+        """İndirgeme bağlantıları (ebeveyn → çocuk). `child_ids` ve `parent_id` birlikte okunur;
+        kimlik öneki bağımlılık sayılmaz."""
+        edges: dict[str, set[str]] = {}
+        for nid, n in self.nodes.items():
+            for cid in (n.child_ids or []):
+                if cid in self.nodes:
+                    edges.setdefault(nid, set()).add(cid)
+            pid = str(n.parent_id or "")
+            if pid and pid in self.nodes:
+                edges.setdefault(pid, set()).add(nid)
+        return edges
+
+    def weak_scope(self) -> dict[str, Any]:
+        """Weak BSD kapsamı: iki Weak kökünden indirgeme bağlantılarıyla erişilen açık düğümler.
+
+        Kapanmış dalın altına inilmez; ortak yaprak bir kez sayılır; bağlantısı bilinmeyen
+        düğüm silinmez, gerekçesiyle seçim dışında raporlanır.
+        """
+        with self._lock:
+            edges = self._downward_edges()
+            weak_roots = [
+                nid for nid in self.node_order
+                if nid in self.nodes and str(self.nodes[nid].challenge_target or "") == "weakBSD"
+            ]
+            if not weak_roots:
+                weak_roots = [nid for nid in WEAK_ROOT_FALLBACK_IDS if nid in self.nodes]
+            strong_roots = [
+                nid for nid in self.node_order
+                if nid in self.nodes and str(self.nodes[nid].challenge_target or "") == "strongBSD"
+            ]
+
+            def _reach(start_ids: list[str], *, allow_closed: bool) -> dict[str, dict[str, Any]]:
+                seen: dict[str, dict[str, Any]] = {}
+                stack = [(sid, (sid,)) for sid in reversed(start_ids)]
+                while stack:
+                    nid, path = stack.pop()
+                    if nid in seen:
+                        seen[nid]["shared"] = True
+                        continue
+                    node = self.nodes.get(nid)
+                    if node is None:
+                        continue
+                    if node.status == "CLOSED" and not allow_closed:
+                        seen[nid] = {"path": list(path), "via": "weak_root", "closed": True, "shared": False}
+                        continue
+                    seen[nid] = {
+                        "path": list(path),
+                        "via": "weak_root",
+                        "closed": node.status == "CLOSED",
+                        "shared": False,
+                    }
+                    for cid in sorted(edges.get(nid, ())):
+                        stack.append((cid, path + (cid,)))
+                return seen
+
+            live = _reach(weak_roots, allow_closed=False)
+            full = _reach(weak_roots, allow_closed=True)
+            strong = _reach(strong_roots, allow_closed=False)
+
+            for sid, meta in SUPPORT_ROLE_LINKS.items():
+                if sid not in self.nodes or sid in live:
+                    continue
+                support_seen = _reach([sid], allow_closed=False)
+                for nid, info in support_seen.items():
+                    if nid in live:
+                        live[nid]["shared"] = True
+                        continue
+                    info["via"] = "support"
+                    info["serves"] = meta["serves"]
+                    info["support_reason"] = meta["reason"]
+                    live[nid] = info
+
+            candidates: dict[str, dict[str, Any]] = {}
+            excluded: dict[str, dict[str, str]] = {}
+            for nid in self.node_order:
+                node = self.nodes.get(nid)
+                if node is None or node.status != "OPEN":
+                    continue
+                info = live.get(nid)
+                if info is not None and not info.get("closed"):
+                    candidates[nid] = {
+                        "path": info["path"],
+                        "via": info["via"],
+                        "serves": str(info.get("serves") or ""),
+                        "support_reason": str(info.get("support_reason") or ""),
+                        "shared": bool(info.get("shared")),
+                    }
+                elif nid in full:
+                    excluded[nid] = {
+                        "reason": "under-closed-branch",
+                        "detail": "Weak kökünden yalnızca kapanmış bir dalın altından erişiliyor.",
+                    }
+                elif nid in strong:
+                    excluded[nid] = {
+                        "reason": "strong-only",
+                        "detail": "Yalnızca Strong BSD kökünden erişiliyor; Weak yükümlülüğüne bağlı değil.",
+                    }
+                else:
+                    excluded[nid] = {
+                        "reason": "unknown-linkage",
+                        "detail": "Weak veya Strong kökünden indirgeme bağlantısı bulunamadı.",
+                    }
+
+            return {
+                "roots": weak_roots,
+                "candidates": candidates,
+                "excluded": excluded,
+                "support_roles": {k: dict(v) for k, v in SUPPORT_ROLE_LINKS.items()},
+            }
+
+    def _module_is_relevant(self, node_id: str, module: str) -> bool:
+        if not module:
+            return False
+        chain = self._ancestor_ids(node_id) | self._descendant_ids(node_id)
+        for nid in chain:
+            n = self.nodes.get(nid)
+            if n is None:
+                continue
+            if module in (n.reduction_module, n.closed_by):
+                return True
+        return module in set(self.ancestor_reduction_modules(node_id))
+
+    def compute_repeat_constraints(
+        self,
+        attempt_history: list[dict[str, Any]] | None,
+        *,
+        worker_focus: str = "",
+        verified_modules: list[str] | None = None,
+    ) -> dict[str, dict[str, Any]]:
+        """Aynı hedef + aynı ispat gövdesi + aynı esas hata, hata sayısı hiç azalmadan üç ardışık
+        tam matematiksel denemede tekrarladıysa o hedef için tekrar kısıtı üretir.
+
+        Her iyileşmede, yöntem/hata/hedef ifadesi değişiminde ve yöntemi belirsiz denemede seri
+        yeniden başlar. Sağlayıcı/ağ hataları matematiksel deneme sayılmaz ve seriyi bozmaz.
+        Kısıt üretilmeden önce son geçerli serinin hedef özeti güncel düğüm ifadesine karşı
+        doğrulanır; düğüm yoksa veya özet eşleşmiyorsa kısıt üretilmez.
+        `verified_modules=None` (bilinmiyor) durumunda yanlış engelleme yapılmaz.
+        """
+        with self._lock:
+            per_node: dict[str, list[dict[str, Any]]] = {}
+            for entry in attempt_history or []:
+                if not isinstance(entry, dict):
+                    continue
+                sig = entry.get("repeat_signature")
+                nid = str(
+                    (sig.get("node_id") if isinstance(sig, dict) else "") or entry.get("node_id") or ""
+                )
+                if not nid:
+                    continue
+                per_node.setdefault(nid, []).append(entry)
+
+            constraints: dict[str, dict[str, Any]] = {}
+            for nid, entries in per_node.items():
+                run: list[dict[str, Any]] = []
+                for entry in entries:
+                    kind = _attempt_kind(entry, worker_focus=worker_focus)
+                    if kind == "TRANSPARENT":
+                        continue
+                    if kind != "FULL":
+                        run = []
+                        continue
+                    row = _series_row(entry)
+                    if run and _same_series(run[-1], row):
+                        run.append(row)
+                    else:
+                        run = [row]
+                if len(run) < REPEAT_STREAK_LIMIT:
+                    continue
+                streak = run[-REPEAT_STREAK_LIMIT:]
+                node = self.nodes.get(nid)
+                if node is None:
+                    continue
+                if statement_digest(node.lean_type) != streak[-1]["statement_digest"]:
+                    continue
+                recorded = streak[-1]["verified_modules"]
+                if verified_modules is None or not isinstance(recorded, list):
+                    continue
+                new_modules = sorted(set(verified_modules) - set(recorded))
+                if any(self._module_is_relevant(nid, m) for m in new_modules):
+                    continue
+                constraints[nid] = {
+                    "mode": streak[-1]["mode"],
+                    "method": streak[-1]["method"],
+                    "method_basis": "normalized_proof_body",
+                    "essential_error": streak[-1]["essential_error"],
+                    "statement_digest": streak[-1]["statement_digest"],
+                    "error_count_first": streak[0]["error_count"],
+                    "error_count_last": streak[-1]["error_count"],
+                    "attempt_ids": [r["attempt_id"] for r in streak],
+                    "worker_focus": worker_focus,
+                }
+            return constraints
+
+    def select_targets(
         self,
         count: int = 1,
         *,
         weak_bsd_only: bool = True,
         higher_rank_focus: bool = False,
         classical_only: bool = False,
-    ) -> list[BsdNode]:
-        """Selects OPEN nodes cleanly with NO permanent deadlock and balanced frontier rotation:
-        1. Reloads disk state under cross-process lock so live Web UI / peer worker edits take effect
-        2. Pinned nodes first
-        3. When `weak_bsd_only=True` (default), filters out `ROOT_STRONG_BSD` unless explicitly pinned
-           or no other OPEN node exists (focuses 100% of capacity on sorry-free Weak BSD)
-        4. When `classical_only=True`, restricts strictly to 1922-2001 classical infrastructure nodes
-           (never spills into rank >= 2 nodes).
-        5. When `higher_rank_focus=True`, skips 1922-2001 known classical infrastructure nodes
-           (Mordell-Weil, Modularity/Hasse-Weil, Order-0/1) unless pinned so 100% of effort goes to rank >= 2
-        6. Round-robin by fewest `attempts`, prioritizing nodes with a near-compiling `best_partial_draft`
-           and shallower fronts (`n.depth`) so all active branches advance fairly without single-branch starvation."""
+        attempt_history: list[dict[str, Any]] | None = None,
+        worker_focus: str = "",
+        verified_modules: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Hedef seçimi + kararın kanıtı (seçim gerekçesi, Weak yolu/destek rolü, ertelenen tekrar)."""
         with self._lock:
             with self._dag_lock():
                 self.reload()
+            scope = self.weak_scope() if weak_bsd_only else None
+            constraints = self.compute_repeat_constraints(
+                attempt_history,
+                worker_focus=worker_focus,
+                verified_modules=verified_modules,
+            )
+            report: dict[str, Any] = {
+                "status": "",
+                "weak_scope": scope,
+                "repeat_constraints": constraints,
+                "excluded": {},
+                "eligible": [],
+                "chosen": [],
+                "deferred_repeat": [],
+                "rationale": {},
+            }
+
             opens = [n for n in self.nodes.values() if n.status == "OPEN"]
             if not opens:
-                return []
+                report["status"] = "NO_OPEN_NODES"
+                return {"nodes": [], "report": report}
+
             if classical_only:
                 opens = [n for n in opens if _is_classical_known_node(n)]
-                if not opens:
-                    return []
-                opens.sort(
-                    key=lambda n: (
-                        0 if n.pinned else 1,
-                        0 if (_is_micro_closable_node(n) and n.failed_attempts < 3) else 1,
-                        n.attempts,
-                        0
-                        if (
-                            isinstance(n.best_partial_draft, dict)
-                            and int(n.best_partial_draft.get("error_count", 99) or 99) <= 3
+            if scope is not None:
+                allowed = set(scope["candidates"])
+                for n in opens:
+                    if n.node_id not in allowed:
+                        report["excluded"][n.node_id] = scope["excluded"].get(
+                            n.node_id, {"reason": "unknown-linkage", "detail": ""}
                         )
-                        else 1,
-                        n.depth,
-                        n.created_at,
-                    )
-                )
-                return [BsdNode.from_dict(n.to_dict()) for n in opens[: max(1, int(count))]]
-            if weak_bsd_only:
-                non_strong = [n for n in opens if n.node_id != "ROOT_STRONG_BSD" or n.pinned]
-                if non_strong:
-                    opens = non_strong
+                opens = [n for n in opens if n.node_id in allowed]
+            if not opens:
+                report["status"] = "NO_ELIGIBLE_TARGET"
+                return {"nodes": [], "report": report}
+
             if higher_rank_focus:
-                non_classical = [
-                    n for n in opens
-                    if (not _is_classical_known_node(n)) or n.pinned
-                ]
-                if non_classical:
-                    opens = non_classical
+                # Sabitleme yalnızca uygun aday kümesinde sıralamayı etkiler; uygunluğu genişletmez.
+                for n in opens:
+                    if _is_classical_known_node(n):
+                        report["excluded"].setdefault(n.node_id, {
+                            "reason": "classical-node",
+                            "detail": "Yüksek rank işçisine klasik yardımcı hedef verilmez; sabitleme uygunluk kümesini genişletmez.",
+                        })
+                non_classical = [n for n in opens if not _is_classical_known_node(n)]
+                if not non_classical:
+                    report["status"] = "NO_ELIGIBLE_TARGET"
+                    return {"nodes": [], "report": report}
+                opens = non_classical
+
             mw = self.nodes.get("SEED_MORDELL_WEIL_FINITE")
             mw_open = mw is not None and mw.status != "CLOSED"
             at_leaf_cap = self.count_open_dynamic_leaves() >= MAX_OPEN_DYNAMIC_LEAVES
 
             def _sort_key(n: BsdNode) -> tuple[Any, ...]:
-                # Keep sorryAx-blocked ROOT_STRONG_BSD at the back unless pinned or nothing else open
                 is_strong_blocked = 1 if (n.node_id == "ROOT_STRONG_BSD" and mw_open and not n.pinned) else 0
                 is_closable_algebra = (
                     0
@@ -481,8 +901,10 @@ class BSDProofDAG:
                     isinstance(n.best_partial_draft, dict)
                     and int(n.best_partial_draft.get("error_count", 99) or 99) <= 3
                 ) else 1
+                repeat_deferred = 1 if n.node_id in constraints else 0
                 if higher_rank_focus:
                     return (
+                        repeat_deferred,
                         0 if n.pinned else 1,
                         is_strong_blocked,
                         is_micro_closable,
@@ -493,6 +915,7 @@ class BSDProofDAG:
                     )
                 if at_leaf_cap:
                     return (
+                        repeat_deferred,
                         0 if n.pinned else 1,
                         is_strong_blocked,
                         is_closable_algebra,
@@ -502,6 +925,7 @@ class BSDProofDAG:
                         n.created_at,
                     )
                 return (
+                    repeat_deferred,
                     0 if n.pinned else 1,
                     is_strong_blocked,
                     n.attempts,
@@ -513,7 +937,69 @@ class BSDProofDAG:
 
             opens.sort(key=_sort_key)
             chosen = opens[: max(1, int(count))]
-            return [BsdNode.from_dict(n.to_dict()) for n in chosen]
+            report["eligible"] = [n.node_id for n in opens]
+            report["chosen"] = [n.node_id for n in chosen]
+            report["status"] = "SELECTED"
+            for n in chosen:
+                info = (scope or {}).get("candidates", {}).get(n.node_id, {}) if scope else {}
+                path_txt = " > ".join(info.get("path") or []) or n.node_id
+                via = str(info.get("via") or "")
+                if via == "support":
+                    route = f"destek rolü ({info.get('serves')}): {info.get('support_reason')}"
+                elif scope is not None:
+                    route = f"Weak yolu: {path_txt}"
+                else:
+                    route = "kapsam filtresi yok"
+                reason_bits = [route]
+                if n.pinned:
+                    reason_bits.append("sabitlenmiş")
+                if n.node_id in constraints:
+                    c = constraints[n.node_id]
+                    reason_bits.append(
+                        f"tekrar kısıtı aktif (mod={c['mode']}, "
+                        f"yöntem={c['method']} [{c['method_basis']}], "
+                        f"hata={c['essential_error'][:80]})"
+                    )
+                reason_bits.append(f"attempts={n.attempts}, depth={n.depth}")
+                report["rationale"][n.node_id] = "; ".join(reason_bits)
+            chosen_ids = {n.node_id for n in chosen}
+            report["deferred_repeat"] = [
+                {"node_id": n.node_id, **constraints[n.node_id]}
+                for n in opens
+                if n.node_id in constraints and n.node_id not in chosen_ids
+            ]
+            return {
+                "nodes": [BsdNode.from_dict(n.to_dict()) for n in chosen],
+                "report": report,
+            }
+
+    def acquire_open_nodes(
+        self,
+        count: int = 1,
+        *,
+        weak_bsd_only: bool = True,
+        higher_rank_focus: bool = False,
+        classical_only: bool = False,
+        attempt_history: list[dict[str, Any]] | None = None,
+        worker_focus: str = "",
+        verified_modules: list[str] | None = None,
+    ) -> list[BsdNode]:
+        """Açık düğümleri kalıcı kilit olmadan seçer.
+
+        `weak_bsd_only=True` iken aday kümesi iki Weak kökünden indirgeme bağlantılarıyla
+        erişilen açık düğümlerdir (bkz. `weak_scope`); yalnız Strong'a ait hedefler sabitlenmiş
+        olsa bile seçilmez. Tekrar kısıtı olan hedefler, başka uygun aday varsa ertelenir.
+        Sıralama kuralları eşit öncelikli adaylarda korunur.
+        """
+        return self.select_targets(
+            count,
+            weak_bsd_only=weak_bsd_only,
+            higher_rank_focus=higher_rank_focus,
+            classical_only=classical_only,
+            attempt_history=attempt_history,
+            worker_focus=worker_focus,
+            verified_modules=verified_modules,
+        )["nodes"]
 
     # ------------------------------------------------ user controls (Web UI)
     def pin_node(self, node_id: str, pinned: bool) -> BsdNode | None:

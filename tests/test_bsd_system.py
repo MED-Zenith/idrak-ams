@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -1499,13 +1500,15 @@ def test_dag_scheduler_prioritizes_closable_algebra_and_drains_deep_leaves_at_ca
     dag = BSDProofDAG(tmp_path / "dag_sched.json")
 
     # Add a closable algebraic leaf (depth 4) and saturate dynamic open leaves past cap
+    # NOTE: parents must be real nodes of the seed DAG — a dangling parent_id means the node has
+    # no reduction link from a Weak root, so the Weak-scope selector reports it as unknown-linkage.
     dag.nodes["DYN_ALGEBRA_LEAF"] = BsdNode(
         node_id="DYN_ALGEBRA_LEAF",
         title="Closable group homomorphism leaf",
         lean_type="∀ (M : Type) [AddCommGroup M], True",
         status="OPEN",
         depth=4,
-        parent_id="SEED_WEAK_BSD_GIVEN_CONT_ORDERONE",
+        parent_id="SEED_WEAK_BSD_GIVEN_CONT",
     )
     for i in range(MAX_OPEN_DYNAMIC_LEAVES):
         nid = f"DYN_FILLER_{i}"
@@ -1530,7 +1533,7 @@ def test_dag_scheduler_prioritizes_closable_algebra_and_drains_deep_leaves_at_ca
         lean_type="∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], True",
         status="OPEN",
         depth=6,
-        parent_id="SEED_WEAK_BSD_GIVEN_CONT_ORDERZERO",
+        parent_id="ROOT_WEAK_BSD_DIRECT",
     )
     dag.save()
     picked2 = dag.acquire_open_nodes(1)
@@ -2158,10 +2161,13 @@ def test_weak_bsd_only_scheduler_skips_strong_bsd_even_when_mw_closed(tmp_path: 
     picked_ids = [n.node_id for n in picked]
     assert "ROOT_STRONG_BSD" not in picked_ids
 
-    # Explicit human pin still overrides when intentionally requested
+    # Phase 1 kuralı: yalnız Strong'a ait hedef SABİTLENMİŞ OLSA BİLE Weak işçisine seçilmez.
+    # (Eski davranış: pin seçimi geçersiz kılıyordu — WEAK_BSD_PLAN.md Faz 1 madde 3 ile yasaklandı.)
     dag.pin_node("ROOT_STRONG_BSD", True)
-    picked_pinned = dag.acquire_open_nodes(count=1)
-    assert picked_pinned[0].node_id == "ROOT_STRONG_BSD"
+    sel = dag.select_targets(count=1, weak_bsd_only=True)
+    assert "ROOT_STRONG_BSD" not in [n.node_id for n in sel["nodes"]]
+    assert "ROOT_STRONG_BSD" not in sel["report"]["eligible"]
+    assert sel["report"]["excluded"]["ROOT_STRONG_BSD"]["reason"] == "strong-only"
 
 
 def test_idea_lab_multi_source_architectural_seed_log_and_no_truncation(tmp_path: Path) -> None:
@@ -2580,10 +2586,15 @@ def test_dag_higher_rank_focus_skips_classical_unless_pinned(tmp_path: Path) -> 
     assert "SEED_WEAK_BSD_GIVEN_CONT_ORDERONE" not in chosen_ids
     assert "SEED_WEAK_BSD_GIVEN_CONT_HIGHERORDERLER" in chosen_ids
 
-    # Reversibility 1: pinning a classical node selects it first even with higher_rank_focus=True
+    # Faz 1.1: sabitleme yalnız uygun aday kümesinde SIRALAMAYI etkiler; klasik hedefi
+    # yüksek rank işçisine sokmaz (eski davranış: pin seçimi geçersiz kılıyordu).
     dag.pin_node("SEED_HASSE_WEIL_RAT", True)
-    pinned_first = dag.acquire_open_nodes(count=1, weak_bsd_only=True, higher_rank_focus=True)
-    assert pinned_first[0].node_id == "SEED_HASSE_WEIL_RAT"
+    pinned_hr = dag.select_targets(count=1, weak_bsd_only=True, higher_rank_focus=True)
+    assert "SEED_HASSE_WEIL_RAT" not in [n.node_id for n in pinned_hr["nodes"]]
+    assert pinned_hr["report"]["excluded"]["SEED_HASSE_WEIL_RAT"]["reason"] == "classical-node"
+    # Klasik işçi aynı sabitlenmiş hedefi alabilir.
+    pinned_cls = dag.select_targets(count=1, weak_bsd_only=True, classical_only=True)
+    assert pinned_cls["nodes"][0].node_id == "SEED_HASSE_WEIL_RAT"
     dag.pin_node("SEED_HASSE_WEIL_RAT", False)
 
     # Reversibility 2: higher_rank_focus=False allows classical nodes normally
@@ -2681,7 +2692,7 @@ def test_blueprint_engine_and_bottom_up_micro_ladder_priority(tmp_path: Path) ->
     )
     dag.nodes["ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP"] = BsdNode(
         node_id="ROOT_WEAK_BSD_DIRECT_STEP2_STEP2_FINITEMEROMORP",
-        parent_id="ROOT_WEAK_BSD_DIRECT_STEP2_STEP2",
+        parent_id="ROOT_WEAK_BSD_DIRECT",
         title="Pure analytic Taylor normal form",
         lean_type="∀ (L : ℂ → ℂ), Meromorphic L → meromorphicOrderAt L 1 ≠ ⊤ → True",
         depth=4,
@@ -3307,6 +3318,833 @@ def test_dashboard_supervisor_endpoint_and_state(tmp_path: Path) -> None:
     sup_body = r_sup.json()
     assert "history" in sup_body
     assert "health" in sup_body
+
+
+# ---------------------------------------------------------------------------
+# Faz 1 — Weak BSD kapsam seçicisi + tekrar sınırı (WEAK_BSD_PLAN.md)
+# ---------------------------------------------------------------------------
+def _legacy_candidate_ids(
+    dag: BSDProofDAG,
+    *,
+    higher_rank_focus: bool = False,
+    classical_only: bool = False,
+) -> list[str]:
+    """`1f9033c` baseline seçicisinin ADAY FİLTRESİ (sıralama hariç) — eski/yeni karşılaştırması için."""
+    from reinmann.experiments.bsd_proof_dag import _is_classical_known_node
+
+    opens = [n for n in dag.nodes.values() if n.status == "OPEN"]
+    if classical_only:
+        return [n.node_id for n in opens if _is_classical_known_node(n)]
+    non_strong = [n for n in opens if n.node_id != "ROOT_STRONG_BSD" or n.pinned]
+    if non_strong:
+        opens = non_strong
+    if higher_rank_focus:
+        non_classical = [n for n in opens if (not _is_classical_known_node(n)) or n.pinned]
+        if non_classical:
+            opens = non_classical
+    return [n.node_id for n in opens]
+
+
+def _seed_statement(node_id: str) -> str:
+    """Tohum DAG'ındaki düğümün güncel hedef ifadesi (imza varsayılanı bunu kullanır)."""
+    from reinmann.experiments.bsd_proof_dag import _default_nodes
+
+    for node in _default_nodes():
+        if node.node_id == node_id:
+            return node.lean_type
+    return "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], True"
+
+
+def _attempt_entry(
+    attempt_id: str,
+    node_id: str,
+    *,
+    body: str = "theorem t : True := trivial",
+    mode: str = "DIRECT_CLOSE",
+    method_basis: str = "normalized_proof_body",
+    statement: str | None = None,
+    error: str = "unknown identifier 'bsd_weak_rank_eq'",
+    error_count: int | None = 4,
+    worker_focus: str = "all",
+    verified_modules: list[str] | None = None,
+    is_full_attempt: bool = True,
+    non_mathematical_reason: str = "",
+    final_stage: str = "GATE_3_LAKE_BUILD",
+) -> dict[str, Any]:
+    """Faz 1.1 imza biçimi: `mode` gönderim biçimidir, `method` gönderilen ispat gövdesinin parmak izidir."""
+    from reinmann.experiments.bsd_proof_dag import proof_body_fingerprint, statement_digest
+
+    if statement is None:
+        statement = _seed_statement(node_id)
+    method = proof_body_fingerprint(body) if method_basis else ""
+    return {
+        "attempt_id": attempt_id,
+        "node_id": node_id,
+        "accepted": False,
+        "repeat_signature": {
+            "node_id": node_id,
+            "mode": mode,
+            "method": method,
+            "method_basis": method_basis,
+            "statement_summary": statement[:200],
+            "statement_digest": statement_digest(statement),
+            "final_stage": final_stage,
+            "essential_error": error,
+            "error_count": error_count,
+            "is_full_attempt": bool(is_full_attempt and method and method_basis),
+            "non_mathematical_reason": non_mathematical_reason,
+            "worker_focus": worker_focus,
+            "verified_modules": [] if verified_modules is None else verified_modules,
+        },
+    }
+
+
+def test_phase1_weak_worker_never_selects_pinned_strong_only_target(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    for nid in list(dag.node_order):
+        if nid != "ROOT_STRONG_BSD" and dag.nodes[nid].status == "OPEN":
+            dag.mark_closed(nid, "BSD.Verified.V_TEST", "t")
+    dag.pin_node("ROOT_STRONG_BSD", True)
+
+    sel = dag.select_targets(count=1, weak_bsd_only=True)
+    assert sel["nodes"] == []
+    assert sel["report"]["status"] == "NO_ELIGIBLE_TARGET"
+    assert sel["report"]["excluded"]["ROOT_STRONG_BSD"]["reason"] == "strong-only"
+    # Kök kapanışı DEĞİL: hedef hâlâ açık, başarı bildirilmiyor.
+    assert dag.nodes["ROOT_STRONG_BSD"].status == "OPEN"
+    assert dag.acquire_open_nodes(1) == []
+
+
+def test_phase1_both_weak_root_leaves_reachable_shared_leaf_once_and_reduction_keeps_root_open(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    shared_type = dag.nodes["SEED_WEAK_BSD_GIVEN_CONT"].lean_type
+
+    created = dag.mark_reduced(
+        "ROOT_WEAK_BSD_DIRECT",
+        reduction_theorem="BSD.Core.weak_of_continuation",
+        reduction_module="BSD.Core",
+        subgoals=[{"id": "S1", "title": "Shared continuation leaf", "lean_type": shared_type}],
+    )
+    assert created == []  # aynı ifade mevcut düğüme bağlandı (ortak yaprak)
+
+    scope = dag.weak_scope()
+    assert set(scope["roots"]) == {"ROOT_WEAK_BSD", "ROOT_WEAK_BSD_DIRECT"}
+    shared = scope["candidates"]["SEED_WEAK_BSD_GIVEN_CONT"]
+    assert shared["shared"] is True
+    assert "SEED_WEAK_BSD_GIVEN_CONT" in shared["path"]
+    assert list(scope["candidates"]).count("SEED_WEAK_BSD_GIVEN_CONT") == 1
+
+    # İndirgeme kabulü kökü kapatmaz.
+    assert dag.nodes["ROOT_WEAK_BSD_DIRECT"].status == "REDUCED"
+    sel = dag.select_targets(count=10, weak_bsd_only=True)
+    assert "SEED_WEAK_BSD_GIVEN_CONT" in sel["report"]["eligible"]
+    assert "SEED_HASSE_WEIL_RAT" in sel["report"]["eligible"]
+
+
+def test_phase1_support_role_unknown_linkage_and_worker_separation(tmp_path: Path) -> None:
+    from reinmann.experiments.bsd_proof_dag import BsdNode
+
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    scope = dag.weak_scope()
+    mw = scope["candidates"]["SEED_MORDELL_WEIL_RAT"]
+    assert mw["via"] == "support"
+    assert mw["serves"] == "ROOT_WEAK_BSD"
+    assert "finrank" in mw["support_reason"]
+    assert scope["excluded"]["SEED_MORDELL_WEIL_FINITE"]["reason"] == "strong-only"
+
+    dag.nodes["UNRELATED_TARGET"] = BsdNode(
+        node_id="UNRELATED_TARGET",
+        title="Unrelated target",
+        lean_type="True",
+        status="OPEN",
+        depth=1,
+    )
+    dag.node_order.append("UNRELATED_TARGET")
+    dag.save()
+
+    sel = dag.select_targets(count=10, weak_bsd_only=True)
+    assert "UNRELATED_TARGET" not in sel["report"]["eligible"]
+    assert sel["report"]["excluded"]["UNRELATED_TARGET"]["reason"] == "unknown-linkage"
+    assert "UNRELATED_TARGET" in dag.nodes  # silinmedi, yalnızca seçim dışı
+
+    cls = dag.select_targets(count=10, weak_bsd_only=True, classical_only=True, worker_focus="classical")
+    assert set(cls["report"]["eligible"]) == {"SEED_HASSE_WEIL_RAT", "SEED_MORDELL_WEIL_RAT"}
+
+    hr = dag.select_targets(count=10, weak_bsd_only=True, higher_rank_focus=True, worker_focus="higher_rank")
+    assert "SEED_HASSE_WEIL_RAT" not in hr["report"]["eligible"]
+    assert "SEED_MORDELL_WEIL_RAT" not in hr["report"]["eligible"]
+
+    # Yalnızca klasik hedef kalırsa yüksek rank işçisi klasik görev ALMAZ (eski kod düşüyordu).
+    dag.mark_closed("SEED_WEAK_BSD_GIVEN_CONT", "BSD.Verified.V_TEST", "t")
+    dag.mark_closed("ROOT_WEAK_BSD_DIRECT", "BSD.Verified.V_TEST", "t")
+    hr2 = dag.select_targets(count=1, weak_bsd_only=True, higher_rank_focus=True, worker_focus="higher_rank")
+    assert hr2["nodes"] == []
+    assert hr2["report"]["status"] == "NO_ELIGIBLE_TARGET"
+
+
+def test_phase1_repeat_limit_defers_other_leaf_and_never_blocks_single_leaf(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    dag.pin_node("SEED_HASSE_WEIL_RAT", True)
+    history = [_attempt_entry(f"PREV_{i}", "SEED_HASSE_WEIL_RAT", error_count=4) for i in range(3)]
+
+    sel = dag.select_targets(
+        count=1, weak_bsd_only=True, attempt_history=history, worker_focus="all", verified_modules=[]
+    )
+    assert sel["nodes"][0].node_id != "SEED_HASSE_WEIL_RAT"
+    assert [d["node_id"] for d in sel["report"]["deferred_repeat"]] == ["SEED_HASSE_WEIL_RAT"]
+
+    # Tek uygun yaprak varsa düğüm engellenmez/kapatılmaz; gerekçe tekrar kısıtını taşır.
+    for nid in ("SEED_WEAK_BSD_GIVEN_CONT", "ROOT_WEAK_BSD_DIRECT", "SEED_MORDELL_WEIL_RAT"):
+        dag.mark_closed(nid, "BSD.Verified.V_TEST", "t")
+    sel2 = dag.select_targets(
+        count=1, weak_bsd_only=True, attempt_history=history, worker_focus="all", verified_modules=[]
+    )
+    assert sel2["nodes"][0].node_id == "SEED_HASSE_WEIL_RAT"
+    assert sel2["report"]["deferred_repeat"] == []
+    assert "tekrar kısıtı" in sel2["report"]["rationale"]["SEED_HASSE_WEIL_RAT"]
+    assert dag.nodes["SEED_HASSE_WEIL_RAT"].status == "OPEN"
+
+
+def test_phase1_repeat_limit_reaches_model_prompt_and_journal_signature(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "goal_dag.json")
+    journal = BSDResearchJournal(tmp_path)
+    knowledge = BSDKnowledgeStore(uploads_dir=tmp_path / "uploads")
+    for i in range(3):
+        journal.record_attempt(_attempt_entry(f"PREV_{i}", "SEED_HASSE_WEIL_RAT", error_count=4))
+
+    prompts: list[str] = []
+
+    class Model:
+        model_id = "fake-primary"
+        family = "test"
+
+        def generate(self, req: Any) -> tuple[Extracted, Usage]:
+            prompts.append(req.prompt)
+            txt = (
+                "[IDEA]: Try a different route.\n"
+                "[MODE]: DIRECT_CLOSE\n"
+                "```lean\nimport Statement\nnamespace BSD.Verified.Mock\n"
+                "theorem t : True := trivial\nend BSD.Verified.Mock\n```"
+            )
+            return Extracted(ParseStatus.OK, raw=txt, cleaned=txt), Usage(
+                prompt_tokens=10, completion_tokens=10, served_model="fake-primary"
+            )
+
+    class Wall:
+        def build_context_summary(self) -> str:
+            return "=== MOCK CONTEXT ==="
+
+        def get_referenced_verified_definitions(self, *_a: Any, **_kw: Any) -> str:
+            return ""
+
+        def verified_modules(self) -> list[str]:
+            return []
+
+        def submit_dag_direct_close(self, lean_code: str, **kwargs: Any) -> WallSubmissionResult:
+            return WallSubmissionResult(
+                accepted=False,
+                stage_reached="GATE_3_LAKE_BUILD",
+                rejection_code="LEAN_COMPILE_ERROR",
+                rejection_detail="BSD/Cand.lean:12:4: error: unknown identifier 'bsd_weak_rank_eq'",
+            )
+
+    explorer = BSDZeroEscapeExplorer(Wall(), dag, journal, knowledge)  # type: ignore[arg-type]
+    explorer.run_node_attempt(
+        Model(),
+        attempt_id="NEW_1",
+        node_id="SEED_HASSE_WEIL_RAT",
+        max_turns=1,
+        worker_focus="all",
+    )
+
+    assert prompts, "model çağrısı yapılmadı"
+    assert "REPEAT LIMIT ACTIVE" in prompts[0]
+    assert "PREV_0, PREV_1, PREV_2" in prompts[0]
+    assert "unknown identifier 'bsd_weak_rank_eq'" in prompts[0]
+    assert "DIRECT_CLOSE" in prompts[0]
+    assert "MUST change the method" in prompts[0]
+
+    entry = journal.load_attempts(limit=0)[-1]
+    sig = entry["repeat_signature"]
+    assert sig["is_full_attempt"] is True
+    assert sig["mode"] == "DIRECT_CLOSE"
+    assert sig["method_basis"] == "normalized_proof_body"
+    assert sig["method"] and sig["method"] != "DIRECT_CLOSE"
+    assert sig["statement_digest"]
+    assert sig["final_stage"] == "GATE_3_LAKE_BUILD"
+    assert sig["essential_error"] == "unknown identifier 'bsd_weak_rank_eq'"
+    assert sig["error_count"] == 1
+    assert entry["repeat_limit_active"] is True
+
+
+def test_phase1_repeat_limit_has_no_false_blocking(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    err = "unknown identifier 'bsd_weak_rank_eq'"
+
+    decreasing = [_attempt_entry(f"D{i}", nid, error_count=c) for i, c in enumerate((5, 4, 3))]
+    assert dag.compute_repeat_constraints(decreasing, worker_focus="all", verified_modules=[]) == {}
+
+    different_lemma = [
+        _attempt_entry("L0", nid, error=err),
+        _attempt_entry("L1", nid, error="unknown identifier 'hasse_weil_continuation'"),
+        _attempt_entry("L2", nid, error=err),
+    ]
+    assert dag.compute_repeat_constraints(different_lemma, worker_focus="all", verified_modules=[]) == {}
+
+    network = [
+        _attempt_entry(
+            f"N{i}",
+            nid,
+            error="",
+            error_count=None,
+            is_full_attempt=False,
+            non_mathematical_reason="NO_WALL_SUBMISSION",
+        )
+        for i in range(3)
+    ]
+    assert dag.compute_repeat_constraints(network, worker_focus="all", verified_modules=[]) == {}
+
+    legacy = [{"attempt_id": f"O{i}", "node_id": nid, "accepted": False} for i in range(5)]
+    assert dag.compute_repeat_constraints(legacy, worker_focus="all", verified_modules=[]) == {}
+
+    streak = [_attempt_entry(f"S{i}", nid, error_count=4) for i in range(3)]
+    # Doğrulanmış modül bilgisi bilinmiyorsa yanlış engelleme yapılmaz.
+    assert dag.compute_repeat_constraints(streak, worker_focus="all", verified_modules=None) == {}
+    # Farklı işçi odaklı kayıtlar başka işçiyi bağlamaz.
+    assert dag.compute_repeat_constraints(streak, worker_focus="higher_rank", verified_modules=[]) == {}
+    assert nid in dag.compute_repeat_constraints(streak, worker_focus="all", verified_modules=[])
+    # İlgili yeni doğrulanmış lemma gelirse kısıt kalkar.
+    relevant_module = dag.nodes["ROOT_WEAK_BSD"].reduction_module
+    assert relevant_module
+    assert dag.compute_repeat_constraints(streak, worker_focus="all", verified_modules=[relevant_module]) == {}
+
+
+def test_phase1_repeat_state_survives_restart(tmp_path: Path) -> None:
+    dag_path = tmp_path / "goal_dag.json"
+    dag = BSDProofDAG(dag_path)
+    journal = BSDResearchJournal(tmp_path)
+    for i in range(3):
+        journal.record_attempt(_attempt_entry(f"R{i}", "SEED_HASSE_WEIL_RAT", error_count=4))
+
+    before = dag.compute_repeat_constraints(
+        journal.load_attempts(limit=0), worker_focus="all", verified_modules=[]
+    )
+    assert "SEED_HASSE_WEIL_RAT" in before
+
+    dag2 = BSDProofDAG(dag_path)
+    journal2 = BSDResearchJournal(tmp_path)
+    after = dag2.compute_repeat_constraints(
+        journal2.load_attempts(limit=0), worker_focus="all", verified_modules=[]
+    )
+    assert after == before
+
+
+def test_phase1_candidate_comparison_on_temp_copy_of_live_dag(tmp_path: Path) -> None:
+    import hashlib
+    import shutil
+
+    live = Path(__file__).resolve().parents[1] / "reports" / "bsd_dag" / "goal_dag.json"
+    if not live.exists():
+        pytest.skip("canlı DAG dosyası yok")
+    before = hashlib.sha256(live.read_bytes()).hexdigest()
+
+    copy_path = tmp_path / "goal_dag.json"
+    shutil.copy2(live, copy_path)
+    dag = BSDProofDAG(copy_path)
+
+    scope = dag.weak_scope()
+    opens = {n.node_id for n in dag.nodes.values() if n.status == "OPEN"}
+    assert opens == set(scope["candidates"]) | set(scope["excluded"])
+
+    for label, kwargs in (
+        ("ALL_WEAK", {}),
+        ("RANK>=2", {"higher_rank_focus": True}),
+        ("CLASSICAL", {"classical_only": True}),
+    ):
+        old = _legacy_candidate_ids(dag, **kwargs)
+        new = dag.select_targets(count=len(opens), weak_bsd_only=True, **kwargs)["report"]["eligible"]
+        print(f"[{label}] eski={sorted(old)}")
+        print(f"[{label}] yeni={sorted(new)}")
+        print(f"[{label}] dislanan={ {k: v['reason'] for k, v in scope['excluded'].items()} }")
+        assert set(new) <= set(scope["candidates"])
+        assert "ROOT_STRONG_BSD" not in new
+
+    after = hashlib.sha256(live.read_bytes()).hexdigest()
+    assert before == after  # canlı DAG'a yazılmadı
+
+
+# ---------------------------------------------------------------------------
+# Faz 1.1 — yöntem kanıtı, ilk tanı gövdesi, seri mantığı, işçi ayrımı
+# ---------------------------------------------------------------------------
+def _faz11_diag(line: int, given: str, expected: str, path: str = "C:\\tmp\\Cand.lean") -> str:
+    return (
+        f"{path}:{line}:2: error: Type mismatch\n"
+        "  foo\n"
+        "has type\n"
+        f"  {given}\n"
+        "but is expected to have type\n"
+        f"  {expected}\n"
+    )
+
+
+def test_faz11_essential_error_uses_first_diagnostic_body_and_keeps_types() -> None:
+    from reinmann.experiments.bsd_proof_dag import normalize_first_lean_error
+
+    diag = _faz11_diag(44, "ℕ", "ℤ") + "C:\\tmp\\Cand.lean:90:1: error: unsolved goals\n  goal\n"
+    out = normalize_first_lean_error(diag)
+    assert "ℕ" in out and "ℤ" in out
+    assert "unsolved goals" not in out  # sonraki tanıya geçilmez
+    assert "Cand.lean" not in out
+    assert ":44:2" not in out
+
+
+def test_faz11_same_header_different_types_do_not_match_and_same_types_elsewhere_match() -> None:
+    from reinmann.experiments.bsd_proof_dag import normalize_first_lean_error
+
+    a = normalize_first_lean_error(_faz11_diag(44, "ℕ", "ℤ"))
+    b = normalize_first_lean_error(_faz11_diag(44, "ℚ", "ℤ"))
+    c = normalize_first_lean_error(_faz11_diag(7, "ℕ", "ℤ", path="D:\\other\\Cand2.lean"))
+    assert a and b
+    assert a != b
+    assert a == c
+
+
+def test_faz11_bare_type_mismatch_header_is_not_enough_information() -> None:
+    from reinmann.experiments.bsd_proof_dag import normalize_first_lean_error
+
+    assert normalize_first_lean_error("Cand.lean:1:1: error: Type mismatch\n") == ""
+    assert normalize_first_lean_error("Cand.lean:1:1: error: Type mismatch\n\n") == ""
+
+
+def test_faz11_same_mode_and_error_with_different_proof_bodies_do_not_constrain(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    hist = [
+        _attempt_entry("A0", nid, body="theorem t : True := trivial"),
+        _attempt_entry("A1", nid, body="theorem t : True := by decide"),
+        _attempt_entry("A2", nid, body="theorem t : True := by simp"),
+    ]
+    assert {e["repeat_signature"]["mode"] for e in hist} == {"DIRECT_CLOSE"}
+    assert dag.compute_repeat_constraints(hist, worker_focus="all", verified_modules=[]) == {}
+
+
+def test_faz11_identical_proof_body_three_times_constrains(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    hist = [_attempt_entry(f"A{i}", nid, body="theorem t : True := trivial") for i in range(3)]
+    assert nid in dag.compute_repeat_constraints(hist, worker_focus="all", verified_modules=[])
+
+
+def test_faz11_legacy_mode_only_signatures_are_not_method_evidence(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    legacy = []
+    for i in range(3):
+        entry = _attempt_entry(f"L{i}", nid)
+        entry["repeat_signature"]["method"] = "DIRECT_CLOSE"  # yalnız mod
+        entry["repeat_signature"]["method_basis"] = ""
+        legacy.append(entry)
+    assert dag.compute_repeat_constraints(legacy, worker_focus="all", verified_modules=[]) == {}
+
+
+def test_faz11_improvement_restarts_the_series(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    for counts, expect in (((3, 2, 3), False), ((2, 4, 3), False), ((2, 2, 2), True)):
+        hist = [_attempt_entry(f"S{i}", nid, error_count=c) for i, c in enumerate(counts)]
+        cons = dag.compute_repeat_constraints(hist, worker_focus="all", verified_modules=[])
+        assert (nid in cons) is expect, counts
+
+
+def test_faz11_statement_change_invalidates_old_series(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    s1 = dag.nodes[nid].lean_type
+    s2 = f"{s1} ∧ True"
+    changed = [
+        _attempt_entry("A0", nid, statement=s1),
+        _attempt_entry("A1", nid, statement=s2),
+        _attempt_entry("A2", nid, statement=s2),
+    ]
+    assert dag.compute_repeat_constraints(changed, worker_focus="all", verified_modules=[]) == {}
+    same = [_attempt_entry(f"B{i}", nid, statement=s1) for i in range(3)]
+    assert nid in dag.compute_repeat_constraints(same, worker_focus="all", verified_modules=[])
+
+
+def test_faz11_missing_method_attempt_does_not_merge_two_series(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+    without_method = _attempt_entry("MID", nid, method_basis="")
+    without_method["repeat_signature"]["is_full_attempt"] = False
+    hist = [
+        _attempt_entry("A0", nid),
+        _attempt_entry("A1", nid),
+        without_method,
+        _attempt_entry("B0", nid),
+        _attempt_entry("B1", nid),
+    ]
+    assert dag.compute_repeat_constraints(hist, worker_focus="all", verified_modules=[]) == {}
+
+
+def test_faz11_provider_error_is_not_a_mathematical_attempt(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    nid = "SEED_HASSE_WEIL_RAT"
+
+    provider_sig = _attempt_entry("P0", nid, is_full_attempt=False, non_mathematical_reason="PROVIDER_ERROR")
+    hist = [
+        _attempt_entry("A0", nid),
+        provider_sig,
+        _attempt_entry("A1", nid),
+        _attempt_entry("A2", nid),
+    ]
+    assert nid in dag.compute_repeat_constraints(hist, worker_focus="all", verified_modules=[])
+
+    only_provider = [
+        {"attempt_id": f"Q{i}", "node_id": nid, "accepted": False, "rejection_code": "PROVIDER_ERROR"}
+        for i in range(4)
+    ]
+    assert dag.compute_repeat_constraints(only_provider, worker_focus="all", verified_modules=[]) == {}
+
+
+def test_faz11_pinned_classical_target_is_not_offered_to_higher_rank_worker(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    for nid in ("SEED_WEAK_BSD_GIVEN_CONT", "ROOT_WEAK_BSD_DIRECT"):
+        dag.mark_closed(nid, "BSD.Verified.V_TEST", "t")
+    dag.pin_node("SEED_HASSE_WEIL_RAT", True)
+
+    hr = dag.select_targets(count=1, weak_bsd_only=True, higher_rank_focus=True)
+    assert hr["nodes"] == []
+    assert hr["report"]["status"] == "NO_ELIGIBLE_TARGET"
+    assert hr["report"]["excluded"]["SEED_HASSE_WEIL_RAT"]["reason"] == "classical-node"
+
+    cls = dag.select_targets(count=1, weak_bsd_only=True, classical_only=True)
+    assert cls["nodes"][0].node_id == "SEED_HASSE_WEIL_RAT"
+
+
+def test_faz11_worker_candidate_sets_are_disjoint(tmp_path: Path) -> None:
+    dag = BSDProofDAG(tmp_path / "dag.json")
+    hr = set(dag.select_targets(count=50, weak_bsd_only=True, higher_rank_focus=True)["report"]["eligible"])
+    cls = set(dag.select_targets(count=50, weak_bsd_only=True, classical_only=True)["report"]["eligible"])
+    assert hr and cls
+    assert hr & cls == set()
+
+
+def test_faz11_real_runner_chain_repeat_prompt_and_no_false_deferral(tmp_path: Path) -> None:
+    import importlib.util
+
+    ams_root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "run_bsd_research_faz11", ams_root / "scripts" / "run_bsd_research.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    from reinmann.experiments.bsd_literature_scout import BSDLiteratureScout
+
+    diag = _faz11_diag(12, "ℕ", "ℤ")
+
+    class OfflineScout(BSDLiteratureScout):
+        """Ağ çağrısı yapmaz; gerçek sınıfın geri kalanı aynen çalışır."""
+
+        def _http_get_text(self, url: str) -> str:
+            raise RuntimeError("offline test")
+
+    class FakeWall:
+        def __init__(self, lean_dir: Path | None = None, reports_dir: Path | None = None) -> None:
+            self.lean_dir = lean_dir
+            self.reports_dir = reports_dir
+
+        def purge_sanity_test_artifacts(self) -> list[str]:
+            return []
+
+        def ensure_initialized(self) -> None:
+            return None
+
+        def verified_modules(self) -> list[str]:
+            return []
+
+        def existing_verified_namespaces(self) -> set[str]:
+            return set()
+
+        def build_context_summary(self) -> str:
+            return "=== MOCK CONTEXT ==="
+
+        def get_referenced_verified_definitions(self, *_a: Any, **_kw: Any) -> str:
+            return ""
+
+        def submit_dag_direct_close(self, lean_code: str, **kwargs: Any) -> WallSubmissionResult:
+            return WallSubmissionResult(
+                accepted=False,
+                stage_reached="GATE_3_LAKE_BUILD",
+                rejection_code="LEAN_COMPILE_ERROR",
+                rejection_detail=diag,
+            )
+
+        def submit_dag_verified_reduction(self, lean_code: str, **kwargs: Any) -> WallSubmissionResult:
+            return WallSubmissionResult(
+                accepted=False,
+                stage_reached="GATE_3_LAKE_BUILD",
+                rejection_code="LEAN_COMPILE_ERROR",
+                rejection_detail=diag,
+            )
+
+    mod.BSDKernelSubmissionWall = FakeWall  # type: ignore[assignment]
+    mod.BSDLiteratureScout = OfflineScout  # type: ignore[assignment]
+
+    def _make_model(body_for_prompt: Any) -> Any:
+        class FakeModel:
+            model_id = "fake-faz11"
+            family = "test"
+
+            def __init__(self) -> None:
+                self.prompts: list[str] = []
+                self.namespaces: list[str] = []
+
+            def generate(self, req: Any) -> tuple[Extracted, Usage]:
+                self.prompts.append(req.prompt)
+                # Faz 1.2: model her dalgada promptta istenen (her denemede değişen) ad alanını kullanır.
+                blob = f"{getattr(req, 'system', '') or ''}\n{req.prompt}"
+                m = re.search(r"namespace\s+(BSD\.Verified\.[A-Za-z0-9_]+)", blob)
+                ns = m.group(1) if m else "BSD.Verified.Mock"
+                self.namespaces.append(ns)
+                body = body_for_prompt(req.prompt)
+                txt = (
+                    "[IDEA]: deneme\n"
+                    "[MODE]: DIRECT_CLOSE\n"
+                    "```lean\nimport Statement\n"
+                    f"namespace {ns}\n{body}\nend {ns}\n```"
+                )
+                return Extracted(ParseStatus.OK, raw=txt, cleaned=txt), Usage(
+                    prompt_tokens=10, completion_tokens=10, served_model="fake-faz11"
+                )
+
+        return FakeModel()
+
+    def _run(name: str, *, body_for_prompt: Any, waves: int, close_nodes: tuple[str, ...] = (), pin: str = "") -> Any:
+        base = tmp_path / name
+        reports = base / "reports"
+        runner = base / "runner"
+        uploads = base / "uploads"
+        lean = base / "lean"
+        (lean / "BSD" / "Verified").mkdir(parents=True, exist_ok=True)
+        (lean / "BSD" / "Candidates").mkdir(parents=True, exist_ok=True)
+        reports.mkdir(parents=True, exist_ok=True)
+        (reports / "runner_config.json").write_text(
+            json.dumps({"wave_pause_s": 0, "max_turns": 1, "higher_rank_focus": False}), encoding="utf-8"
+        )
+        dag = BSDProofDAG(reports / "goal_dag.json")
+        for nid in close_nodes:
+            dag.mark_closed(nid, "BSD.Verified.V_TEST", "t")
+        if pin:
+            dag.pin_node(pin, True)
+        model = _make_model(body_for_prompt)
+        out = mod.run_bsd_research_loop(
+            max_waves=waves,
+            lean_dir=lean,
+            reports_dir=reports,
+            runner_dir=runner,
+            uploads_dir=uploads,
+            model_override=model,
+            repair_model_override=model,
+            referee_model_override=model,
+            max_turns_override=1,
+            focus_mode="classical",
+        )
+        entries = BSDResearchJournal(reports).load_attempts(limit=0)
+        return out, entries, model.prompts, model.namespaces
+
+    # (1) Aynı gövde üç kez → dördüncü dalgada alternatif yaprak seçilir.
+    _out_a, entries_a, _prompts_a, namespaces_a = _run(
+        "same_body",
+        body_for_prompt=lambda _p: "theorem t : True := trivial",
+        waves=4,
+        pin="SEED_HASSE_WEIL_RAT",
+    )
+    ids_a = [e["node_id"] for e in entries_a]
+    assert len(entries_a) == 4, ids_a
+    # Model her dalgada promptta istenen, her denemede değişen ad alanını gerçekten kullandı.
+    assert all(ns.startswith("BSD.Verified.Attempt_") for ns in namespaces_a), namespaces_a
+    assert len(set(namespaces_a)) >= 3, namespaces_a
+    assert ids_a[:3] == ["SEED_HASSE_WEIL_RAT"] * 3
+    assert ids_a[3] != "SEED_HASSE_WEIL_RAT"
+    assert all(e["repeat_signature"]["method_basis"] == "normalized_proof_body" for e in entries_a)
+    assert all(e["repeat_signature"]["mode"] == "DIRECT_CLOSE" for e in entries_a)
+    # Aynı ispat gövdesi, farklı sistem ad alanlarına rağmen aynı yöntem özetini verir.
+    assert len({e["repeat_signature"]["method"] for e in entries_a[:3]}) == 1
+
+    # (2) Tek hedef → hedef seçilmeye devam eder, sonraki prompt değişir.
+    _out_b, entries_b, prompts_b, _namespaces_b = _run(
+        "single_leaf",
+        body_for_prompt=lambda _p: "theorem t : True := trivial",
+        waves=4,
+        close_nodes=("SEED_MORDELL_WEIL_RAT",),
+        pin="SEED_HASSE_WEIL_RAT",
+    )
+    assert [e["node_id"] for e in entries_b] == ["SEED_HASSE_WEIL_RAT"] * 4
+    assert entries_b[0]["repeat_limit_active"] is False
+    assert entries_b[3]["repeat_limit_active"] is True
+    assert "REPEAT LIMIT ACTIVE" not in prompts_b[0]
+    assert "REPEAT LIMIT ACTIVE" in prompts_b[-1]
+
+    # (3) Farklı ispat gövdeleri → yanlış erteleme yok.
+    distinct_bodies = [
+        "theorem t : True := trivial",
+        "theorem t : True := by decide",
+        "theorem t : True := by simp",
+        "theorem t : True := by omega",
+        "theorem t : True := by exact trivial",
+    ]
+    call_counter = {"n": 0}
+
+    def _next_distinct_body(_p: Any) -> str:
+        body = distinct_bodies[call_counter["n"] % len(distinct_bodies)]
+        call_counter["n"] += 1
+        return body
+
+    _out_c, entries_c, _prompts_c, _namespaces_c = _run(
+        "different_bodies",
+        body_for_prompt=_next_distinct_body,
+        waves=4,
+        pin="SEED_HASSE_WEIL_RAT",
+    )
+    assert [e["node_id"] for e in entries_c] == ["SEED_HASSE_WEIL_RAT"] * 4
+    assert all(e["repeat_limit_active"] is False for e in entries_c)
+
+
+def test_faz12_proof_body_fingerprint_ignores_system_namespace_and_attempt_id() -> None:
+    from reinmann.experiments.bsd_proof_dag import proof_body_fingerprint
+
+    ns1, aid1 = "BSD.Verified.Attempt_BSD_W0001_A00001", "BSD_W0001_A00001"
+    ns2, aid2 = "BSD.Verified.Attempt_BSD_W0002_A00002", "BSD_W0002_A00002"
+
+    def _fp(code: str, ns: str, aid: str) -> str:
+        return proof_body_fingerprint(code, attempt_namespace=ns, attempt_id=aid)
+
+    same1 = f"import Statement\nnamespace {ns1}\ntheorem t : True := trivial\nend {ns1}\n"
+    same2 = f"import Statement\nnamespace {ns2}\ntheorem t : True := trivial\nend {ns2}\n"
+    assert _fp(same1, ns1, aid1)
+    assert _fp(same1, ns1, aid1) == _fp(same2, ns2, aid2)
+
+    # Farklı ispat içeriği → farklı özet.
+    different_body = f"import Statement\nnamespace {ns1}\ntheorem t : True := by decide\nend {ns1}\n"
+    assert _fp(different_body, ns1, aid1) != _fp(same1, ns1, aid1)
+
+    # Gerçek lemma referansları ve hipotezler korunur.
+    ref_a = (
+        f"namespace {ns1}\ntheorem t (h : HasseWeil.HasMeromorphicContinuation E L) "
+        f": True := h.elim\nend {ns1}\n"
+    )
+    ref_b = (
+        f"namespace {ns1}\ntheorem t (h : HasseWeil.HasAnalyticContinuation E L) "
+        f": True := h.elim\nend {ns1}\n"
+    )
+    assert _fp(ref_a, ns1, aid1) != _fp(ref_b, ns1, aid1)
+
+    # Deneme kimliğini taşıyan geçici ana teorem adı kararlılaşır.
+    tmp_a = f"namespace {ns1}\ntheorem main_{aid1} : True := trivial\nend {ns1}\n"
+    tmp_b = f"namespace {ns2}\ntheorem main_{aid2} : True := trivial\nend {ns2}\n"
+    assert _fp(tmp_a, ns1, aid1) == _fp(tmp_b, ns2, aid2)
+
+    # Sistem tarafından üretilmeyen ad alanı ve teorem adı eşitlik sayılmaz.
+    other_a = "import Statement\nnamespace BSD.Verified.Mock\ntheorem alpha : True := trivial\nend BSD.Verified.Mock\n"
+    other_b = "import Statement\nnamespace BSD.Verified.Other\ntheorem beta : True := trivial\nend BSD.Verified.Other\n"
+    assert _fp(other_a, ns1, aid1) != _fp(other_b, ns1, aid1)
+
+
+def test_faz12_statement_change_drops_old_constraint_without_new_attempt(tmp_path: Path) -> None:
+    nid = "SEED_HASSE_WEIL_RAT"
+
+    class Model:
+        model_id = "fake-faz12"
+        family = "test"
+
+        def __init__(self) -> None:
+            self.prompts: list[str] = []
+
+        def generate(self, req: Any) -> tuple[Extracted, Usage]:
+            self.prompts.append(req.prompt)
+            txt = (
+                "[IDEA]: deneme\n"
+                "[MODE]: DIRECT_CLOSE\n"
+                "```lean\nimport Statement\nnamespace BSD.Verified.Mock\n"
+                "theorem t : True := trivial\nend BSD.Verified.Mock\n```"
+            )
+            return Extracted(ParseStatus.OK, raw=txt, cleaned=txt), Usage(
+                prompt_tokens=10, completion_tokens=10, served_model="fake-faz12"
+            )
+
+    class Wall:
+        def build_context_summary(self, compact: bool = False) -> str:
+            return "=== MOCK CONTEXT ==="
+
+        def get_referenced_verified_definitions(self, *_a: Any, **_kw: Any) -> str:
+            return ""
+
+        def verified_modules(self) -> list[str]:
+            return []
+
+        def submit_dag_direct_close(self, lean_code: str, **kwargs: Any) -> WallSubmissionResult:
+            return WallSubmissionResult(
+                accepted=False,
+                stage_reached="GATE_3_LAKE_BUILD",
+                rejection_code="LEAN_COMPILE_ERROR",
+                rejection_detail="BSD/Cand.lean:12:4: error: unknown identifier 'bsd_weak_rank_eq'",
+            )
+
+    def _prepare(name: str) -> tuple[Path, BSDProofDAG, BSDResearchJournal, Any]:
+        base = tmp_path / name
+        base.mkdir(parents=True, exist_ok=True)
+        dag_path = base / "goal_dag.json"
+        dag = BSDProofDAG(dag_path)
+        journal = BSDResearchJournal(base)
+        knowledge = BSDKnowledgeStore(uploads_dir=base / "uploads")
+        statement = dag.nodes[nid].lean_type
+        for i in range(3):
+            journal.record_attempt(
+                _attempt_entry(f"PREV_{i}", nid, statement=statement, error_count=4)
+            )
+        return dag_path, dag, journal, knowledge
+
+    # (1) Değişmemiş hedefte yeniden başlatma kısıtı korur.
+    dag_path_a, _dag_a, journal_a, knowledge_a = _prepare("unchanged")
+    restarted = BSDProofDAG(dag_path_a)
+    history_a = journal_a.load_attempts(limit=0)
+    assert nid in restarted.compute_repeat_constraints(
+        history_a, worker_focus="all", verified_modules=[]
+    )
+    model_a = Model()
+    explorer_a = BSDZeroEscapeExplorer(Wall(), restarted, journal_a, knowledge_a)  # type: ignore[arg-type]
+    explorer_a.run_node_attempt(model_a, attempt_id="CTRL_1", node_id=nid, max_turns=1, worker_focus="all")
+    assert model_a.prompts and "REPEAT LIMIT ACTIVE" in model_a.prompts[0]
+
+    # (2) Hedef ifadesi değişir ve yeniden yüklenir → yeni deneme olmadan eski kısıt düşer.
+    dag_path_b, dag_b, journal_b, knowledge_b = _prepare("changed")
+    dag_b.nodes[nid].lean_type = f"{dag_b.nodes[nid].lean_type} ∧ True"
+    dag_b.save()
+    reloaded = BSDProofDAG(dag_path_b)
+    assert reloaded.nodes[nid].lean_type.endswith("∧ True")
+    history_b = journal_b.load_attempts(limit=0)
+    assert reloaded.compute_repeat_constraints(
+        history_b, worker_focus="all", verified_modules=[]
+    ) == {}
+
+    reloaded.pin_node(nid, True)
+    sel = reloaded.select_targets(
+        count=1,
+        weak_bsd_only=True,
+        attempt_history=history_b,
+        worker_focus="all",
+        verified_modules=[],
+    )
+    assert sel["nodes"][0].node_id == nid
+    assert sel["report"]["deferred_repeat"] == []
+
+    model_b = Model()
+    explorer_b = BSDZeroEscapeExplorer(Wall(), reloaded, journal_b, knowledge_b)  # type: ignore[arg-type]
+    explorer_b.run_node_attempt(model_b, attempt_id="CHG_1", node_id=nid, max_turns=1, worker_focus="all")
+    assert model_b.prompts and "REPEAT LIMIT ACTIVE" not in model_b.prompts[0]
 
 
 

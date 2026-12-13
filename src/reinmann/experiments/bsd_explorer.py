@@ -28,7 +28,14 @@ from reinmann.experiments.bsd_idea_lab import BSDIdeaLab
 from reinmann.experiments.bsd_kernel_engine import BSDKernelSubmissionWall
 from reinmann.experiments.bsd_literature_scout import BSDLiteratureScout
 from reinmann.experiments.bsd_mathlib_search import BSDMathlibSearch
-from reinmann.experiments.bsd_proof_dag import BSDProofDAG, BsdNode
+from reinmann.experiments.bsd_proof_dag import (
+    MATHEMATICAL_VERIFICATION_STAGES,
+    BSDProofDAG,
+    BsdNode,
+    normalize_first_lean_error,
+    proof_body_fingerprint,
+    statement_digest,
+)
 from reinmann.experiments.p_vs_np_v6_kernel_engine import (
     WallSubmissionResult,
     _extract_tagged_block,
@@ -534,12 +541,24 @@ class BSDZeroEscapeExplorer:
         repair_model: Any = None,
         referee_model: Any = None,
         on_progress: Any = None,
+        worker_focus: str = "",
     ) -> dict[str, Any]:
         t0 = time.perf_counter()
         self.dag.reload()
         node = self.dag.get_node(node_id)
         if node is None:
             raise KeyError(f"Unknown BSD DAG node: {node_id}")
+
+        try:
+            verified_modules_now = sorted(str(m) for m in (self.wall.verified_modules() or []))
+        except Exception:
+            verified_modules_now = None
+        repeat_constraints = self.dag.compute_repeat_constraints(
+            self.journal.load_attempts(limit=0),
+            worker_focus=worker_focus,
+            verified_modules=verified_modules_now,
+        )
+        active_repeat = repeat_constraints.get(node_id)
 
         allow_reduction = self.dag.allow_reduction_for_node(node_id)
         ancestor_types = self.dag.ancestor_types(node_id)
@@ -823,6 +842,22 @@ class BSDZeroEscapeExplorer:
             "total_base": 0,
         }
         self.last_prompt_diagnostics = prompt_block_sizes
+        repeat_block = ""
+        if active_repeat:
+            repeat_block = (
+                "\n=== REPEAT LIMIT ACTIVE ON THIS TARGET (same normalized proof body, same essential "
+                "error, no error-count decrease across 3 consecutive full attempts) ===\n"
+                f"Previous attempts: {', '.join(active_repeat.get('attempt_ids') or [])}\n"
+                f"Submission mode already used: `{active_repeat.get('mode')}`\n"
+                f"Proof approach already tried ({active_repeat.get('method_basis')}): "
+                f"`{active_repeat.get('method')}`\n"
+                f"Normalized first essential Lean error: {active_repeat.get('essential_error')}\n"
+                f"Error count: first={active_repeat.get('error_count_first')} "
+                f"last={active_repeat.get('error_count_last')}\n"
+                "You MUST change the method/strategy: re-sending the same draft or the same proof "
+                "route is not acceptable. Explicitly state in `[IDEA]` how the new approach differs "
+                "from the one above and why it addresses that exact error.\n"
+            )
         base_prompt = (
             f"[ATTEMPT_ID]: {attempt_id}\n"
             f"[NODE_ID]: {node.node_id}\n"
@@ -836,6 +871,7 @@ class BSDZeroEscapeExplorer:
             f"{ref_defs_section}"
             f"{mathlib_hints_section}"
             f"{draft_block}\n"
+            f"{repeat_block}"
             f"=== RECENT RESEARCH JOURNAL ===\n{hist_notes}\n\n"
             f"Work rigorously on locked BSD node `{node.node_id}` now:"
         )
@@ -849,7 +885,9 @@ class BSDZeroEscapeExplorer:
         c_toks = 0
         served_model = str(getattr(model, "model_id", "") or "")
         last_res: WallSubmissionResult | None = None
+        last_gate_mode = ""
         last_lean_code = ""
+        last_submitted_lean_code = ""
         last_idea = ""
         last_rh_bridge = ""
         last_user_docs = ""
@@ -1316,6 +1354,7 @@ class BSDZeroEscapeExplorer:
                             claimed_target=f"REDUCTION:{node.node_id}",
                         )
                     else:
+                        last_submitted_lean_code = lean_code
                         wall_res = self.wall.submit_dag_verified_reduction(
                             lean_code,
                             node_id=node.node_id,
@@ -1325,6 +1364,7 @@ class BSDZeroEscapeExplorer:
                             stem_hint=f"{attempt_id}_T{turn}",
                         )
             else:
+                last_submitted_lean_code = lean_code
                 wall_res = self.wall.submit_dag_direct_close(
                     lean_code,
                     node_id=node.node_id,
@@ -1335,6 +1375,7 @@ class BSDZeroEscapeExplorer:
                 )
 
             last_res = wall_res
+            last_gate_mode = mode_choice
             if on_progress:
                 verdict = "ACCEPTED" if wall_res.accepted else f"REJECTED:{wall_res.rejection_code or wall_res.stage_reached}"
                 on_progress(f"{attempt_id} ({node.node_id}) Turn {turn}/{max_turns} VERIFIED ({verdict})")
@@ -1594,6 +1635,56 @@ class BSDZeroEscapeExplorer:
                 lesson=lesson_text,
             )
 
+        final_stage = last_res.stage_reached if last_res else (
+            turn_history[-1].get("stage", "NO_LEAN_SUBMISSION") if turn_history else "NO_LEAN_SUBMISSION"
+        )
+        final_diag = ""
+        if last_res is not None:
+            final_diag = str(last_res.rejection_detail or last_res.lean_output or "")
+        essential_error = ""
+        error_count: int | None = None
+        non_mathematical_reason = ""
+        if last_res is None:
+            non_mathematical_reason = "NO_WALL_SUBMISSION"
+        elif last_res.accepted:
+            non_mathematical_reason = "ACCEPTED"
+        elif final_stage not in MATHEMATICAL_VERIFICATION_STAGES:
+            non_mathematical_reason = f"NON_MATHEMATICAL_STAGE:{final_stage}"
+        else:
+            essential_error = normalize_first_lean_error(final_diag)
+            if not essential_error:
+                non_mathematical_reason = "NO_LEAN_ERROR_FOUND"
+            else:
+                error_count = _count_lean_errors(final_diag)
+        submitted_body_fingerprint = proof_body_fingerprint(
+            last_submitted_lean_code,
+            attempt_namespace=safe_ns,
+            attempt_id=attempt_id,
+        )
+        node_statement_digest = statement_digest(node.lean_type)
+        method_basis = "normalized_proof_body" if submitted_body_fingerprint else ""
+        repeat_signature = {
+            "node_id": node.node_id,
+            "statement_summary": re.sub(r"\s+", " ", (node.lean_type or "").strip())[:200],
+            "statement_digest": node_statement_digest,
+            "mode": last_gate_mode,
+            "method": submitted_body_fingerprint,
+            "method_basis": method_basis,
+            "final_stage": final_stage,
+            "essential_error": essential_error,
+            "error_count": error_count,
+            "is_full_attempt": bool(
+                essential_error
+                and submitted_body_fingerprint
+                and method_basis
+                and node_statement_digest
+                and isinstance(error_count, int)
+            ),
+            "non_mathematical_reason": non_mathematical_reason,
+            "worker_focus": worker_focus,
+            "verified_modules": verified_modules_now,
+        }
+
         entry = {
             "attempt_id": attempt_id,
             "node_id": node.node_id,
@@ -1636,6 +1727,8 @@ class BSDZeroEscapeExplorer:
             "duration_s": round(time.perf_counter() - t0, 2),
             "timestamp": time.time(),
             "timestamp_str": _now_str(),
+            "repeat_signature": repeat_signature,
+            "repeat_limit_active": bool(active_repeat),
         }
         self.journal.record_attempt(entry)
         return entry

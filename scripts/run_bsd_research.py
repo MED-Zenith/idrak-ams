@@ -458,6 +458,7 @@ def run_bsd_research_loop(
     last_node_seen = str(prev_state.get("last_node") or "")
     last_model_seen = prev_state.get("last_served_model")
     breakthrough_info: dict[str, Any] | None = None
+    no_eligible_target = False
     _touch_hb(f"Ready | wave={wave_idx} | attempt={attempt_idx} | dag={init_dag_cnt} | verified={init_ver_cnt}")
 
     try:
@@ -509,14 +510,45 @@ def run_bsd_research_loop(
                         referee_slot_override=referee_slot_override,
                     )
 
-                chosen = dag.acquire_open_nodes(
+                focus_label = "CLASSICAL" if is_classical_worker else ("RANK>=2" if higher_rank_focus else "ALL_WEAK")
+                worker_focus = "classical" if is_classical_worker else ("higher_rank" if higher_rank_focus else "all")
+                try:
+                    verified_modules_now = sorted(str(m) for m in (wall.verified_modules() or []))
+                except Exception:
+                    verified_modules_now = None
+                selection = dag.select_targets(
                     count=1,
                     weak_bsd_only=True,
                     higher_rank_focus=higher_rank_focus,
                     classical_only=is_classical_worker,
+                    attempt_history=journal.load_attempts(limit=0),
+                    worker_focus=worker_focus,
+                    verified_modules=verified_modules_now,
                 )
+                chosen = selection["nodes"]
+                sel_report = selection["report"]
                 if not chosen:
-                    logger.info("Acik DAG dugumu kalmadi (%s) — temiz cikis.", normalized_focus.upper())
+                    if sel_report.get("status") == "NO_ELIGIBLE_TARGET":
+                        no_eligible_target = True
+                        logger.warning(
+                            "NO_ELIGIBLE_TARGET (%s): acik dugum var ama bu isci icin uygun Weak hedefi yok — "
+                            "bu bir basari veya kok kapanisi DEGILDIR.",
+                            focus_label,
+                        )
+                        for nid, why in (sel_report.get("excluded") or {}).items():
+                            logger.warning("   dislanan %s: %s — %s", nid, why.get("reason"), why.get("detail"))
+                        dag.journal(
+                            f"NO_ELIGIBLE_TARGET ({focus_label}): uygun Weak hedefi yok; dislananlar="
+                            f"{sorted((sel_report.get('excluded') or {}).keys())}"
+                        )
+                        _persist_state(
+                            status="NO_ELIGIBLE_TARGET",
+                            last_node=last_node_seen,
+                            last_served_model=last_model_seen,
+                            breakthrough=False,
+                        )
+                    else:
+                        logger.info("Acik DAG dugumu kalmadi (%s) — temiz cikis.", normalized_focus.upper())
                     break
 
                 wave_idx += 1
@@ -535,7 +567,27 @@ def run_bsd_research_loop(
                     breakthrough=False,
                 )
                 _touch_hb(f"Wave {wave_idx} Start | {aid} -> {node.node_id}")
-                focus_label = "CLASSICAL" if is_classical_worker else ("RANK>=2" if higher_rank_focus else "ALL_WEAK")
+                rationale = str((sel_report.get("rationale") or {}).get(node.node_id) or "")
+                deferred_repeat = sel_report.get("deferred_repeat") or []
+                logger.info(
+                    "SECIM | %s | hedef=%s | gerekce=%s",
+                    focus_label,
+                    node.node_id,
+                    rationale,
+                )
+                if deferred_repeat:
+                    logger.info(
+                        "   ertelenen tekrar: %s",
+                        [str(d.get("node_id")) for d in deferred_repeat],
+                    )
+                dag.journal(
+                    f"SECIM {aid} ({focus_label}): {node.node_id} | {rationale}"
+                    + (
+                        f" | ertelenen tekrar: {[str(d.get('node_id')) for d in deferred_repeat]}"
+                        if deferred_repeat
+                        else ""
+                    )
+                )
                 logger.info(
                     "Dalga %d Basliyor | %s | Hedef=%s (depth=%d, attempts=%d) | Focus=%s | ModelSlot=%s | MaxTurns=%d",
                     wave_idx,
@@ -557,6 +609,7 @@ def run_bsd_research_loop(
                     repair_model=repair_model,
                     referee_model=referee_model,
                     on_progress=_touch_hb,
+                    worker_focus=worker_focus,
                 )
                 consecutive_errors = 0
                 last_model_seen = res.get("served_model") or last_model_seen
@@ -657,6 +710,7 @@ def run_bsd_research_loop(
         "dag_counts": dag.counts(),
         "verified_modules": len(wall.verified_modules()),
         "breakthrough": breakthrough_info,
+        "no_eligible_target": no_eligible_target,
         "exit_code": exit_code,
     }
 
