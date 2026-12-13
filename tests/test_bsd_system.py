@@ -20,7 +20,7 @@ from reinmann.experiments.bsd_explorer import (
     _extract_mode,
     _extract_subgoals,
 )
-from reinmann.experiments.bsd_kernel_engine import BSDKernelSubmissionWall, BSDTarget
+from reinmann.experiments.bsd_kernel_engine import BSDKernelSubmissionWall, BSDTarget, _canon_statement
 from reinmann.experiments.bsd_proof_dag import BSDProofDAG, MAX_STALE_DRAFT_FAILURES
 from reinmann.experiments.p_vs_np_v6_kernel_engine import StatementTamperError, WallSubmissionResult
 from reinmann.knowledge.bsd_knowledge import BSDKnowledgeStore
@@ -275,6 +275,40 @@ def test_wall_reduction_spec_and_anti_vacuity_prechecks(tmp_path: Path, monkeypa
         ],
     )
     assert not r3.accepted and r3.rejection_code == "OFF_DOMAIN_SUBGOAL"
+
+    # ASCII/Unicode respelling of the parent does not evade the restatement check
+    parent_uni = "∀ (E : WeierstrassCurve.Affine ℚ), E.IsElliptic → True"
+    r4 = wall.submit_dag_verified_reduction(
+        "import Statement\ntheorem t : True := trivial",
+        node_id="N1",
+        node_type_expr=parent_uni,
+        subgoals=[
+            {"id": "S1", "title": "same_ascii", "lean_type": "∀(E : WeierstrassCurve.Affine ℚ), E.IsElliptic -> True"},
+            {"id": "S2", "title": "other", "lean_type": "∀ (x : ℕ), x + 0 = x"},
+        ],
+    )
+    assert not r4.accepted and r4.rejection_code == "REDUCTION_TRIVIAL_RESTATEMENT"
+
+    # ASCII/Unicode respelling does not evade the duplicate-subgoal check
+    r5 = wall.submit_dag_verified_reduction(
+        "import Statement\ntheorem t : True := trivial",
+        node_id="N1",
+        node_type_expr="_root_.Statement.WeakBSDAll",
+        subgoals=[
+            {"id": "S1", "title": "a", "lean_type": "∀ (E : WeierstrassCurve.Affine ℚ), E.IsElliptic → True"},
+            {"id": "S2", "title": "b", "lean_type": "∀(E : WeierstrassCurve.Affine ℚ), E.IsElliptic -> True"},
+        ],
+    )
+    assert not r5.accepted and r5.rejection_code == "DUPLICATE_SUBGOAL_IN_REDUCTION"
+
+
+def test_canon_statement_preserves_distinct_applications() -> None:
+    assert _canon_statement("∀ (n:ℕ), n+0 = n") == _canon_statement("∀(n : ℕ), n+0 = n")
+    assert _canon_statement("P -> Q") == _canon_statement("P → Q")
+    assert _canon_statement("forall x, P x") == _canon_statement("∀ x, P x")
+    # Whitespace between identifiers is semantic (application vs identifier); must not vanish.
+    assert _canon_statement("f x") != _canon_statement("fx")
+    assert _canon_statement("P a b") != _canon_statement("P ab")
 
 
 # ---------------------------------------------------------------------------

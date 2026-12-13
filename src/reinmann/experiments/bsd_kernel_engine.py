@@ -186,6 +186,42 @@ _FORBIDDEN_BSD_TOKENS: tuple[tuple[str, str], ...] = (
     (r"\bEllipticCurveRank\.mordell_weil\b", "sorry-stub EllipticCurveRank.mordell_weil"),
 )
 
+# Statement canonicalization for Gate 4 restatement/duplicate checks.
+# Independent of the kernel: only used to compare subgoal text, never to rewrite code.
+_ASCII_OP_CANON: tuple[tuple[str, str], ...] = (
+    ("<->", "↔"),
+    ("->", "→"),
+    ("<-", "←"),
+    ("!=", "≠"),
+    ("<=", "≤"),
+    (">=", "≥"),
+    ("/\\", "∧"),
+    ("\\/", "∨"),
+)
+_ASCII_KW_CANON: tuple[tuple[str, str], ...] = (
+    (r"\bforall\b", "∀"),
+    (r"\bexists\b", "∃"),
+    (r"\bnot\b", "¬"),
+)
+_CANON_PUNCT = "(),:¬∧∨→←↔≠≤≥"
+
+
+def _canon_statement(s: str) -> str:
+    """Whitespace/ASCII-operator canonical form for restatement and duplicate checks.
+
+    Conservative by design: it never removes spaces between two word characters,
+    so distinct applications like `f x` and `fx` stay distinct.
+    """
+    out = (s or "").strip()
+    for ascii_op, uni in _ASCII_OP_CANON:
+        out = out.replace(ascii_op, uni)
+    for pat, rep in _ASCII_KW_CANON:
+        out = re.sub(pat, rep, out)
+    out = re.sub(r"\s+", " ", out)
+    out = re.sub(rf"\s*([{_CANON_PUNCT}])\s*", r"\1", out)
+    return out
+
+
 # Domain markers for Gate 6 / Gate 4.5 subgoal relevance check (prevents off-domain ground arithmetic)
 _BSD_DOMAIN_MARKERS: tuple[str, ...] = (
     "Statement",
@@ -1304,8 +1340,8 @@ class BSDKernelSubmissionWall:
                     ),
                 )
 
-            norm_ancestors = {re.sub(r"\s+", " ", (a or "").strip()) for a in (ancestor_types or [])}
-            norm_parent = re.sub(r"\s+", " ", node_type_expr.strip())
+            norm_ancestors = {_canon_statement(a) for a in (ancestor_types or [])}
+            norm_parent = _canon_statement(node_type_expr)
             seen_subs: set[str] = set()
             sub_types: list[str] = []
             for idx_s, sg in enumerate(subgoals):
@@ -1321,7 +1357,7 @@ class BSDKernelSubmissionWall:
                         "GATE2_FORBIDDEN_SUBGOAL_INJECTION",
                         f"Comments or Lean commands are forbidden inside subgoal {idx_s} `lean_type`.",
                     )
-                norm_s = re.sub(r"\s+", " ", stype)
+                norm_s = _canon_statement(stype)
                 if norm_s == norm_parent or norm_s in norm_ancestors:
                     return _reject(
                         "GATE_4_5_ANTI_VACUITY",
