@@ -7,6 +7,11 @@ date-based tags (`baseline/*`) while the research system matures.
 ## [Unreleased]
 
 ### Added
+- Deterministic journal benchmark (`reinmann.experiments.bsd_benchmark`,
+  `scripts/benchmark_bsd_journal.py`) with roadmap baseline at
+  `reports/roadmap/baseline_20261213.json`.
+- Gate 4 canonical statement comparison: ASCII/Unicode respelling (`->` vs `→`,
+  `forall` vs `∀`) no longer evades restatement or duplicate-subgoal checks.
 - OSS scaffolding: CI workflow, issue/PR templates, security policy, code of
   conduct, contributing guide.
 
