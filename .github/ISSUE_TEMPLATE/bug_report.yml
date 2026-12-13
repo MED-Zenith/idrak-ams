@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a defect in the engine, scheduler, verifier or dashboard.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For vulnerabilities, please use private reporting
+        instead (see SECURITY.md). Never paste API keys or personal paths.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Expected vs actual behaviour, with exact commands.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Smallest input / fixture / test that triggers the defect.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit / version
+      placeholder: git rev-parse HEAD
+    validations:
+      required: true
+  - type: dropdown
+    id: lean
+    attributes:
+      label: Lean toolchain available?
+      options:
+        - "No (mocked-kernel tests only)"
+        - "Yes, lake builds the corpus"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Redact secrets first.
+    validations:
+      required: false

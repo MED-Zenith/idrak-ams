@@ -15,6 +15,7 @@ kapsamında bir thread-pool ile PARALEL doğrulanır.
 from __future__ import annotations
 
 import os
+import shutil
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,6 +26,11 @@ from reinmann.experiments import bsd_verify
 
 AMS = Path(__file__).resolve().parents[1]
 LEAN_DIR = AMS / "proofs" / "bsd_v1_lean"
+
+pytestmark = pytest.mark.skipif(
+    shutil.which("lake") is None,
+    reason="Lean toolchain (lake) not on PATH; adversarial fixtures need kernel compilation",
+)
 
 # Hedef tipler (kernel tip kilidine birebir yazılır).
 T_ADD_COMM = "∀ (a b : ℕ), a + b = b + a"

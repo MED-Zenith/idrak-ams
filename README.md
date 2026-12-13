@@ -1,65 +1,100 @@
-# AMS (Agentic Math System) — Zero-Escape Lean 4.34 Proof-DAG Engine
+# İdrak AMS — Agentic Math System
 
-**AMS (Agentic Math System)** is an autonomous, kernel-verified **Lean 4.34.1 + Mathlib** Proof-DAG research engine designed for formalizing computational complexity theory (`P`, `NP`, `P/poly`, `SAT ∈ NP`, `P ⊆ P/poly`, Shannon counting bounds, Cook–Levin reductions, and circuit lower bounds) with strict anti-reward-hacking guarantees.
+**AMS** is an autonomous, kernel-verified mathematical research engine. It runs a
+multi-agent LLM pipeline over a **Proof-DAG** and forces every produced Lean 4
+proof through a real **Lean kernel wall** before it is allowed to affect the
+search state. The system is built around a "zero-escape" architecture: no proof
+counts unless the kernel accepts it, and no target counts unless it matches a
+SHA-256-pinned formal statement.
 
-## Key Guarantees (Zero-Escape Architecture)
+The active research corpus targets the **weak Birch–Swinnerton-Dyer conjecture**
+(equality of the Mordell–Weil rank and the order of vanishing of the
+L-function at `s = 1`) for elliptic curves over `ℚ`, formalized in
+Lean 4 (`v4.33.1`) + Mathlib. Earlier experiments on computational complexity
+(`P vs NP` spine) remain in the codebase as corpus tooling.
 
-1. **Cryptographic Target Immutability:**
-   - [Statement.lean](proofs/pvsnp_v6_lean/Statement.lean) (defining `P`, `NP`, `P/poly`, `ComputesB2`, `P_ne_NP`, `P_eq_NP` over Mathlib's `Turing.TM2ComputableInPolyTime`) and [lakefile.toml](proofs/pvsnp_v6_lean/lakefile.toml) are SHA-256 verified before and during every submission.
-2. **Zero-Sorry Complexity Spine (`0` `sorry`, standard axioms only):**
-   - [Problems.lean](proofs/pvsnp_v6_lean/PvsNP/Problems.lean): concrete 2-bit CNF-SAT language (`satLang`) and witness characterization.
-   - [Bridge.lean](proofs/pvsnp_v6_lean/PvsNP/Bridge.lean): kernel-verified bridge connecting `satLang` circuit lower bounds to `Statement.P_ne_NP` (`p_ne_np_of_sat_spine`).
-   - [TM2Lib.lean](proofs/pvsnp_v6_lean/PvsNP/TM2Lib.lean): polynomial output-length bounds (`tm2_polytime_output_length_bound`), sequential composition (`compTM2ComputableInPolyTime`), and closure combinators for `FinTM2`.
-3. **Gate 1–6 Submission Wall & Gate 4.5 Anti-Vacuity:**
-   - Unanchored side lemmas are rejected at Gate 4 (`DIRECT_CLOSE` or 2–4 subgoal `VERIFIED_REDUCTION` only).
-   - **Gate 4.5 Anti-Vacuity** runs kernel refutation probes (`__Falsify`), tautological subgoal checks (`__TautProbe`), and definitional restatement checks (`__TrivProbe`) on every subgoal.
-   - Automated Modus Ponens closure (`try_propagate_closures`) propagates verified leaf closures up the Proof DAG inside Lean 4.
-4. **Barrier-Aware Discovery Loop:**
-   - Anti-surrender prompt discipline, `[BARRIER_CHECK]` (Relativization / Natural Proofs / Algebrization), `[PYTHON_SCRATCHPAD]` small-`n` empirical falsification, and automatic injection of referenced verified `def`/`abbrev`/`structure` bodies from promoted `PvsNP.Verified.*` modules.
+> **Status honesty:** no end-to-end theorem has been proved. The pinned target
+> `Statement.WeakBSDAll` in `proofs/bsd_v1_lean/Statement.lean` is still open.
+> Reports measure progress (nodes reduced, kernel-checked lemmas, failure
+> taxonomy), not theorem closure.
 
-## Repository Layout
+## How it works
+
+- **Proof-DAG scheduler** (`src/reinmann/experiments/bsd_proof_dag.py`) picks the
+  next open obligation for each worker, honouring Weak-BSD scope, shared leaves,
+  reduction structure and repeat-failure limits.
+- **Explorer loop** (`src/reinmann/experiments/bsd_explorer.py`) drives worker
+  prompts, records attempts, normalizes the first Lean error into a fingerprint
+  and feeds targeted diagnosis back into repair prompts.
+- **Kernel submission wall** (`src/reinmann/experiments/bsd_kernel_engine.py`,
+  `bsd_verify.py`) re-verifies statement immutability, compiles submissions with
+  Lake/Lean and rejects unanchored side lemmas, with anti-vacuity probes.
+- **Dashboard** (`src/reinmann/web/bsd_dashboard.py`) exposes a read-only
+  FastAPI panel over the live DAG and journals.
+
+## Repository layout
 
 ```text
-proofs/pvsnp_v6_lean/          # Lean 4.34.1 + Mathlib formal complexity project
-  Statement.lean               # SHA-256 locked P, NP, P/poly, ComputesB2 definitions
-  Challenge.lean               # Unconditional target theorems
-  PvsNP/Core.lean              # Base circuit & TM2 helper lemmas
-  PvsNP/Problems.lean          # Concrete CNF-SAT (`satLang`) specification
-  PvsNP/Bridge.lean            # `satLang` lower-bound -> `P_ne_NP` spine
-  PvsNP/TM2Lib.lean            # Polytime FinTM2 composition & output bounds
-  PvsNP/Verified/              # Autonomously promoted, kernel-verified Lean 4 modules
-src/reinmann/experiments/
-  p_vs_np_v6_kernel_engine.py  # Gate 1–6 + Gate 4.5 Lean 4 kernel submission wall
-  p_vs_np_v7_proof_dag.py      # ProofDAG scheduler, explorer, and anti-lobbying feedback
-scripts/
-  run_p_vs_np_v7_focused.py    # Focused multi-worker V7 runner & dev digest generator
-  run_p_vs_np_v7_24x7.ps1      # 24/7 watchdog supervisor
-tests/
-  test_p_vs_np_v7_zero_escape.py
-  test_formal_verification_gate.py
+proofs/bsd_v1_lean/            # Lean 4 + Mathlib BSD corpus (pinned Statement.lean)
+src/reinmann/experiments/      # scheduler, explorer, kernel wall, verifiers
+src/reinmann/web/              # BSD research dashboard (FastAPI)
+scripts/                       # runners, corpus audits, soak harnesses
+spec/                          # event/metric/invariant contracts
+tests/                         # pytest suites (unit + kernel adversarial fixtures)
+docs/                          # system documentation (Turkish)
+reports/                       # experiment journals, audits, DAG snapshots
 ```
 
-## Verification
+## Quick start
 
-### Build the Lean 4 Spine
-```powershell
-cd proofs\pvsnp_v6_lean
-lake build Statement PvsNP Challenge
+Requirements: Python 3.11+, and for kernel-verification tests a Lean toolchain
+(`elan` + `lake`) on `PATH`.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
+
+pip install -e ".[core,verify,complexity,llm-api,web,test]"
+
+cp .env.example .env        # fill in provider keys locally; .env is gitignored
+
+pytest tests/ -q
 ```
 
-### Run the Verification & Anti-Vacuity Test Suite
-```powershell
-.venv\Scripts\python.exe -m pytest tests/test_p_vs_np_v7_zero_escape.py tests/test_formal_verification_gate.py -v
+Suite anatomy (measured 2026-12-13, without a Lean toolchain):
+
+| Suite | Result | Notes |
+| --- | --- | --- |
+| `tests/test_bsd_system.py` | 91 passed | mocked kernel |
+| `tests/test_bsd_verify_adversarial.py` | 37 cases auto-skipped | requires `lake` (Lean 4.33.1 + Mathlib) |
+
+### Building the Lean corpus
+
+```bash
+cd proofs/bsd_v1_lean
+lake build Statement BSD
 ```
 
-## Current Verified Status
+## Configuration and secrets
 
-| Metric | Value |
-| --- | --- |
-| Lean Toolchain | `Lean 4.34.1` + `Mathlib` |
-| Core Spine (`0 sorry`, standard axioms) | `Statement.lean`, `Problems.lean`, `Bridge.lean`, `TM2Lib.lean` |
-| Autonomously Promoted Lean Modules | `26` (`PvsNP/Verified/V_V7_*.lean`) |
-| Proof-DAG Nodes (`closed` / `total`) | `7` / `46` |
-| Kernel & Anti-Vacuity Pytest Suite | `13 passed, 0 failed` |
-| License | [MIT](LICENSE) |
+All provider credentials are read from environment variables. `.env` is
+gitignored; only `.env.example` is tracked. See [SECURITY.md](SECURITY.md) for
+the disclosure process.
 
+## Documentation
+
+- [docs/BSD_MOTORU_TEKNIK_DOKUMAN.md](docs/BSD_MOTORU_TEKNIK_DOKUMAN.md) — full
+  system document (Turkish).
+- [spec/](spec/) — machine-readable contracts (events, invariants, statuses).
+- [CHANGELOG.md](CHANGELOG.md) — release history.
+
+## Contributing
+
+Bug reports, lemma corpus improvements and scheduler tests are welcome. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) first. Please do not open PRs that weaken the
+pinned target, relax the kernel wall, or add `sorry`/non-standard axioms.
+
+## License
+
+[MIT](LICENSE) © 2026 MED-Zenith

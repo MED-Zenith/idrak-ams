@@ -62,6 +62,8 @@ dev = [
 
 # Uretim (docker, linux)
 prod = ["gunicorn>=22.0", "uvicorn>=0.29"]
+# SDK / panel (FastAPI dashboard; TestClient icin httpx, llm-api grubunda)
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.scripts]
 reinmann = "reinmann.cli:main"

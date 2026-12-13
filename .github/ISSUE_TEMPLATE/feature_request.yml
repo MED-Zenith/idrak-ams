@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose an improvement to the engine, scheduler, verifier or docs.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What limitation or pain point does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the change. Note any effect on the kernel wall or pinned target.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How would this be verified?
+      description: Tests, audits, or measurements that should accompany the change.
+    validations:
+      required: false
