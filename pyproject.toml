@@ -27,6 +27,7 @@ bus-kafka = ["aiokafka>=0.10"]
 llm-local = ["transformers>=4.40", "accelerate>=0.30", "safetensors>=0.4"]
 llm-gguf  = ["llama-cpp-python>=0.3"]
 llm-api   = ["httpx>=0.27"]
+llm-openai = ["openai>=1.0"]
 
 # Dogrulama katmani — CPU. Laptop profilinde de calisir.              [INV-01]
 # GLM audit F5.1: python-flint eklendi — agent_loop -> tool_executor ->

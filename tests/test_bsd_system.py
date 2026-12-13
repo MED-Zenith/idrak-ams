@@ -27,6 +27,12 @@ from reinmann.knowledge.bsd_knowledge import BSDKnowledgeStore
 from reinmann.llm.base import Usage
 from reinmann.web.bsd_dashboard import create_bsd_dashboard_app
 
+EXTERNAL_RH_CORPUS = Path(__file__).resolve().parents[3] / "alpoge-riemann-hipotezi"
+needs_rh_corpus = pytest.mark.skipif(
+    not EXTERNAL_RH_CORPUS.exists(),
+    reason="external Alpoge RH corpus workspace not present (standalone checkout)",
+)
+
 
 def _make_fake_lean_dir(tmp_path: Path) -> Path:
     ldir = tmp_path / "bsd_lean"
@@ -42,6 +48,7 @@ def _make_fake_lean_dir(tmp_path: Path) -> Path:
 # ---------------------------------------------------------------------------
 # 1. BSDKnowledgeStore tests (built-in RH/GRH + live user uploads)
 # ---------------------------------------------------------------------------
+@needs_rh_corpus
 def test_knowledge_store_discovers_builtin_rh_and_handles_uploads(tmp_path: Path) -> None:
     store = BSDKnowledgeStore(uploads_dir=tmp_path / "uploads")
     all_docs = store.list_documents(include_builtin=True)
@@ -580,6 +587,7 @@ def test_dag_preserves_cross_process_pin_and_hint_edits(tmp_path: Path) -> None:
     assert n.human_hint == "Use 2-descent + canonical height."
 
 
+@needs_rh_corpus
 def test_knowledge_store_newest_first_and_full_alpoge_corpus(tmp_path: Path) -> None:
     import time as _t
 

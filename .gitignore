@@ -1,6 +1,7 @@
 .lake/
 data/
-models/
+models/*
+!models/MANIFEST.yaml
 __pycache__/
 *.pyc
 .pytest_cache/
